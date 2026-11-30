@@ -891,3 +891,34 @@
   .pop-home[data-home-layout="list"] .pop-home-hero h1 { margin-top: 8px !important; font-size: 32px !important; }
   .pop-home[data-home-layout="list"] .pop-entry-action { height: 96px !important; min-height: 96px !important; }
 }
+
+/* Keep every home destination label readable on the light violet cards. */
+.pop-home[data-home-layout="list"] .pop-entry-action {
+  --home-card-rgb: 233, 224, 242;
+  --home-card-ink: #342a42;
+  --home-card-muted: #62566f;
+}
+
+.pop-home[data-home-layout="list"] .pop-entry-action--path {
+  --home-card-rgb: 227, 217, 239;
+}
+
+.pop-home[data-home-layout="list"] .pop-entry-action--tarot {
+  --home-card-rgb: 220, 211, 234;
+}
+
+.pop-home[data-home-layout="list"] .pop-entry-action--lottery {
+  --home-card-rgb: 214, 203, 230;
+}
+
+.pop-home[data-home-layout="list"] .pop-entry-action__copy strong {
+  color: var(--home-card-ink) !important;
+  text-shadow: none !important;
+}
+
+.pop-home[data-home-layout="list"] .pop-entry-action__copy small {
+  color: var(--home-card-muted) !important;
+  font-weight: 600 !important;
+  opacity: .88 !important;
+  text-shadow: none !important;
+}

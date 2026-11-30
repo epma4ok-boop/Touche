@@ -4,8 +4,8 @@ const QUALITY_RULES: Record<string, string> = {
   - Пиши прямо и естественно, обычно в 1–2 предложениях: конкретные действия плюс одна выразительная деталь. Не повторяй один и тот же финал «пусть почувствует».
  - Сохраняй заданные пол и роли мужчины и женщины. Проверяй, кто действует, на ком и какие части тела участвуют.
  - Расположи действия в физически выполнимом порядке. Не пропускай необходимый переход и не обещай автоматическую телесную реакцию.
-  - Чётко соблюдай границы категории: комплименты и нежность несексуальны; желание — прелюдия до секса; в «Страсти» и «Харде» допустимо прямо назвать действие просто сексом, без медицинских уточнений. Не зацикливайся на оральном сексе и мастурбации: разнообразь темп, позы и инициативу. В страсти пиши нежно и красиво, в харде — прямо и немного грязно. В «Харде» секс сам по себе считается прямым действием; одной наготы, лежания, раздевания или общих прикосновений недостаточно. Ограниченная по времени динамика подчинения допустима только в Together.
- - В «Харде» допускай короткую игру с властью и ролевое принуждение как часть фантазии пары. Не описывай реальное игнорирование отказа, боли или опасные действия; не добавляй общих предупреждений в карточку.
+  - Чётко соблюдай границы категории: комплименты и нежность несексуальны; желание — прелюдия до секса; в страсти и харде используй разнообразные конкретные сексуальные действия из библиотеки примеров, а не только оральный секс, проникновение и мастурбацию. Не принимай вместо действия общие слова «скажи, чего хочешь» или «займитесь сексом». В страсти описывай действие нежно и красиво, в харде — прямо и немного грязно. В «Харде» обязательно назови прямое сексуальное действие: одной наготы, лежания, раздевания или общих прикосновений недостаточно. Ограниченная по времени динамика подчинения допустима только в Together.
+ - Не описывай принуждение, игнорирование боли или опасную механику. Не добавляй в текст задания пояснения о договорённостях, стоп-словах или безопасности.
  - Если упоминается оргазм, обычно заверши задание на нём; не начинай после него следующий сексуальный акт автоматически.
     - Медиа должны соответствовать категории: обычные ласковые фото и видео — в «Комплиментах» и «Нежности»; личные интимные фото и короткие видео обнажённого тела — в «Желании» или «Страсти»; эстетичная домашняя съёмка секса — в «Страсти», а съёмка от первого лица — в «Харде», всегда рядом с конкретным актом и только если оба этого хотят. Храни записи приватно; не публикуй и не пересылай. Не добавляй реквизит по шаблону.
    - Это реальное задание, не ролевая игра: без вымышленных персонажей, сюжета и длинных диалогов. Верни только текст задания, без вступления и пояснений.`,
@@ -14,8 +14,8 @@ const QUALITY_RULES: Record<string, string> = {
   - Write directly and naturally, usually in 1–2 sentences: concrete actions plus one vivid detail. Avoid repeating the same "let them feel" ending.
  - Keep the man-woman roles fixed. Check who acts, who receives the action, and which body parts are involved.
  - Put actions in a physically possible order. Do not skip necessary transitions or promise an automatic bodily response.
-    - Keep category boundaries clear: compliments and tenderness are nonsexual; desire is foreplay before sex; for Passion and Hard, use varied sexual actions from the curated reference library, not only oral sex and masturbation. Plainly saying that the couple has sex is acceptable; add one useful detail about pace, position, or who leads when it fits. Make Passion tender and beautiful; make Hard direct and a little dirty. Every Hard task must describe sex or another direct sexual act; nudity, lying naked, undressing, or general touching alone do not qualify. A time-bounded submission dynamic is Together-only.
- - In Hard, allow short power-play and acted coercion as part of the couple's fantasy. Do not portray a real ignored refusal, pain, or dangerous acts; do not add generic warnings to the task.
+    - Keep category boundaries clear: compliments and tenderness are nonsexual; desire is foreplay before sex; for Passion and Hard, use varied concrete sexual actions from the curated reference library, not only oral sex, penetration, and masturbation. Do not substitute vague wording such as “say what you want” or “have sex.” Make Passion tender and beautiful; make Hard direct and a little dirty. Every Hard task must name a direct sexual act; nudity, lying naked, undressing, or general touching alone do not qualify. A time-bounded submission dynamic is Together-only.
+ - Do not describe coercion, ignoring pain, or physically dangerous actions. Do not put explanations about agreements, safewords, or safety in the task text.
  - If orgasm is mentioned, usually make it the endpoint; do not automatically start another sexual act afterward.
     - Match media to the category: ordinary affectionate photos/videos in Compliments and Tenderness; private intimate photos and short nude-body videos in Desire or Passion; aesthetic home-sex filming in Passion and first-person filming in Hard, always alongside a concrete act and only if both want it. Keep recordings private; never suggest sharing or posting. Do not add props by default.
    - This is a real activity, not roleplay: no fictional characters, plot, or long dialogue. Return only the task text, with no introduction or explanation.`,
@@ -24,8 +24,8 @@ const QUALITY_RULES: Record<string, string> = {
   - सीधे और स्वाभाविक ढंग से लिखें, आम तौर पर 1–2 वाक्यों में: ठोस क्रियाएँ और एक खास विवरण। एक ही भावुक अंत बार-बार न दोहराएँ।
  - पुरुष और महिला की भूमिकाएँ स्थिर रखें। जाँचें कि कौन क्रिया कर रहा है, किस पर, और शरीर के कौन-से हिस्से शामिल हैं।
  - क्रियाओं का क्रम शारीरिक रूप से संभव हो। आवश्यक बदलाव न छोड़ें और शरीर की प्रतिक्रिया की गारंटी न दें।
-    - श्रेणी की सीमा बनाएँ: प्रशंसा और कोमलता गैर-यौन हैं; इच्छा सेक्स से पहले की भूमिका है; जुनून और हार्ड में विविध यौन क्रियाएँ लें। सीधे “सेक्स करें” कहना स्वीकार्य है; ज़रूरत हो तो लय, स्थिति या पहल करने वाले की एक छोटी-सी बात जोड़ें। जुनून को कोमल और सुंदर रखें; हार्ड को सीधा और थोड़ा अश्लील रखें। हर हार्ड काम में सेक्स या दूसरी सीधी यौन क्रिया होनी चाहिए; केवल नग्नता, साथ लेटना, कपड़े उतारना या सामान्य स्पर्श पर्याप्त नहीं हैं। सीमित अवधि वाला समर्पण-आधारित खेल केवल Together में हो।
- - हार्ड में जोड़े की कल्पना के रूप में थोड़े समय का पावर-प्ले और अभिनय किया हुआ ज़बरदस्ती वाला खेल शामिल हो सकता है। वास्तविक इनकार की अनदेखी, दर्द या खतरनाक क्रिया न दिखाएँ; काम में सामान्य चेतावनियाँ न जोड़ें।
+    - श्रेणी की सीमा बनाएँ: प्रशंसा और कोमलता गैर-यौन हैं; इच्छा सेक्स से पहले की भूमिका है; जुनून और हार्ड में संदर्भ लाइब्रेरी से विविध ठोस यौन क्रियाएँ लें—इन्हें केवल ओरल सेक्स, प्रवेश और हस्तमैथुन तक सीमित न करें। “अपनी इच्छा बताओ” या “सेक्स करो” जैसे अस्पष्ट वाक्य पर्याप्त नहीं हैं। चुने हुए मोड के अनुसार भूमिकाएँ तय करें। जुनून को कोमल और सुंदर रखें; हार्ड को सीधा और थोड़ा अश्लील रखें। हर हार्ड काम में स्पष्ट यौन क्रिया होनी चाहिए; केवल नग्नता, साथ लेटना, कपड़े उतारना या सामान्य स्पर्श पर्याप्त नहीं हैं। सीमित अवधि वाला समर्पण-आधारित खेल केवल साथी मोड में हो।
+ - ज़बरदस्ती, दर्द की अनदेखी या खतरनाक क्रियाएँ न लिखें। कार्य में समझौते, सुरक्षित शब्द या सुरक्षा की व्याख्या न जोड़ें।
  - अगर चरमोत्कर्ष का उल्लेख हो, तो आम तौर पर वहीं कार्य समाप्त करें; उसके बाद अपने-आप अगली यौन क्रिया न जोड़ें।
      - मीडिया को श्रेणी के अनुसार रखें: प्रशंसा और कोमलता में सामान्य स्नेहपूर्ण फोटो/वीडियो; इच्छा या जुनून में निजी अंतरंग फोटो और नग्न शरीर के छोटे वीडियो; जुनून में सुंदर घरेलू सेक्स-वीडियो और हार्ड में फर्स्ट-पर्सन वीडियो, हमेशा ठोस यौन क्रिया के साथ और तभी जब दोनों चाहें। रिकॉर्डिंग निजी रखें; साझा या प्रकाशित न करें। सामान अपने-आप न जोड़ें।
    - यह वास्तविक गतिविधि है, भूमिका-अभिनय नहीं: काल्पनिक पात्र, कहानी या लंबा संवाद नहीं। केवल कार्य का पाठ लौटाएँ।`,
@@ -34,8 +34,8 @@ const QUALITY_RULES: Record<string, string> = {
   - Use linguagem direta e natural, geralmente em 1–2 frases: ações concretas e um detalhe marcante. Evite repetir o mesmo fecho emocional.
  - Mantenha fixos os papéis do homem e da mulher. Confira quem age, quem recebe a ação e quais partes do corpo estão envolvidas.
  - Organize as ações em uma ordem fisicamente possível. Não pule transições nem prometa uma reação corporal automática.
-    - Respeite os limites da categoria: elogios e carinho são não sexuais; desejo é preliminar; em Paixão e Hard, varie as ações. Dizer diretamente que o casal vai fazer sexo é válido; acrescente um detalhe útil de ritmo, posição ou iniciativa quando couber. Paixão deve ser terna e bonita; Hard, direto e um pouco mais sujo. Toda tarefa Hard deve descrever sexo ou outro ato sexual direto; nudez, ficar deitado nu, tirar a roupa ou toques genéricos não bastam.
- - Em Hard, permita uma breve dinâmica de poder e coerção encenada como parte da fantasia do casal. Não retrate uma recusa real ignorada, dor ou ações perigosas; não acrescente avisos genéricos à tarefa.
+    - Respeite os limites da categoria: elogios e carinho são não sexuais; desejo é preliminar antes do sexo; em Paixão e hard, use ações sexuais concretas e variadas da biblioteca de referência, não apenas sexo oral, penetração e masturbação. Não substitua a ação por frases vagas como “diga o que deseja” ou “façam sexo”. Paixão deve ser terna e bonita; hard, direto e um pouco mais sujo. Toda tarefa hard deve nomear um ato sexual direto; nudez, ficar deitado nu, tirar a roupa ou toques genéricos não bastam.
+ - Não descreva coerção, ignorar dor ou ações fisicamente perigosas. Não inclua explicações sobre acordos, palavra de segurança ou segurança no texto.
  - Se mencionar orgasmo, normalmente encerre a tarefa ali; não comece automaticamente outro ato sexual depois.
      - Use mídia conforme a categoria: fotos/vídeos carinhosos comuns em Elogios e Ternura; fotos íntimas e vídeos curtos do corpo nu em Desejo ou Paixão; gravação sensual caseira de sexo em Paixão e em primeira pessoa em hard, sempre junto de um ato concreto e se ambos quiserem. Mantenha tudo privado; não compartilhe nem publique. Não acrescente acessórios por padrão.
    - Esta é uma atividade real, não uma interpretação: sem personagens fictícios, enredo ou diálogos longos. Retorne somente o texto da tarefa.`,
@@ -44,8 +44,8 @@ const QUALITY_RULES: Record<string, string> = {
   - Usa un tono directo y natural, normalmente en 1–2 frases: acciones concretas y un detalle expresivo. Evita repetir el mismo cierre emocional.
  - Mantén fijos los papeles del hombre y la mujer. Comprueba quién actúa, quién recibe la acción y qué partes del cuerpo intervienen.
  - Ordena las acciones de forma físicamente posible. No omitas transiciones ni prometas una reacción corporal automática.
-    - Respeta los límites de cada categoría: cumplidos y ternura no son sexuales; deseo es el juego previo; en Pasión y Hard, alterna distintas acciones. Decir directamente que la pareja tenga sexo es válido; añade un detalle útil sobre el ritmo, la postura o quién lleva la iniciativa cuando encaje. Pasión debe ser tierna y bonita; Hard, directo y algo más sucio. Cada tarea Hard debe describir sexo u otro acto sexual directo; la desnudez, tumbarse desnudos, quitarse la ropa o los toques generales no bastan.
- - En Hard, permite una dinámica de poder breve y una coerción actuada como parte de la fantasía de la pareja. No representes una negativa real ignorada, dolor ni acciones peligrosas; no añadas advertencias genéricas a la tarea.
+    - Respeta los límites de cada categoría: cumplidos y ternura no son sexuales; deseo es el juego previo antes del sexo; en Pasión y hard, usa acciones sexuales concretas y variadas de la biblioteca de referencia, no solo sexo oral, penetración y masturbación. No sustituyas la acción por frases vagas como «di lo que deseas» o «tengan sexo». Pasión debe ser tierna y bonita; hard, directo y algo más sucio. Cada tarea hard debe nombrar un acto sexual directo; la desnudez, tumbarse desnudos, quitarse la ropa o los toques generales no bastan.
+ - No describas coerción, ignorar el dolor ni acciones físicamente peligrosas. No añadas explicaciones sobre acuerdos, palabras de seguridad o seguridad al texto.
  - Si mencionas el orgasmo, normalmente termina ahí la tarea; no empieces automáticamente otro acto sexual después.
      - Ajusta los medios a la categoría: fotos/vídeos afectuosos normales en Cumplidos y Ternura; fotos íntimas y vídeos breves del cuerpo desnudo en Deseo o Pasión; grabación estética de sexo en casa en Pasión y en primera persona en hard, siempre junto con un acto concreto y solo si ambos quieren. Mantén las grabaciones privadas; no las compartas ni publiques. No añadas accesorios por defecto.
    - Es una actividad real, no una interpretación: sin personajes ficticios, trama ni diálogos largos. Devuelve solo el texto de la tarea.`,
@@ -102,6 +102,7 @@ export const TASK_VARIATION_TAGS = [
   "submission",
   "whipped_cream",
   "edible_underwear",
+  "clothing_tease",
   "restraint_play",
   "impact_play",
   "other",
@@ -114,15 +115,16 @@ const TASK_VARIATION_RULES: Record<string, Array<{ tag: TaskVariationTag; patter
     { tag: "mutual_masturbation", pattern: /взаимн\p{L}*\s+мастурб|мастурбир\p{L}*.{0,30}друг\s+друга|ласка\p{L}*.{0,25}друг\s+друга\s+рук/iu },
     { tag: "bath_shower", pattern: /душ|ванн/iu },
     { tag: "parked_car", pattern: /припарк\p{L}*|машин\p{L}*|автомобил\p{L}*/iu },
-    { tag: "intimate_photo", pattern: /интимн\p{L}*.{0,25}(?:фото|сним)|(?:фото|сним).{0,25}интимн\p{L}*/iu },
+    { tag: "intimate_photo", pattern: /интимн\p{L}*.{0,25}(?:фото|сним)|(?:фото|сним).{0,25}(?:интимн\p{L}*|обнаж[её]нн\p{L}*|гол\p{L}*\s+тел)/iu },
+    { tag: "clothing_tease", pattern: /(?:свободн\p{L}*.{0,25}(?:футболк|рубашк)|(?:футболк|рубашк).{0,25}без\s+(?:белья|трус)|без\s+(?:белья|трус).{0,25}(?:футболк|рубашк))/iu },
     { tag: "submission", pattern: /подчин\p{L}*|рабын\p{L}*|раб\p{L}*/iu },
     { tag: "whipped_cream", pattern: /сливк\p{L}*/iu },
-    { tag: "oral", pattern: /кун{1,2}илингус|минет|фелляци|оральн\p{L}*\s+секс|(?:клитор|вульв|пенис|член).{0,35}(?:язык|лиз|ртом)|(?:язык|лиз|ртом).{0,35}(?:клитор|вульв|пенис|член)/iu },
+    { tag: "oral", pattern: /куни|куннилингус|минет|фелляци|оральн\p{L}*\s+секс|(?:клитор|вульв|пенис|член).{0,35}(?:язык|лиз|ртом)|(?:язык|лиз|ртом).{0,35}(?:клитор|вульв|пенис|член)/iu },
     { tag: "sex_toy", pattern: /игрушк|вибратор|секс.?шоп/iu },
     { tag: "sensory_play", pattern: /завяз\p{L}*.{0,20}глаз|маск\p{L}*.{0,20}сна|л[её]д|на\s+ощуп|зеркал|темнот|полумрак|свеч\p{L}*|музык\p{L}*/iu },
     { tag: "edging", pattern: /до\s+края|на\s+краю|оргазм|не\s+давай.{0,35}законч|останов\p{L}*.{0,25}снова/iu },
     { tag: "sexual_position", pattern: /позиц\p{L}*|в\s+позе|стоя.{0,25}(?:секс|заним)|поз[аы]\s+ложек|на\s+четвереньк|оседла\p{L}*/iu },
-    { tag: "penetrative_sex", pattern: /проникающ\p{L}*\s+секс|вагинальн\p{L}*\s+секс|проникнов\p{L}*|заним\p{L}*.{0,25}секс|займ\p{L}*.{0,25}секс|секс.{0,25}проник/iu },
+    { tag: "penetrative_sex", pattern: /проникающ\p{L}*\s+секс|вагинальн\p{L}*\s+секс|проникнов\p{L}*|заним\p{L}*.{0,25}секс|секс.{0,25}проник/iu },
     { tag: "manual_stimulation", pattern: /мастурб|пальц\p{L}*|ладон\p{L}*|рук\p{L}*.{0,25}(?:ласк|стимул)|стимулир\p{L}*.{0,25}(?:рук|пальц)/iu },
     { tag: "erotic_massage", pattern: /массаж/iu },
     { tag: "kiss", pattern: /поцел/iu },
@@ -137,7 +139,8 @@ const TASK_VARIATION_RULES: Record<string, Array<{ tag: TaskVariationTag; patter
     { tag: "mutual_masturbation", pattern: /mutual\s+masturb|masturb\w*.{0,30}each other|each other.{0,30}masturb/iu },
     { tag: "bath_shower", pattern: /shower|bath/iu },
     { tag: "parked_car", pattern: /parked car|inside (?:a |the )?car/iu },
-    { tag: "intimate_photo", pattern: /intimate.{0,20}(?:photo|picture)|(?:photo|picture).{0,20}intimate/iu },
+    { tag: "intimate_photo", pattern: /intimate.{0,20}(?:photo|picture)|(?:photo|picture).{0,20}intimate|erotic.{0,20}(?:nude|naked).{0,12}(?:photo|picture)|(?:photo|picture).{0,30}(?:nude|naked)|(?:nude|naked).{0,12}(?:erotic\s+)?(?:photo|picture)/iu },
+    { tag: "clothing_tease", pattern: /(?:oversized|loose)\s+(?:t-?shirt|shirt)|nothing underneath|without underwear/iu },
     { tag: "submission", pattern: /submission|submissive|slave/iu },
     { tag: "whipped_cream", pattern: /whipped cream/iu },
     { tag: "oral", pattern: /cunnilingus|fellatio|blow\s?job|oral sex|(?:lick|suck|tongue).{0,35}(?:clitoris|vulva|vagina|penis|cock)|(?:clitoris|vulva|vagina|penis|cock).{0,35}(?:lick|suck|tongue)/iu },
@@ -160,7 +163,8 @@ const TASK_VARIATION_RULES: Record<string, Array<{ tag: TaskVariationTag; patter
     { tag: "mutual_masturbation", pattern: /आपसी\s+हस्तमैथुन|एक-दूसरे.{0,30}(?:हस्तमैथुन|मास्टरबेशन)/u },
     { tag: "bath_shower", pattern: /शॉवर|नहाने|स्नान|बाथटब|टब/u },
     { tag: "parked_car", pattern: /कार|गाड़ी/u },
-    { tag: "intimate_photo", pattern: /अंतरंग.{0,20}(?:फ़ोटो|फोटो|तस्वीर)/u },
+    { tag: "intimate_photo", pattern: /अंतरंग.{0,20}(?:फ़ोटो|फोटो|तस्वीर)|कामुक.{0,20}नग्न.{0,20}(?:फ़ोटो|फोटो|तस्वीर)|नग्न.{0,20}(?:फ़ोटो|फोटो|तस्वीर)/u },
+    { tag: "clothing_tease", pattern: /(?:ढीली.{0,20}(?:कमीज़|शर्ट)|(?:कमीज़|शर्ट).{0,30}बिना\s+(?:अंतर्वस्त्र|अंडरवियर)|बिना\s+(?:अंतर्वस्त्र|अंडरवियर).{0,35}(?:कमीज़|शर्ट))/u },
     { tag: "submission", pattern: /समर्पण|आज्ञा मान/u },
     { tag: "whipped_cream", pattern: /क्रीम/u },
     { tag: "oral", pattern: /मुखमैथुन|ओरल\s+सेक्स|भगांकुर|क्लिटोरिस|योनि.{0,30}(?:जीभ|चाट)|लिंग.{0,30}(?:जीभ|चाट)/u },
@@ -168,7 +172,7 @@ const TASK_VARIATION_RULES: Record<string, Array<{ tag: TaskVariationTag; patter
     { tag: "sensory_play", pattern: /आँख.{0,15}बंद|आंख.{0,15}बंद|बर्फ|अंधेर|आईना|दर्पण|मोमबत्ती|संगीत/u },
     { tag: "edging", pattern: /चरमोत्कर्ष|ऑर्गैज़्म|ऑर्गेज़्म|रोक.{0,20}फिर/u },
     { tag: "sexual_position", pattern: /पोज़िशन|स्थिति|खड़े.{0,20}सेक्स|लेटे.{0,20}सेक्स/u },
-    { tag: "penetrative_sex", pattern: /प्रवेश|योनि.{0,20}सेक्स|संभोग|सेक्स.{0,15}(?:करें|करो|शुरू)/u },
+    { tag: "penetrative_sex", pattern: /प्रवेश|योनि.{0,20}सेक्स|संभोग/u },
     { tag: "manual_stimulation", pattern: /हस्तमैथुन|उँगल|उंगली|हाथों से.{0,25}(?:सहल|उत्तेजित)/u },
     { tag: "erotic_massage", pattern: /मालिश/u },
     { tag: "kiss", pattern: /चूम/u },
@@ -183,7 +187,8 @@ const TASK_VARIATION_RULES: Record<string, Array<{ tag: TaskVariationTag; patter
     { tag: "mutual_masturbation", pattern: /masturbaç\p{L}*.{0,30}(?:um ao outro|uma à outra|mutuamente)|masturbem.{0,25}um ao outro/iu },
     { tag: "bath_shower", pattern: /chuveiro|banho|banheira/iu },
     { tag: "parked_car", pattern: /carro estacionado|dentro do carro/iu },
-    { tag: "intimate_photo", pattern: /foto íntim[ao]|íntim[ao].{0,15}foto/iu },
+    { tag: "intimate_photo", pattern: /fotos?\s+íntim[ao]s?|íntim[ao]s?.{0,15}fotos?|fotos?\s+erótic[ao]s?.{0,35}(?:corpo nu|corpo despido)/iu },
+    { tag: "clothing_tease", pattern: /(?:camiseta|camisa).{0,35}sem\s+(?:roupa íntima|calcinha|cueca)|sem\s+(?:roupa íntima|calcinha|cueca).{0,35}(?:camiseta|camisa)|(?:camiseta|camisa)\s+(?:larga|ampla|folgada)/iu },
     { tag: "submission", pattern: /submissão|submisso|escravo/iu },
     { tag: "whipped_cream", pattern: /chantilly|creme batido/iu },
     { tag: "oral", pattern: /cunnilingus|fellatio|boquete|sexo oral|(?:língua|lambe|chupe).{0,35}(?:clitóris|vulva|vagina|pênis|penis)|(?:clitóris|vulva|vagina|pênis|penis).{0,35}(?:língua|lambe|chupe)/iu },
@@ -191,7 +196,7 @@ const TASK_VARIATION_RULES: Record<string, Array<{ tag: TaskVariationTag; patter
     { tag: "sensory_play", pattern: /venda.{0,15}(?:olhos|olho)|gelo|no escuro|espelho|vela|música|pelo toque/iu },
     { tag: "edging", pattern: /limite do prazer|orgasmo|clímax|pare.{0,20}continue/iu },
     { tag: "sexual_position", pattern: /posição|de conchinha|em pé.{0,20}sexo|de quatro|cavalg/iu },
-    { tag: "penetrative_sex", pattern: /sexo vaginal|penetraç\p{L}*|relação sexual|(?:faç\p{L}*|revezem-se).{0,15}sexo/iu },
+    { tag: "penetrative_sex", pattern: /sexo vaginal|penetraç\p{L}*|relação sexual/iu },
     { tag: "manual_stimulation", pattern: /masturbaç\p{L}*|ded\p{L}*|mãos?.{0,25}(?:genitais|prazer|clitóris|pênis)/iu },
     { tag: "erotic_massage", pattern: /massagem/iu },
     { tag: "kiss", pattern: /beij\p{L}*/iu },
@@ -206,7 +211,8 @@ const TASK_VARIATION_RULES: Record<string, Array<{ tag: TaskVariationTag; patter
     { tag: "mutual_masturbation", pattern: /masturbaci\p{L}*.{0,30}(?:mutuamente|el uno al otro|una a la otra)|mastúrben\p{L}*.{0,25}uno al otro/iu },
     { tag: "bath_shower", pattern: /ducha|baño|bañera/iu },
     { tag: "parked_car", pattern: /coche aparcado|auto estacionado|dentro del coche/iu },
-    { tag: "intimate_photo", pattern: /foto íntim[ao]|íntim[ao].{0,15}foto/iu },
+    { tag: "intimate_photo", pattern: /fotos?\s+íntim[ao]s?|íntim[ao]s?.{0,15}fotos?|fotos?\s+erótic[ao]s?.{0,35}cuerpo desnudo/iu },
+    { tag: "clothing_tease", pattern: /(?:camiseta|camisa).{0,35}sin\s+(?:ropa interior|bragas|calzoncillos)|sin\s+(?:ropa interior|bragas|calzoncillos).{0,35}(?:camiseta|camisa)|(?:camiseta|camisa)\s+(?:amplia|holgada|suelta)/iu },
     { tag: "submission", pattern: /sumisión|sumiso|esclavo/iu },
     { tag: "whipped_cream", pattern: /nata montada|crema batida/iu },
     { tag: "oral", pattern: /cunnilingus|felaci[oó]n|mamad[ao]|sexo oral|(?:lengua|lame|chupa).{0,35}(?:cl[ií]toris|vulva|vagina|pene)|(?:cl[ií]toris|vulva|vagina|pene).{0,35}(?:lengua|lame|chupa)/iu },
@@ -214,7 +220,7 @@ const TASK_VARIATION_RULES: Record<string, Array<{ tag: TaskVariationTag; patter
     { tag: "sensory_play", pattern: /venda.{0,15}(?:ojos|ojo)|hielo|a oscuras|espejo|vela|música|por el tacto/iu },
     { tag: "edging", pattern: /al borde|orgasmo|clímax|para.{0,20}y.{0,20}continúa/iu },
     { tag: "sexual_position", pattern: /posición|de cucharita|de pie.{0,20}sexo|a cuatro patas|cabalga/iu },
-    { tag: "penetrative_sex", pattern: /sexo vaginal|penetraci\p{L}*|relaciones sexuales|(?:hagan|haz|practiquen|practica|tengan|ten).{0,20}sexo/iu },
+    { tag: "penetrative_sex", pattern: /sexo vaginal|penetraci\p{L}*|relaciones sexuales/iu },
     { tag: "manual_stimulation", pattern: /masturbaci\p{L}*|ded\p{L}*|manos?.{0,25}(?:genitales|placer|cl[ií]toris|pene)/iu },
     { tag: "erotic_massage", pattern: /masaje/iu },
     { tag: "kiss", pattern: /bes\p{L}*/iu },
@@ -314,10 +320,10 @@ interface OralActMarkers {
 
 const ORAL_ACT_MARKERS: Record<string, OralActMarkers> = {
   ru: {
-    action: /кун{1,2}илингус|минет|фелляци|оральн\p{L}*\s+секс|(?:лиз\p{L}*|язык\p{L}*).{0,35}(?:клитор|вульв|пенис|член)|(?:клитор|вульв|пенис|член).{0,35}(?:лиз\p{L}*|язык\p{L}*)/iu,
-    femaleRecipient: /кун{1,2}илингус|клитор|вульв|влагалищ|вагин/iu,
+    action: /куни|куннилингус|минет|фелляци|оральн\p{L}*\s+секс|(?:лиз\p{L}*|язык\p{L}*).{0,35}(?:клитор|вульв|пенис|член)|(?:клитор|вульв|пенис|член).{0,35}(?:лиз\p{L}*|язык\p{L}*)/iu,
+    femaleRecipient: /куни|куннилингус|клитор|вульв|влагалищ|вагин/iu,
     maleRecipient: /минет|фелляци|пенис|член/iu,
-    ambiguous: /(?:кун{1,2}илингус|минет|фелляци)\s*[/|]\s*(?:кун{1,2}илингус|минет|фелляци)|(?:е[её]|ему|его)\s*[/|]\s*(?:е[её]|ему|его)|(?:она|он)\s*[/|]\s*(?:он|она)/iu,
+    ambiguous: /(?:куни|куннилингус|минет|фелляци)\s*[/|]\s*(?:куни|куннилингус|минет|фелляци)|(?:е[её]|ему|его)\s*[/|]\s*(?:е[её]|ему|его)|(?:она|он)\s*[/|]\s*(?:он|она)/iu,
   },
   en: {
     action: /cunnilingus|fellatio|blow\s?job|oral sex|(?:lick\w*|tongue).{0,35}(?:clitoris|vulva|vagina|penis|cock)|(?:clitoris|vulva|vagina|penis|cock).{0,35}(?:lick\w*|tongue)/iu,
@@ -419,24 +425,15 @@ const SHARED_TASK_MARKERS: Record<string, RegExp> = {
 };
 
 const CONCRETE_SEXUAL_ACT_MARKERS: Record<string, RegExp> = {
-  ru: /(?:оральн\p{L}*\s+секс|оральн\p{L}*\s+ласк|секс\s+ртом|минет|кун{1,2}илингус|(?:займ|заним)\p{L}*.{0,25}секс|вагинальн\p{L}*\s+секс|вагинальн\p{L}*\s+проник|мастурбац\p{L}*|мастурбир\p{L}*|дроч\p{L}*|пенис\p{L}*|клитор\p{L}*|генитал\p{L}*|интимн\p{L}*\s+зон\p{L}*|внутренн\p{L}*\s+бедр\p{L}*|сосок\p{L}*|груд\p{L}*|ягодиц\p{L}*|ласкай|ласка\p{L}*|поглаж\p{L}*|прикас\p{L}*|прикосн\p{L}*|массаж\p{L}*|массиру\p{L}*|разде\p{L}*|сними\p{L}*\s+(?:одежд\p{L}*|бель[её]|плать\p{L}*)|возьми\p{L}*\s+(?:партн[её]ра|его|её)\s+(?:в\s+)?рук\p{L}*|стимулиру\p{L}*|дразни\p{L}*|доведи.{0,40}(?:до\s+)?(?:самого\s+)?(?:края|конца|оргазм\p{L}*)|шл[её]п\p{L}*|прикуси\p{L}*|свяж\p{L}*|завяж\p{L}*|вибратор\p{L}*|секс\p{L}*[- ]поз\p{L}*)/iu,
+  ru: /(?:оральн\p{L}*\s+секс|оральн\p{L}*\s+ласк|секс\s+ртом|минет|кунилингус|вагинальн\p{L}*\s+секс|вагинальн\p{L}*\s+проник|мастурбац\p{L}*|мастурбир\p{L}*|дроч\p{L}*|пенис\p{L}*|клитор\p{L}*|генитал\p{L}*|интимн\p{L}*\s+зон\p{L}*|внутренн\p{L}*\s+бедр\p{L}*|сосок\p{L}*|груд\p{L}*|ягодиц\p{L}*|ласкай|ласка\p{L}*|поглаж\p{L}*|прикас\p{L}*|прикосн\p{L}*|массаж\p{L}*|массиру\p{L}*|разде\p{L}*|сними\p{L}*\s+(?:одежд\p{L}*|бель[её]|плать\p{L}*)|возьми\p{L}*\s+(?:партн[её]ра|его|её)\s+(?:в\s+)?рук\p{L}*|стимулиру\p{L}*|дразни\p{L}*|доведи.{0,40}(?:до\s+)?(?:самого\s+)?(?:края|конца|оргазм\p{L}*)|шл[её]п\p{L}*|прикуси\p{L}*|свяж\p{L}*|завяж\p{L}*|вибратор\p{L}*|секс\p{L}*[- ]поз\p{L}*)/iu,
   en: /(?:oral sex|cunnilingus|fellatio|vaginal sex|vaginal intercourse|penetrat\w*|intercourse|mutual masturbation|masturbat\w*|penis|clitoris|genitals|intimate area|inner thighs|nipples?|breasts?|buttocks|caress\w*|stroke\w*|fondl\w*|massage\w*|stimulat\w*|teas\w*|edg(?:e|ing)|spank\w*|bind\w*|restrain\w*|blindfold\w*|lick\w*|suck\w*|finger\w*|grind\w*|rub\w*|undress\w*|strip(?:ped|ping)?|take off.{0,30}clothes|remove.{0,30}clothes|vibrator|sex toy|use.{0,20}mouth|mouth.{0,50}(?:partner|body|genitals|penis|clitoris)|take.{0,30}partner.{0,20}in.{0,10}(?:your )?hand|use.{0,20}hand.{0,30}pleasure|bring.{0,30}to the edge|dirty talk.{0,60}(?:touch|stroke|lick|suck|spank|masturbat|penetrat))/iu,
   hi: /(?:ओरल सेक्स|मुख मैथुन|योनि सेक्स|योनि में प्रवेश|योनि प्रवेश|हस्तमैथुन|मास्टर्बेशन|लिंग|क्लिटोरिस|जननांग|निप्पल|स्तन|सीना|जांघ|नितंब|अंतरंग जगह|मालिश|मसाज|सहल\p{L}*|स्पर्श\p{L}*|छू\p{L}*|उत्तेजित\p{L}*|रगड़\p{L}*|चाट\p{L}*|चूस\p{L}*|उंगल\p{L}*|हाथों से|थप्पड़|बांध\p{L}*|बाँध\p{L}*|पट्टी बांध|कपड़े उतार|कपड़े निकाल|वाइब्रेटर|सेक्स टॉय|किनारे तक|कगार तक|चरमोत्कर्ष तक)/u,
   pt: /(?:sexo oral|sexo vaginal|penetraç\w*|masturbaç\w*|masturb\p{L}*|pênis|clitóris|genitais|mamilos?|seios|coxas internas|nádegas|acarici\p{L}*|massage\p{L}*|estimula\p{L}*|provoca\p{L}*|esfrega\p{L}*|lambe\p{L}*|chupa\p{L}*|dedilha\p{L}*|despe\p{L}*|tir[ae].{0,30}roupa|tirem.{0,30}roupa|palmad\p{L}*|amarr\p{L}*|vend\p{L}*|vibrador|brinquedo sexual|beira|limite do prazer|chegue ao orgasmo|leve.{0,30}(?:beira|limite)|estimula.{0,30}(?:corpo|pele|seios|genitais))/iu,
   es: /(?:sexo oral|sexo vaginal|penetraci\w*|masturbaci\w*|masturb\p{L}*|pene|clítoris|genital\p{L}*|pezones?|pechos?|muslos internos|nalgas|acarici\p{L}*|masaje\p{L}*|estimula\p{L}*|provoca\p{L}*|frota\p{L}*|lam\p{L}*|chup\p{L}*|ded\p{L}*|desnúd\p{L}*|quítate.{0,30}ropa|quítale.{0,30}ropa|azot\p{L}*|ata\p{L}*|vend\p{L}*|vibrador|juguete sexual|al borde del orgasmo|borde|lleva.{0,30}(?:al límite|al borde)|estimula.{0,30}(?:cuerpo|piel|pechos|genitales))/iu,
 };
 
-const PLAIN_SEX_ACT_MARKERS: Record<string, RegExp> = {
-  ru: /(?:займ|заним)\p{L}*.{0,25}секс/iu,
-  en: /\b(?:have|having|had)\b.{0,25}\bsex\b/iu,
-  hi: /सेक्स.{0,25}(?:करें|करो|करना|करते|शुरू)/u,
-  pt: /(?:faç\p{L}*|revezem-se).{0,15}sexo/iu,
-  es: /(?:hagan|haz|practiquen|practica|tengan|ten).{0,20}sexo/iu,
-};
-const SIMPLE_RUSSIAN_SEX_MARKER = /секс/iu;
-
 const HARD_SEXUAL_ACT_MARKERS: Record<string, RegExp> = {
-  ru: /(?:взаимн\p{L}*.{0,30}оральн\p{L}*.{0,30}ласк|оральн\p{L}*\s+секс|минет|кун{1,2}илингус|(?:займ|заним)\p{L}*.{0,25}секс|проникающ\p{L}*\s+секс|вагинальн\p{L}*\s+секс|анальн\p{L}*\s+секс|мастурбац\p{L}*|мастурбир\p{L}*|дроч\p{L}*|секс.{0,40}позици|позици.{0,25}секс|проник\p{L}*.{0,35}(?:влагалищ|анус|пенис|палец|игрушк)|(?:клитор|пенис|член|генитал\p{L}*|влагалищ\p{L}*|анус).{0,45}(?:стимулиру|ласкай|ласка|поглаж|лиж|сос|вибратор|пальц|ввод|проник|тр[иу])|(?:стимулиру|ласкай|ласка|поглаж|лиж|сос|вибратор|пальц|ввод|проник|тр[иу]).{0,45}(?:клитор|пенис|член|генитал\p{L}*|влагалищ\p{L}*|анус)|(?:сосок\p{L}*|груд\p{L}*|ягодиц\p{L}*).{0,35}(?:шл[её]п|сильно|жёстк|прикус)|доведи.{0,60}(?:оргазм|кра[юя]).{0,60}(?:рук|пальц|язык|рот|вибратор|пенис|клитор))/iu,
+  ru: /(?:взаимн\p{L}*.{0,30}оральн\p{L}*.{0,30}ласк|оральн\p{L}*\s+секс|минет|кунилингус|проникающ\p{L}*\s+секс|вагинальн\p{L}*\s+секс|анальн\p{L}*\s+секс|мастурбац\p{L}*|мастурбир\p{L}*|дроч\p{L}*|секс.{0,40}позици|позици.{0,25}секс|проник\p{L}*.{0,35}(?:влагалищ|анус|пенис|палец|игрушк)|(?:клитор|пенис|член|генитал\p{L}*|влагалищ\p{L}*|анус).{0,45}(?:стимулиру|ласкай|ласка|поглаж|лиж|сос|вибратор|пальц|ввод|проник|тр[иу])|(?:стимулиру|ласкай|ласка|поглаж|лиж|сос|вибратор|пальц|ввод|проник|тр[иу]).{0,45}(?:клитор|пенис|член|генитал\p{L}*|влагалищ\p{L}*|анус)|(?:сосок\p{L}*|груд\p{L}*|ягодиц\p{L}*).{0,35}(?:шл[её]п|сильно|жёстк|прикус)|доведи.{0,60}(?:оргазм|кра[юя]).{0,60}(?:рук|пальц|язык|рот|вибратор|пенис|клитор))/iu,
   en: /(?:oral sex|mutual oral stimulation|mutual oral pleasure|cunnilingus|fellatio|blow ?job|vaginal sex|anal sex|intercourse|penetrat\w*|masturbat\w*|hand ?job|fingering|sex.{0,40}position|position.{0,25}sex|finger.{0,35}(?:vagina|clit|genital|anus)|(?:clitoris|penis|genitals|vulva|vagina|anus).{0,45}(?:stimulat|lick|suck|finger|rub|stroke|vibrator|penetrat|enter|grind)|(?:stimulat|lick|suck|finger|rub|stroke|vibrator|penetrat|enter|grind).{0,45}(?:clitoris|penis|genitals|vulva|vagina|anus)|(?:nipples?|breasts?|buttocks|ass).{0,35}(?:spank|slap|bite|squeeze)|(?:spank|slap|bite|squeeze).{0,35}(?:nipples?|breasts?|buttocks|ass)|bring.{0,50}(?:orgasm|climax|edge).{0,50}(?:hand|finger|mouth|tongue|vibrator|penis|clitoris|penetrat))/iu,
   hi: /(?:ओरल\s+सेक्स|मुख\s+मैथुन|योनि\s+सेक्स|गुदा\s+सेक्स|प्रवेश\s+वाल[ाे]\s+सेक्स|हस्तमैथुन|मास्टर्बेशन|सेक्स.{0,30}स्थिति|स्थिति.{0,25}सेक्स|प्रवेश.{0,35}(?:योनि|गुदा|लिंग|उंगली|खिलौना)|(?:क्लिटोरिस|लिंग|जननांग|योनि|गुदा).{0,40}(?:उत्तेजित|सहल|स्पर्श|रगड़|वाइब्रेटर|उंगली|प्रवेश|चाट|चूस)|(?:उत्तेजित|सहल|स्पर्श|रगड़|वाइब्रेटर|उंगली|प्रवेश|चाट|चूस).{0,40}(?:क्लिटोरिस|लिंग|जननांग|योनि|गुदा)|(?:स्तन|नितंब|निप्पल).{0,30}(?:थप्पड़|काट|दबाव)|(?:थप्पड़|काट|दबाव).{0,30}(?:स्तन|नितंब|निप्पल))/u,
   pt: /(?:sexo oral|cunnilingus|fellatio|boquete|sexo vaginal|sexo anal|penetraç\p{L}*|penetr\p{L}*|masturb\p{L}*|sexo.{0,40}posição|posição.{0,25}sexo|(?:clitóris|pênis|genitais|vulva|vagina|ânus).{0,45}(?:estimula|acaricia|esfrega|lambe|chupa|dedilha|vibrador|penetra|introduz)|(?:estimula|acaricia|esfrega|lambe|chupa|dedilha|vibrador|penetra|introduz).{0,45}(?:clitóris|pênis|genitais|vulva|vagina|ânus)|(?:mamilos?|seios|nádegas).{0,35}(?:bate|palmad|morde|aperta)|(?:bate|palmad|morde|aperta).{0,35}(?:mamilos?|seios|nádegas)|leva.{0,50}(?:orgasmo|limite).{0,50}(?:mão|dedo|boca|língua|vibrador|penetra))/iu,
@@ -452,25 +449,7 @@ const HARD_AUXILIARY_ACT_MARKERS: Record<string, RegExp> = {
 };
 
 export function getTaskQualityRules(lang: string, mode: "solo" | "together" = "together"): string {
-  const sourceRules = QUALITY_RULES[lang] ?? QUALITY_RULES.en;
-  const obsoleteRoleplayRules: Record<string, RegExp> = {
-    ru: /Это реальное задание, не ролевая игра: без вымышленных персонажей, сюжета и длинных диалогов\./u,
-    en: /This is a real activity, not roleplay: no fictional characters, plot, or long dialogue\./u,
-    hi: /यह वास्तविक गतिविधि है, भूमिका-अभिनय नहीं: काल्पनिक पात्र, कहानी या लंबा संवाद नहीं।/u,
-    pt: /Esta é uma atividade real, não uma interpretação: sem personagens fictícios, enredo ou diálogos longos\./u,
-    es: /Es una actividad real, no una interpretación: sin personajes ficticios, trama ni diálogos largos\./u,
-  };
-  const conciseTaskRules: Record<string, string> = {
-    ru: "Не превращай задание в длинную сцену, сюжет или диалог; короткая игра с властью допустима только в «Харде» во «Вместе» и с конкретным сексуальным действием.",
-    en: "Keep the task short, without a plot or long dialogue; brief power-play roleplay is allowed only in Together Hard and must include a concrete sexual act.",
-    hi: "काम को छोटा रखें—कहानी या लंबा संवाद नहीं; संक्षिप्त पावर-प्ले भूमिका केवल Together Hard में और ठोस यौन क्रिया के साथ हो सकती है।",
-    pt: "Mantenha a tarefa curta, sem enredo ou diálogo longo; uma breve interpretação de poder só é permitida em Together Hard e deve incluir um ato sexual concreto.",
-    es: "Mantén la tarea breve, sin trama ni diálogo largo; una interpretación breve de poder solo se permite en Together Hard y debe incluir un acto sexual concreto.",
-  };
-  const languageRules = sourceRules.replace(
-    obsoleteRoleplayRules[lang] ?? obsoleteRoleplayRules.en,
-    conciseTaskRules[lang] ?? conciseTaskRules.en,
-  );
+  const languageRules = QUALITY_RULES[lang] ?? QUALITY_RULES.en;
   const modeRule = MODE_RULES[lang]?.[mode] ?? MODE_RULES.en[mode];
   const sharedFormatRule = SHARED_TASK_FORMAT_RULES[lang] ?? SHARED_TASK_FORMAT_RULES.en;
   return mode === "together"
@@ -491,10 +470,7 @@ export function isTaskTextModeAppropriate(text: string, lang: string, mode: "sol
 
 export function hasConcreteSexualAct(text: string, lang: string): boolean {
   const marker = CONCRETE_SEXUAL_ACT_MARKERS[lang] ?? CONCRETE_SEXUAL_ACT_MARKERS.en;
-  const normalized = text.replace(/\s+/gu, " ").trim();
-  return marker.test(normalized)
-    || (PLAIN_SEX_ACT_MARKERS[lang]?.test(normalized) ?? false)
-    || (lang === "ru" && SIMPLE_RUSSIAN_SEX_MARKER.test(normalized));
+  return marker.test(text.replace(/\s+/gu, " ").trim());
 }
 
 const ANAL_SEXUAL_ACT_MARKERS: Record<string, RegExp> = {
@@ -505,35 +481,16 @@ const ANAL_SEXUAL_ACT_MARKERS: Record<string, RegExp> = {
   es: /(?:estimula\p{L}*|penetr\p{L}*|sexo|caricia)\s+anal|ano.{0,35}(?:caricia|dedo|juguete|penetr)/iu,
 };
 
-const SEX_TOY_ACT_MARKERS: Record<string, RegExp> = {
-  ru: /(?:вибратор|секс[- ]?игрушк\p{L}*|страпон).{0,70}(?:клитор|вульв\p{L}*|пенис|член|генитал\p{L}*|анус)|(?:клитор|вульв\p{L}*|пенис|член|генитал\p{L}*|анус).{0,70}(?:вибратор|секс[- ]?игрушк\p{L}*|страпон)/iu,
-  en: /(?:vibrator|sex toy|strap[- ]?on|dildo).{0,70}(?:clitoris|vulva|penis|cock|genitals?|anus)|(?:clitoris|vulva|penis|cock|genitals?|anus).{0,70}(?:vibrator|sex toy|strap[- ]?on|dildo)/iu,
-  hi: /(?:वाइब्रेटर|सेक्स\s*टॉय|डिल्डो).{0,70}(?:भगांकुर|क्लिटोरिस|लिंग|जननांग|गुदा|योनि)|(?:भगांकुर|क्लिटोरिस|लिंग|जननांग|गुदा|योनि).{0,70}(?:वाइब्रेटर|सेक्स\s*टॉय|डिल्डो)/u,
-  pt: /(?:vibrador|brinquedo sexual|consolo|dildo).{0,70}(?:clitóris|vulva|pênis|penis|genitais|ânus)|(?:clitóris|vulva|pênis|penis|genitais|ânus).{0,70}(?:vibrador|brinquedo sexual|consolo|dildo)/iu,
-  es: /(?:vibrador|juguete sexual|consolador|dildo).{0,70}(?:clítoris|vulva|pene|genital\p{L}*|ano)|(?:clítoris|vulva|pene|genital\p{L}*|ano).{0,70}(?:vibrador|juguete sexual|consolador|dildo)/iu,
-};
-
-const NATURAL_INTERCOURSE_MARKERS: Record<string, RegExp> = {
-  ru: /(?<![\p{L}])(?:займ|заним)\p{L}*.{0,25}секс(?!\p{L})/iu,
-};
-
 export function hasHardSexualAct(text: string, lang: string): boolean {
   const normalized = text.replace(/\s+/gu, " ").trim();
   const directMarker = HARD_SEXUAL_ACT_MARKERS[lang] ?? HARD_SEXUAL_ACT_MARKERS.en;
   const auxiliaryMarker = HARD_AUXILIARY_ACT_MARKERS[lang] ?? HARD_AUXILIARY_ACT_MARKERS.en;
   const analMarker = ANAL_SEXUAL_ACT_MARKERS[lang] ?? ANAL_SEXUAL_ACT_MARKERS.en;
-  const sexToyMarker = SEX_TOY_ACT_MARKERS[lang] ?? SEX_TOY_ACT_MARKERS.en;
-  return directMarker.test(normalized)
-    || (PLAIN_SEX_ACT_MARKERS[lang]?.test(normalized) ?? false)
-    || (lang === "ru" && SIMPLE_RUSSIAN_SEX_MARKER.test(normalized))
-    || (NATURAL_INTERCOURSE_MARKERS[lang]?.test(normalized) ?? false)
-    || auxiliaryMarker.test(normalized)
-    || analMarker.test(normalized)
-    || sexToyMarker.test(normalized);
+  return directMarker.test(normalized) || auxiliaryMarker.test(normalized) || analMarker.test(normalized);
 }
 
 const EXPLICIT_SEX_ACT_MARKERS: Record<string, RegExp> = {
-  ru: /(?:оральн\p{L}*\s+секс|взаимн\p{L}*.{0,20}оральн\p{L}*.{0,20}ласк|минет|кун{1,2}илингус|вагинальн\p{L}*\s+секс|анальн\p{L}*\s+секс|проникнов\p{L}*|мастурбац\p{L}*|мастурбир\p{L}*|дроч\p{L}*|стимулиру\p{L}*.{0,25}(?:клитор|пенис|генитал|влагалищ)|(?:клитор|пенис|генитал|влагалищ).{0,25}стимулиру\p{L}*)/iu,
+  ru: /(?:оральн\p{L}*\s+секс|взаимн\p{L}*.{0,20}оральн\p{L}*.{0,20}ласк|минет|кунилингус|вагинальн\p{L}*\s+секс|анальн\p{L}*\s+секс|проникнов\p{L}*|мастурбац\p{L}*|мастурбир\p{L}*|дроч\p{L}*|стимулиру\p{L}*.{0,25}(?:клитор|пенис|генитал|влагалищ)|(?:клитор|пенис|генитал|влагалищ).{0,25}стимулиру\p{L}*)/iu,
   en: /(?:oral sex|mutual oral stimulation|mutual oral pleasure|cunnilingus|fellatio|blow ?job|vaginal sex|anal sex|intercourse|penetrat\w*|masturbat\w*|hand ?job|fingering|stimulat\w*.{0,25}(?:clitoris|penis|genitals|vagina)|(?:clitoris|penis|genitals|vagina).{0,25}stimulat\w*)/iu,
   hi: /(?:ओरल\s+सेक्स|मुख\s+मैथुन|योनि\s+सेक्स|गुदा\s+सेक्स|प्रवेश|हस्तमैथुन|मास्टर्बेशन|उत्तेजित.{0,20}(?:भगांकुर|लिंग|जननांग)|(?:भगांकुर|लिंग|जननांग).{0,20}उत्तेजित)/u,
   pt: /(?:sexo oral|sexo vaginal|sexo anal|penetraç\p{L}*|masturbaç\p{L}*|masturb\p{L}*|cunnilingus|fellatio|boquete|estimula\p{L}*.{0,25}(?:clitóris|pênis|genitais)|(?:clitóris|pênis|genitais).{0,25}estimula\p{L}*)/iu,
@@ -546,6 +503,14 @@ const NONSEXUAL_CATEGORY_MARKERS: Record<string, RegExp> = {
   hi: /(?:लिंग|भगांकुर|क्लिटोरिस|जननांग|योनि|गुदा|अंतरंग\s+जगह|कामुक|पोर्न|कपड़े\s+(?:उतार|निकाल))/u,
   pt: /(?:pênis|penis|pau|clitóris|genitais|vulva|vagina|ânus|íntim[oa]s?\s+área|erótic\p{L}*|porn[oô]|despe\p{L}*)/iu,
   es: /(?:pene|clítoris|genital\p{L}*|vulva|vagina|ano|zona\s+íntima|erótic\p{L}*|porno|desnúd\p{L}*|quítate.{0,30}ropa)/iu,
+};
+
+const PASSION_INTIMATE_MEDIA_MARKERS: Record<string, RegExp> = {
+  ru: /(?:интимн\p{L}*.{0,20}(?:фото|видео|сним)|(?:фото|видео|сним).{0,20}(?:интимн\p{L}*|обнаж[её]нн\p{L}*|гол\p{L}*\s+тел)|нюдс|обнаж[её]нн\p{L}*.{0,15}(?:фото|видео))/iu,
+  en: /(?:intimate.{0,20}(?:photo|picture|video|clip)|(?:photo|picture|video|clip).{0,20}(?:intimate|nude|naked)|(?:nude|naked).{0,20}(?:photo|picture|video|clip)|erotic selfie)/iu,
+  hi: /(?:अंतरंग.{0,20}(?:फ़ोटो|फोटो|तस्वीर|वीडियो)|(?:फ़ोटो|फोटो|तस्वीर|वीडियो).{0,20}(?:अंतरंग|नग्न)|नग्न.{0,20}(?:फ़ोटो|फोटो|तस्वीर|वीडियो))/u,
+  pt: /(?:foto[s]?\s+íntim[ao]s?|vídeo[s]?\s+íntim[ao]s?|(?:foto|vídeo).{0,20}(?:nu[ao]|despid[ao])|(?:nu[ao]|despid[ao]).{0,20}(?:foto|vídeo)|selfie erótic[ao])/iu,
+  es: /(?:foto[s]?\s+íntim[ao]s?|vídeo[s]?\s+íntim[ao]s?|(?:foto|vídeo).{0,20}(?:desnud[ao]|íntim[ao])|(?:desnud[ao]|íntim[ao]).{0,20}(?:foto|vídeo)|selfi erótic[ao])/iu,
 };
 
 const CLINICAL_INTERCOURSE_LABELS: Record<string, RegExp> = {
@@ -562,13 +527,12 @@ export function isTaskTextCategoryAppropriate(text: string, category: string, la
   const sexActs = EXPLICIT_SEX_ACT_MARKERS[lang] ?? EXPLICIT_SEX_ACT_MARKERS.en;
   const analActs = ANAL_SEXUAL_ACT_MARKERS[lang] ?? ANAL_SEXUAL_ACT_MARKERS.en;
   const nonsexualMarkers = NONSEXUAL_CATEGORY_MARKERS[lang] ?? NONSEXUAL_CATEGORY_MARKERS.en;
-  const sexToyAct = (SEX_TOY_ACT_MARKERS[lang] ?? SEX_TOY_ACT_MARKERS.en).test(normalized);
-  const isSexualAct = sexActs.test(normalized)
-    || (PLAIN_SEX_ACT_MARKERS[lang]?.test(normalized) ?? false)
-    || analActs.test(normalized)
-    || sexToyAct;
+  const isSexualAct = sexActs.test(normalized) || analActs.test(normalized);
   if (category === "hard") return hasHardSexualAct(normalized, lang);
-  if (category === "passion") return hasHardSexualAct(normalized, lang);
+  if (category === "passion") {
+    return hasHardSexualAct(normalized, lang)
+      || (PASSION_INTIMATE_MEDIA_MARKERS[lang] ?? PASSION_INTIMATE_MEDIA_MARKERS.en).test(normalized);
+  }
   if (category === "desire") return !isSexualAct;
   if (category === "tenderness" || category === "compliments") {
     return !isSexualAct && !nonsexualMarkers.test(normalized);
@@ -576,21 +540,12 @@ export function isTaskTextCategoryAppropriate(text: string, category: string, la
   return false;
 }
 
-export function isTaskTextWellFormed(
-  text: string,
-  lang: string,
-  mode?: "solo" | "together",
-  category?: string,
-): boolean {
+export function isTaskTextWellFormed(text: string, lang: string, mode?: "solo" | "together"): boolean {
   const normalized = text.replace(/\s+/gu, " ").trim();
   if (!normalized) return false;
   if (META_PREFIXES[lang]?.test(normalized)) return false;
   if (INCOMPLETE_ENDINGS[lang]?.test(normalized)) return false;
-  const hasRoleplayFraming = ROLEPLAY_SCENARIO_MARKERS[lang]?.test(normalized) ?? false;
-  const isHardTogetherPowerPlay = category === "hard"
-    && mode === "together"
-    && hasHardSexualAct(normalized, lang);
-  if (hasRoleplayFraming && !isHardTogetherPowerPlay) return false;
+  if (ROLEPLAY_SCENARIO_MARKERS[lang]?.test(normalized)) return false;
   if (CLIMAX_BEFORE_SEXUAL_CONTINUATION[lang]?.test(normalized)
     || SEXUAL_CONTINUATION_AFTER_CLIMAX[lang]?.test(normalized)) return false;
   return true;

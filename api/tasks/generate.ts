@@ -154,23 +154,11 @@ const DAILY_TASK_FALLBACKS: Record<string, StaticPool> = {
       "В ближайшие сутки в свободные минуты отправляйте друг другу обычные селфи с короткими личными комплиментами; фотографии остаются только между вами.",
       "Вечером по очереди назовите одну черту партнёра, которую действительно цените. Добавьте реальный пример, только если он сам вспоминается; ничего не придумывайте.",
       "Каждый из вас отправьте партнёру короткое сообщение о том, что действительно цените в нём или ней сейчас.",
-      "Каждый из вас запишите короткое голосовое с одним конкретным комплиментом; отправьте его в удобный момент дня.",
-      "Обменяйтесь обычными селфи и подпишите каждое одной настоящей деталью, которая вам нравится в партнёре.",
-      "Каждый из вас выберите одну черту характера партнёра и напишите, за что именно вы её цените.",
-      "Отправьте друг другу по одной фотографии из своего дня и подпишите, что в этот момент напомнило вам о партнёре.",
-      "Каждый из вас назовите вслух одну вещь, которую партнёр делает хорошо и которую вы замечаете не всегда.",
-      "Оставьте друг другу короткие записки с точным комплиментом — не общим «ты лучший», а о конкретной черте.",
     ],
     tenderness: [
       "По очереди сделайте друг другу пятиминутный массаж плеч под любимую музыку.",
       "По очереди сделайте друг другу массаж рук с кремом, уделив внимание ладоням и каждому пальцу.",
       "Вместе выберите песню и станцуйте медленный танец без телефонов.",
-      "Когда окажетесь рядом, обнимитесь без телефонов и задержитесь так на несколько спокойных вдохов.",
-      "Каждый из вас приготовьте партнёру его любимый чай или кофе и подайте в любимой кружке.",
-      "Сделайте друг другу массаж кистей с кремом, не торопясь и уделяя внимание каждому пальцу.",
-      "Вместе выберите одну песню и потанцуйте рядом, держась за руки и не отвлекаясь на телефоны.",
-      "Каждый из вас запишите короткое видео с воздушным поцелуем и тёплой фразой для партнёра.",
-      "Помассируйте друг другу голову по несколько минут, пока звучит спокойная песня.",
     ],
     desire: [
       "В течение ближайших суток обменивайтесь короткими флиртующими сообщениями, а при встрече вместе остановитесь на одном долгом поцелуе.",
@@ -179,16 +167,15 @@ const DAILY_TASK_FALLBACKS: Record<string, StaticPool> = {
     ],
     passion: [
       "По очереди занимайтесь оральным сексом, не спеша целуя друг друга и сохраняя тёплый зрительный контакт.",
-      "Вдвоём займитесь сексом в медленном ритме: оставайтесь близко и меняйте темп по ощущениям.",
+      "Вдвоём займитесь вагинальным сексом в медленном ритме: по очереди задавайте темп и оставайтесь близко друг к другу.",
       "По очереди мастурбируйте друг друга руками, меняя нежные прикосновения по реакции партнёра.",
     ],
     hard: [
       "По очереди занимайтесь оральным сексом и прямо, грязными словами называйте, что делаете друг с другом.",
-      "Вместе займитесь сексом в энергичном ритме: он прижимает её к себе и берёт инициативу, а она направляет его движениями и прямо говорит, чего хочет.",
+      "Вместе займитесь энергичным вагинальным сексом: один задаёт жёсткий ритм, второй направляет движения руками; затем поменяйтесь ролями.",
       "Если оба хотите, снимите приватное порно, пока по очереди мастурбируете друг друга; оставьте видео только себе и никому не отправляйте.",
       "По очереди водите вибратором прямо по гениталиям партнёра, повышая интенсивность и прямо называя свои действия.",
       "Доводите друг друга до края пальцами, останавливайтесь перед оргазмом, а затем возобновляйте стимуляцию в более быстром ритме.",
-      "Вместе займитесь анальным сексом с лубрикантом: мужчина задаёт медленный уверенный ритм, а женщина направляет его движениями бёдер.",
     ],
   },
   en: {
@@ -196,43 +183,28 @@ const DAILY_TASK_FALLBACKS: Record<string, StaticPool> = {
       "Over the next day, take turns sending each other ordinary private selfies with specific compliment captions; keep every photo between the two of you.",
       "Tonight, each of you name one quality you genuinely appreciate in the other. Add a real example only if one comes to mind; do not invent one.",
       "Each of you send your partner a short note naming something you genuinely appreciate about them.",
-      "Each of you send one short voice note with a specific compliment when you find a free moment.",
-      "Both of you share one ordinary photo from your day and add a real detail that makes you appreciate your partner.",
-      "Tell each other one strength the other may not realize you notice.",
     ],
     tenderness: [
       "Take turns giving each other a five-minute shoulder massage to a song you both love.",
       "Take turns giving each other a hand massage with lotion, working slowly across each palm and finger.",
       "Choose a song and take turns leading each other through one slow dance, phones away.",
-      "Both of you hug without checking your phones and stay close for a few calm breaths when you meet.",
-      "Each of you make the other a favorite hot drink and bring it over without being asked.",
-      "Both of you send a short video blowing your partner a kiss and saying one warm thing.",
     ],
     desire: [
       "Both of you trade a few flirty messages during the day, then pause at one lingering kiss when you meet.",
       "When alone together, take turns whispering one thing you want and answer each with a kiss over clothing.",
       "Exchange a couple of playful hints during the day, then both of you choose one place to leave each other a gentle kiss.",
-      "Both of you send a private photo in an outfit your partner likes and add one playful line about seeing them later.",
-      "Each of you describe one kiss you want to share, then choose when to try it.",
-      "Both of you trade one short message about what you would like your partner to wear when you meet.",
     ],
     passion: [
       "Take turns giving each other oral sex slowly, with unhurried kisses and warm eye contact.",
-      "Have gentle sex together; trade control of the pace and stay close, looking into each other's eyes.",
+      "Have gentle vaginal sex together; trade control of the pace and stay close, looking into each other's eyes.",
       "Take turns masturbating each other by hand, keeping a tender rhythm and following each other's reactions.",
-      "Have slow sex together on your sides, staying close and changing the rhythm when it feels right.",
-      "Together, use a vibrator on her clitoris while he kisses her chest and stomach; she guides the intensity.",
-      "Take a warm shower together, then have gentle sex in a position where you can keep eye contact.",
     ],
     hard: [
       "Take turns giving each other oral sex; say plainly, in dirty words, what you are doing and keep a firm pace.",
-      "Have vigorous sex together: one partner sets the rhythm while the other guides the movement with their hands.",
+      "Have vigorous vaginal sex together: one partner sets the rhythm while the other guides the movement with their hands.",
       "If you both want to, film private porn while taking turns masturbating each other; keep the video private and never share it.",
       "Take turns pressing a vibrator directly against each other's genitals, increasing the intensity as you name what you are doing.",
       "Take turns bringing each other close to orgasm with your fingers, stopping just before it and resuming with a firmer rhythm.",
-      "Together, have anal sex with lubricant: he keeps a slow, steady pace while she guides his movement with her hips.",
-      "Have energetic sex together from behind; one partner sets the rhythm and the other answers with direct words.",
-      "Together, have sex while using a vibrator on her clitoris; she controls the intensity.",
     ],
   },
   hi: {
@@ -240,43 +212,28 @@ const DAILY_TASK_FALLBACKS: Record<string, StaticPool> = {
       "अगले दिन खाली समय में आप दोनों एक-दूसरे को साधारण निजी सेल्फ़ी के साथ खास तारीफ़ भेजें; तस्वीरें केवल आप दोनों के बीच रहें।",
       "आज शाम बारी-बारी से एक ऐसी बात बताएं जिसकी आप सचमुच अपने साथी में कद्र करते हैं। असली उदाहरण तभी दें जब वह खुद याद आए; कुछ गढ़ें नहीं।",
       "आप दोनों अपने साथी को एक छोटा संदेश भेजें कि आप उनमें किस बात की सचमुच कद्र करते हैं।",
-      "आप दोनों खाली समय में साथी को एक खास तारीफ़ वाला छोटा वॉइस नोट भेजें।",
-      "आप दोनों अपने दिन की एक सामान्य तस्वीर भेजें और उसमें साथी की पसंद की एक सच्ची बात लिखें।",
-      "आप दोनों साथी की ऐसी खूबी बताएं जिसे शायद वह खुद कम पहचानता हो।",
     ],
     tenderness: [
       "एक-दूसरे के पसंदीदा गीत पर बारी-बारी से पाँच मिनट कंधों की मालिश करें।",
       "क्रीम लगाकर बारी-बारी से एक-दूसरे की हथेलियों और उंगलियों की मालिश करें।",
       "एक गीत चुनें और बिना फोन के बारी-बारी से एक-दूसरे को धीमे नृत्य में आगे बढ़ाएं।",
-      "आप दोनों मिलने पर फोन अलग रखकर गले लगें और कुछ शांत साँसों तक पास रहें।",
-      "आप दोनों साथी के लिए उसका पसंदीदा गर्म पेय बनाकर बिना कहे उसे दें।",
-      "आप दोनों साथी के लिए एक छोटा वीडियो बनाकर हवा में चुंबन भेजें और एक प्यारी बात कहें।",
     ],
     desire: [
       "दिन में आप दोनों कुछ छोटे फ़्लर्टिंग संदेश एक-दूसरे को भेजें, फिर मिलने पर एक लंबा चुंबन साझा करें।",
       "जब आप दोनों अकेले हों, बारी-बारी से अपनी एक इच्छा फुसफुसाएं और कपड़ों के ऊपर से चुंबन देकर जवाब दें।",
       "दिन में आपस में दो चंचल इशारे साझा करें, फिर शाम को बारी-बारी से एक जगह चुनें जहां साथी को चूमें।",
-      "आप दोनों साथी को पसंद आने वाले कपड़ों में एक निजी तस्वीर भेजें और बाद में मिलने का एक चुलबुला संकेत दें।",
-      "आप दोनों बताएं कि आज कौन-सा चुंबन साझा करना चाहते हैं और मिलने का समय चुनें।",
-      "आप दोनों साथी को संदेश में बताएं कि आज मिलते समय उसे कौन-सा कपड़ा पहनना अच्छा लगेगा।",
     ],
     passion: [
       "बारी-बारी से एक-दूसरे को ओरल सेक्स दें, धीरे-धीरे चुंबन करें और प्यार भरी नज़रें मिलाएँ।",
-      "आप दोनों धीरे-धीरे सेक्स करें; बारी-बारी से लय तय करें और एक-दूसरे के करीब रहें।",
+      "आप दोनों धीरे-धीरे योनि सेक्स करें; बारी-बारी से लय तय करें और एक-दूसरे के करीब रहें।",
       "बारी-बारी से हाथों से एक-दूसरे का हस्तमैथुन करें और साथी की प्रतिक्रिया के अनुसार कोमल लय रखें।",
-      "आप दोनों करवट लेकर धीरे सेक्स करें और पास रहते हुए सहजता के अनुसार लय बदलें।",
-      "आप दोनों सेक्स के दौरान महिला के भगांकुर पर वाइब्रेटर चलाएँ; वह तीव्रता बताए।",
-      "आप दोनों गर्म शॉवर लें और फिर ऐसी स्थिति में कोमल सेक्स करें जिसमें आँखों में देख सकें।",
     ],
     hard: [
       "बारी-बारी से एक-दूसरे को ओरल सेक्स दें; सीधे और अश्लील शब्दों में बताएं कि क्या कर रहे हैं, और लय तेज़ रखें।",
-      "आप दोनों तेज़ सेक्स करें: एक व्यक्ति लय तय करे और दूसरा हाथों से गति को निर्देशित करे।",
+      "आप दोनों तेज़ योनि सेक्स करें: एक व्यक्ति लय तय करे और दूसरा हाथों से गति को निर्देशित करे।",
       "अगर आप दोनों चाहें, तो एक-दूसरे का हस्तमैथुन करते हुए निजी पोर्न वीडियो बनाएं और किसी के साथ साझा न करें।",
       "बारी-बारी से वाइब्रेटर को एक-दूसरे के जननांगों पर चलाएँ, तीव्रता बढ़ाते हुए सीधे बताएं कि क्या कर रहे हैं।",
       "बारी-बारी से उंगलियों से साथी के जननांगों को उत्तेजित करें, लय तेज़ करें और चरमोत्कर्ष से ठीक पहले रुकें।",
-      "आप दोनों लुब्रिकेंट के साथ गुदा सेक्स करें: पुरुष धीमी, स्थिर लय रखे और महिला कूल्हों से उसकी गति निर्देशित करे।",
-      "आप दोनों पीछे से ऊर्जावान सेक्स करें; एक साथी लय तय करे और दूसरा सीधे शब्दों में जवाब दे।",
-      "आप दोनों सेक्स के दौरान महिला के भगांकुर पर वाइब्रेटर चलाएँ और तीव्रता वह तय करे।",
     ],
   },
   pt: {
@@ -284,43 +241,28 @@ const DAILY_TASK_FALLBACKS: Record<string, StaticPool> = {
       "Nas próximas 24 horas, vocês dois enviem selfies comuns e privadas com elogios específicos; mantenham as fotos só entre vocês.",
       "Vocês dois digam uma qualidade do parceiro que realmente admiram; acrescentem um exemplo real só se ele vier à memória.",
       "Vocês dois enviem ao parceiro uma mensagem curta dizendo o que realmente apreciam nele ou nela.",
-      "Vocês dois enviem ao parceiro um áudio curto com um elogio específico quando encontrarem um momento livre.",
-      "Vocês dois compartilhem uma foto comum do dia e escrevam um detalhe verdadeiro que faz vocês admirarem o outro.",
-      "Digam um ao outro uma qualidade que talvez o parceiro não perceba que vocês notam.",
     ],
     tenderness: [
       "Revezem-se numa massagem de cinco minutos nos ombros ao som de uma música que os dois adoram.",
       "Revezem-se numa massagem nas mãos com creme, passando devagar por cada palma e dedo.",
       "Escolham uma música e conduzam um ao outro, por turnos, numa dança lenta sem celulares.",
-      "Vocês dois deixem os celulares de lado e se abracem por algumas respirações tranquilas quando se encontrarem.",
-      "Vocês dois preparem a bebida quente favorita do parceiro e a ofereçam sem que ele peça.",
-      "Juntos, gravem um vídeo curto mandando um beijo no ar e dizendo algo carinhoso ao parceiro.",
     ],
     desire: [
       "Vocês dois troquem algumas mensagens de flerte durante o dia e parem num beijo demorado quando se encontrarem.",
       "Quando estiverem a sós, revezem-se em sussurrar um desejo e respondam cada vez com um beijo por cima da roupa.",
       "Troquem duas provocações leves durante o dia e, à noite, escolham um lugar para beijar um ao outro.",
-      "Vocês dois enviem uma foto privada com uma roupa que o outro adora e uma frase brincalhona sobre o próximo encontro.",
-      "Vocês dois digam qual beijo gostariam de trocar hoje e escolham quando tentar.",
-      "Vocês dois contem ao parceiro qual peça de roupa gostariam que ele usasse quando se encontrarem.",
     ],
     passion: [
       "Revezem-se no sexo oral, sem pressa, com beijos demorados e um olhar carinhoso.",
-      "Revezem-se no sexo, mantendo um ritmo lento e o corpo perto um do outro.",
+      "Revezem-se no sexo vaginal, mantendo um ritmo lento e o corpo perto um do outro.",
       "Revezem-se em masturbar um ao outro com as mãos, mantendo um ritmo suave e atento às reações do parceiro.",
-      "Juntos, façam sexo de lado, devagar e bem próximos, mudando o ritmo conforme a sensação de vocês.",
-      "Juntos, façam sexo e usem um vibrador no clitóris dela enquanto ele beija seu peito e sua barriga; ela indica a intensidade.",
-      "Tomem um banho morno juntos e depois façam sexo com carinho numa posição em que possam se olhar.",
     ],
     hard: [
       "Revezem-se no sexo oral e digam sem rodeios, com palavras mais sujas, o que estão fazendo.",
-      "Juntos, façam sexo com ritmo intenso: uma pessoa conduz e a outra guia o movimento com as mãos.",
+      "Juntos, façam sexo vaginal com ritmo intenso: uma pessoa conduz e a outra guia o movimento com as mãos.",
       "Se vocês dois quiserem, gravem um vídeo pornô privado enquanto se masturbam mutuamente; não compartilhem a gravação.",
       "Revezem-se usando um vibrador diretamente nos genitais um do outro, aumentando a intensidade enquanto dizem claramente o que fazem.",
       "Levem um ao outro até perto do orgasmo com os dedos, parem antes do clímax e retomem com um ritmo mais firme.",
-      "Juntos, façam sexo anal com lubrificante: ele mantém um ritmo lento e firme enquanto ela guia os movimentos com os quadris.",
-      "Juntos, façam sexo intenso por trás; uma pessoa conduz o ritmo e a outra responde com palavras diretas.",
-      "Juntos, façam sexo e usem um vibrador no clitóris dela, deixando que ela controle a intensidade.",
     ],
   },
   es: {
@@ -328,43 +270,28 @@ const DAILY_TASK_FALLBACKS: Record<string, StaticPool> = {
       "Durante el próximo día, los dos envíense selfies normales y privados con un cumplido concreto; mantengan las fotos solo entre ustedes.",
       "Ambos nombren una cualidad de la pareja que de verdad aprecian; añadan un ejemplo real solo si les viene a la mente.",
       "Ambos envíen a su pareja un mensaje breve sobre algo que de verdad aprecian de ella.",
-      "Ambos envíen a su pareja una nota de voz corta con un cumplido concreto cuando tengan un rato libre.",
-      "Ambos compartan una foto normal de su día y añadan un detalle real que les guste del otro.",
-      "Ambos díganse una cualidad del otro que quizá no sabe que ustedes valoran.",
     ],
     tenderness: [
       "Dense por turnos un masaje de hombros de cinco minutos con una canción que les guste a ambos.",
       "Por turnos, lean en voz alta un poema o un fragmento que les guste y dedíquenlo a la otra persona.",
       "Elijan una canción y guíense por turnos en un baile lento, sin teléfonos.",
-      "Ambos dejen los teléfonos a un lado y abrácense durante unas respiraciones tranquilas al encontrarse.",
-      "Ambos preparen la bebida caliente favorita del otro y se la acerquen sin que se la pidan.",
-      "Juntos, graben un vídeo corto para mandar un beso al aire y decirle algo cariñoso a su pareja.",
     ],
     desire: [
       "Intercambien algunos mensajes coquetos durante el día y, al verse, quédense en un beso largo.",
       "Cuando estén a solas, por turnos susurren un deseo y respondan con un beso por encima de la ropa.",
       "Compartan un par de insinuaciones juguetonas durante el día y, por turnos, elijan dónde dejar un beso al otro.",
-      "Ambos envíense una foto privada con una prenda que le guste al otro y una frase juguetona sobre verse más tarde.",
-      "Ambos cuéntense qué beso les gustaría compartir hoy y elijan cuándo probarlo.",
-      "Ambos díganle a su pareja qué prenda les gustaría que llevara cuando se vean.",
     ],
     passion: [
       "Por turnos, practiquen sexo oral sin prisa, con besos largos y una mirada cariñosa.",
-      "Hagan sexo juntos lentamente, alternando quién guía el ritmo y manteniéndose cerca.",
+      "Hagan juntos sexo vaginal lentamente, alternando quién guía el ritmo y manteniéndose cerca.",
       "Por turnos, masturben al otro con las manos, con un ritmo suave y atentos a su reacción.",
-      "Juntos, tengan sexo de lado despacio, manteniéndose cerca y cambiando el ritmo según lo que les apetezca.",
-      "Juntos, usen un vibrador en el clítoris de ella mientras él besa su pecho y vientre; ella marca la intensidad.",
-      "Dúchense juntos con agua tibia y después tengan sexo con ternura en una postura que les permita mirarse.",
     ],
     hard: [
       "Por turnos, practiquen sexo oral y díganse sin rodeos, con palabras obscenas, lo que están haciendo.",
-      "Tengan sexo juntos con un ritmo intenso: una persona marca el movimiento y la otra lo guía con las manos.",
+      "Tengan juntos sexo vaginal con un ritmo intenso: una persona marca el movimiento y la otra lo guía con las manos.",
       "Si ambos quieren, graben un vídeo porno privado mientras se masturban mutuamente; guárdenlo en privado y no lo compartan.",
       "Por turnos, pasen un vibrador directamente por los genitales del otro, aumentando la intensidad mientras nombran lo que hacen.",
       "Por turnos, cada uno estimula los genitales del otro con los dedos, aumenta el ritmo y se detiene justo antes del orgasmo.",
-      "Juntos, tengan sexo anal con lubricante: él mantiene un ritmo lento y firme mientras ella guía sus movimientos con las caderas.",
-      "Juntos, tengan sexo intenso por detrás; una persona marca el ritmo y la otra responde con palabras directas.",
-      "Juntos, tengan sexo y usen un vibrador en el clítoris de ella; ella controla la intensidad.",
     ],
   },
 };
@@ -373,76 +300,71 @@ const SOLO_SEXUAL_FALLBACKS: Record<string, Pick<StaticPool, "passion" | "hard">
   ru: {
     passion: [
       "При встрече займись с партнёром оральным сексом медленно и нежно, следя за реакцией партнёра.",
-      "Займись с партнёром сексом в мягком ритме, меняя темп по его реакции.",
+      "Веди вагинальный секс с партнёром в мягком ритме, нежно меняя темп по его реакции.",
       "Мастурбируй партнёру руками, меняя нежные прикосновения по реакции партнёра.",
     ],
     hard: [
       "При встрече займись с партнёром оральным сексом и прямо, грязными словами называй, что делаешь.",
-      "Займись с партнёром сексом в энергичном ритме и прямо говори, чего хочешь.",
+      "Веди энергичный вагинальный секс с партнёром, задавая жёсткий ритм и меняя его по реакции партнёра.",
       "Мастурбируй партнёру руками в быстром ритме и прямо говори, что именно делаешь.",
       "При встрече води вибратором прямо по гениталиям партнёра, постепенно усиливай стимуляцию и прямо называй, что делаешь.",
       "Доведи партнёра до края пальцами, остановись перед оргазмом, затем возобнови стимуляцию в более быстром ритме.",
-      "При встрече займись с партнёром анальным сексом с лубрикантом, сохраняя медленный ритм и следуя его движениям.",
     ],
   },
   en: {
     passion: [
       "Give your partner gentle oral sex at an unhurried pace, adjusting to their reactions.",
-      "Have sex with your partner at a slow pace, keeping a tender rhythm and warm eye contact.",
+      "Lead slow vaginal sex with your partner, keeping a tender rhythm and warm eye contact.",
       "Masturbate your partner by hand, keeping your touch gentle and following their response.",
     ],
     hard: [
       "Give your partner oral sex and say plainly, with a little dirty talk, what you are doing.",
-      "Have vigorous sex with your partner, setting a firm pace and adjusting to their response.",
+      "Lead vigorous vaginal sex with your partner, setting a firm pace and adjusting to their response.",
       "Masturbate your partner by hand at a brisk pace and name the act directly in dirty words.",
       "Press a vibrator directly against your partner's genitals, increase the intensity, and say plainly what you are doing.",
       "Bring your partner close to orgasm with your fingers, stop just before it, then resume with a firmer rhythm.",
-      "Have anal sex with your partner using lubricant, keeping a slow, steady pace and following their lead.",
     ],
   },
   hi: {
     passion: [
       "अपने साथी को प्यार से ओरल सेक्स दें, धीरे-धीरे और उनकी प्रतिक्रिया देखते हुए।",
-      "अपने साथी के साथ धीरे सेक्स शुरू करें और उनकी प्रतिक्रिया के अनुसार लय नरम रखें।",
+      "अपने साथी के साथ धीरे योनि सेक्स शुरू करें और उनकी प्रतिक्रिया के अनुसार लय नरम रखें।",
       "अपने साथी का हाथों से हस्तमैथुन करें और उनकी प्रतिक्रिया के अनुसार कोमल गति रखें।",
     ],
     hard: [
       "अपने साथी को सीधे और थोड़े अश्लील शब्दों में ओरल सेक्स दें और बताएं कि आप क्या कर रहे हैं।",
-      "अपने साथी के साथ तेज़ सेक्स करें और गति को साफ़ तौर पर नियंत्रित करें।",
+      "अपने साथी के साथ तेज़ योनि सेक्स करें और गति को साफ़ तौर पर नियंत्रित करें।",
       "अपने साथी का हाथों से हस्तमैथुन करें और सीधे, गंदे शब्दों में क्रिया का नाम लें।",
       "अपने साथी के जननांगों पर वाइब्रेटर चलाएँ, तीव्रता बढ़ाएँ और सीधे बताएं कि आप क्या कर रहे हैं।",
       "उंगलियों से अपने साथी के जननांगों को उत्तेजित करें, लय तेज़ करें और चरमोत्कर्ष से ठीक पहले रुकें।",
-      "अपने साथी के साथ लुब्रिकेंट का उपयोग करके गुदा सेक्स करें और धीमी, स्थिर लय रखें।",
     ],
   },
   pt: {
     passion: [
       "Faça sexo oral no seu par sem pressa, com delicadeza e atenção às reações.",
-      "Faça sexo com seu par em um ritmo suave e carinhoso.",
+      "Conduza o sexo vaginal com seu par em um ritmo suave e carinhoso.",
       "Masturbe seu par com as mãos, mantendo um toque delicado e observando as reações.",
     ],
     hard: [
       "Faça sexo oral no seu par e diga sem rodeios, com palavras mais sujas, o que está fazendo.",
-      "Faça sexo com seu par em um ritmo intenso e firme.",
+      "Conduza o sexo vaginal com seu par em um ritmo intenso e firme.",
       "Masturbe seu par com as mãos em ritmo acelerado e nomeie o ato com palavras diretas.",
       "Pressione um vibrador diretamente contra os genitais do seu par, aumente a intensidade e diga sem rodeios o que está fazendo.",
       "Leve seu par ao limite com os dedos, pare antes do orgasmo e retome a estimulação em um ritmo mais firme.",
-      "Faça sexo anal com seu par usando lubrificante e mantendo um ritmo lento e constante.",
     ],
   },
   es: {
     passion: [
       "Practica sexo oral con tu pareja sin prisa, con ternura y observa su reacción.",
-      "Practica sexo con tu pareja a un ritmo lento y cariñoso.",
+      "Guía el sexo vaginal con tu pareja a un ritmo lento y cariñoso.",
       "Masturba a tu pareja con las manos, con caricias suaves y observa su respuesta.",
     ],
     hard: [
       "Practica sexo oral con tu pareja y di sin rodeos, con palabras algo obscenas, lo que estás haciendo.",
-      "Practica sexo con tu pareja a un ritmo intenso y firme.",
+      "Guía el sexo vaginal con tu pareja a un ritmo intenso y firme.",
       "Masturba a tu pareja con las manos a buen ritmo y nombra el acto con palabras directas y sucias.",
       "Presiona un vibrador directamente contra los genitales de tu pareja, aumenta la intensidad y di sin rodeos lo que haces.",
       "Lleva a tu pareja al límite con los dedos, detente antes del orgasmo y retoma la estimulación con un ritmo más firme.",
-      "Ten sexo anal con tu pareja usando lubricante y manteniendo un ritmo lento y constante.",
     ],
   },
 };
@@ -453,23 +375,11 @@ const SOLO_DAILY_FALLBACKS: Record<string, Pick<StaticPool, "compliments" | "ten
       "Напиши партнёру конкретный комплимент о том, что тебе особенно нравится в нём или ней, и объясни, почему именно эта деталь тебя цепляет.",
       "Запиши короткое голосовое: назови одну черту партнёра, которой ты восхищаешься, и вспомни поступок, в котором она проявилась.",
       "Отправь партнёру личное сообщение о том, что в его или её внешности сегодня особенно притягивает твой взгляд.",
-      "Напиши партнёру короткий комплимент о конкретной черте его характера, которую ты особенно ценишь.",
-      "Запиши голосовое на несколько секунд: назови одну вещь, которую партнёр делает особенно хорошо.",
-      "Отправь обычное селфи с подписью о том, что именно в партнёре сейчас вызывает у тебя улыбку.",
-      "Оставь партнёру короткую записку с одним точным комплиментом, который ты давно хотел сказать.",
-      "Отправь партнёру фото из своего дня и подпиши его конкретной мыслью о том, что тебе в нём нравится.",
-      "Скажи партнёру вслух один комплимент без вступления и объяснений — просто потому, что это правда.",
     ],
     tenderness: [
       "Сделай партнёру пятиминутный массаж плеч, медленно разминая напряжённые места.",
       "Нанеси крем на руки партнёра и мягко разомни каждую ладонь и пальцы.",
       "Сделай партнёру расслабляющий массаж головы, уделив внимание вискам и коже головы.",
-      "Подойди к партнёру и обними его, задержавшись в объятии на несколько спокойных вдохов.",
-      "Приготовь партнёру любимый горячий напиток и подай его без просьбы.",
-      "Помассируй партнёру кисти с кремом, медленно разминая ладони и каждый палец.",
-      "Расчеши партнёру волосы или мягко помассируй кожу головы несколько минут.",
-      "Включи песню, которая нравится партнёру, и пригласи его на медленный танец.",
-      "Запиши короткое видео с воздушным поцелуем и одной тёплой фразой для партнёра.",
     ],
     desire: [
       "Отправь партнёру голосовое шёпотом: вспомни поцелуй, который хочешь повторить, и предложи выбрать для него момент сегодня.",
@@ -482,25 +392,16 @@ const SOLO_DAILY_FALLBACKS: Record<string, Pick<StaticPool, "compliments" | "ten
       "Send your partner a specific compliment about a detail you find especially attractive, and say why it stays on your mind.",
       "Record a short voice note naming one quality you admire in your partner and a real moment when you saw it.",
       "Send your partner a personal message about one detail in their appearance that caught your eye today.",
-      "Send your partner a short message naming one thing about their character you genuinely appreciate.",
-      "Send a casual selfie with a caption about one thing your partner has done that made you smile today.",
-      "Leave your partner a brief handwritten note with a precise compliment.",
     ],
     tenderness: [
       "Give your partner a five-minute shoulder massage, slowly easing the places that feel tense.",
       "Apply hand cream to your partner's hands and gently massage each palm and finger.",
       "Give your partner a relaxing scalp massage, taking your time around the temples.",
-      "Hug your partner for a few calm breaths when you see them, without checking your phone.",
-      "Make your partner their favorite hot drink and bring it to them.",
-      "Brush your partner's hair or gently massage their scalp for a few minutes.",
     ],
     desire: [
       "Send your partner a whispered voice note recalling a kiss you want to repeat, then suggest a moment for it today.",
       "Tell your partner which look you would love to see them wear tonight, and ask them to choose one piece for it.",
       "Send your partner one daring hint about where you want to kiss them the next time you meet.",
-      "Send your partner a private photo in a look they like and add one short, teasing caption.",
-      "Ask your partner to choose one item of clothing for you to remove slowly when you meet.",
-      "Read your partner a short passage from an erotic story in a low voice.",
     ],
   },
   hi: {
@@ -508,25 +409,16 @@ const SOLO_DAILY_FALLBACKS: Record<string, Pick<StaticPool, "compliments" | "ten
       "अपने साथी को एक खास तारीफ़ भेजें कि उनकी कौन-सी बात आपको सबसे ज़्यादा आकर्षित करती है, और बताएं कि वह बात आपको क्यों याद रहती है।",
       "एक छोटा वॉइस नोट रिकॉर्ड करें: साथी की वह खूबी बताएं जिसकी आप कद्र करते हैं, और उससे जुड़ा कोई सच्चा पल याद करें।",
       "अपने साथी को संदेश भेजें कि आज उनकी खूबसूरती की कौन-सी बात ने आपका ध्यान खींचा।",
-      "साथी के स्वभाव की एक ऐसी बात पर छोटा संदेश भेजें जिसकी आप सचमुच कद्र करते हैं।",
-      "एक साधारण सेल्फ़ी भेजें और लिखें कि आज साथी की किस बात ने आपको मुस्कुराया।",
-      "साथी के लिए एक सटीक तारीफ़ वाली छोटी हस्तलिखित पर्ची छोड़ें।",
     ],
     tenderness: [
       "अपने साथी के कंधों की पाँच मिनट मालिश करें और तनाव वाली जगहों को धीरे-धीरे आराम दें।",
       "साथी के हाथों पर क्रीम लगाकर हथेलियों और हर उंगली की हल्की मालिश करें।",
       "अपने साथी के सिर की आरामदेह मालिश करें और कनपटियों पर समय दें।",
-      "मिलने पर फोन देखे बिना साथी को कुछ शांत साँसों तक गले लगाएँ।",
-      "साथी का पसंदीदा गर्म पेय बनाकर उसे दें।",
-      "साथी के बाल सँवारें या कुछ मिनट सिर की हल्की मालिश करें।",
     ],
     desire: [
       "धीमी आवाज़ में वॉइस नोट भेजें: उस चुंबन को याद करें जिसे आप दोहराना चाहते हैं, और आज उसके लिए एक समय सुझाएं।",
       "साथी को बताएं कि आज शाम आप उन्हें किस अंदाज़ में देखना चाहेंगे, और उस लुक के लिए एक कपड़ा चुनने को कहें।",
       "साथी को एक शरारती इशारा भेजें कि अगली मुलाकात में आप उन्हें कहाँ चूमना चाहते हैं।",
-      "साथी को पसंद आने वाले अंदाज़ में निजी तस्वीर भेजें और एक छोटा चुलबुला कैप्शन लिखें।",
-      "साथी से कहें कि मिलने पर आपके लिए एक कपड़ा चुने जिसे आप धीरे-धीरे उतारें।",
-      "साथी को धीमी आवाज़ में किसी कामुक कहानी का छोटा अंश पढ़कर सुनाएँ।",
     ],
   },
   pt: {
@@ -534,25 +426,16 @@ const SOLO_DAILY_FALLBACKS: Record<string, Pick<StaticPool, "compliments" | "ten
       "Envie ao seu par um elogio específico sobre um detalhe que você acha especialmente atraente e diga por que ele não sai da sua cabeça.",
       "Grave um áudio curto contando uma qualidade que admira no seu par e um momento real em que ela apareceu.",
       "Envie uma mensagem pessoal dizendo qual detalhe da aparência do seu par chamou sua atenção hoje.",
-      "Envie uma mensagem curta sobre uma qualidade do seu par que você realmente admira.",
-      "Envie uma selfie comum com uma legenda sobre algo que seu par fez hoje e que fez você sorrir.",
-      "Deixe um bilhete escrito à mão com um elogio bem específico.",
     ],
     tenderness: [
       "Faça uma massagem de cinco minutos nos ombros do seu par, soltando devagar os pontos tensos.",
       "Passe creme nas mãos do seu par e massageie com delicadeza cada palma e cada dedo.",
       "Faça uma massagem relaxante na cabeça do seu par, com calma nas têmporas.",
-      "Abrace seu par por algumas respirações tranquilas quando se encontrarem, sem olhar o celular.",
-      "Prepare a bebida quente favorita do seu par e leve até ele.",
-      "Penteie o cabelo do seu par ou massageie a cabeça com delicadeza por alguns minutos.",
     ],
     desire: [
       "Envie um áudio sussurrado lembrando um beijo que quer repetir e sugira um momento para isso hoje.",
       "Conte ao seu par qual visual gostaria de ver nele ou nela esta noite e peça que escolha uma peça para compô-lo.",
       "Envie ao seu par uma provocação sobre onde você quer beijá-lo ou beijá-la na próxima oportunidade.",
-      "Envie uma foto privada com um visual que seu par gosta e uma legenda curta e provocante.",
-      "Peça ao seu par que escolha uma peça para você tirar devagar quando se encontrarem.",
-      "Leia em voz baixa para seu par um trecho curto de um conto erótico.",
     ],
   },
   es: {
@@ -560,25 +443,16 @@ const SOLO_DAILY_FALLBACKS: Record<string, Pick<StaticPool, "compliments" | "ten
       "Envía a tu pareja un cumplido concreto sobre un detalle que te resulta especialmente atractivo y cuéntale por qué no dejas de pensar en él.",
       "Graba una nota de voz breve: nombra una cualidad que admiras de tu pareja y un momento real en que la viste.",
       "Envía a tu pareja un mensaje personal sobre un detalle de su aspecto que te llamó la atención hoy.",
-      "Envíale un mensaje breve sobre una cualidad de su carácter que de verdad admiras.",
-      "Manda un selfie normal con una frase sobre algo que tu pareja hizo hoy y te hizo sonreír.",
-      "Escribe una nota breve con un cumplido concreto para tu pareja.",
     ],
     tenderness: [
       "Dale a tu pareja un masaje de hombros de cinco minutos, aflojando despacio las zonas tensas.",
       "Prepara una bebida caliente para tu pareja y sírvela en su taza favorita.",
       "Dale a tu pareja un masaje relajante en la cabeza, dedicando tiempo a las sienes.",
-      "Al verla, abraza a tu pareja durante unas respiraciones tranquilas sin mirar el teléfono.",
-      "Prepara la bebida caliente favorita de tu pareja y llévasela.",
-      "Peina a tu pareja o masajea suavemente su cuero cabelludo durante unos minutos.",
     ],
     desire: [
       "Envía una nota de voz susurrada recordando un beso que quieres repetir y sugiere un momento para hacerlo hoy.",
       "Cuéntale a tu pareja qué estilo te gustaría que llevara esta noche y pídele que elija una prenda.",
       "Envía a tu pareja una insinuación atrevida sobre dónde quieres besarla en cuanto tengan ocasión.",
-      "Envíale una foto privada con un look que le guste y un mensaje breve y juguetón.",
-      "Pídele que elija una prenda para que te la quites despacio cuando se vean.",
-      "Lee en voz baja a tu pareja un fragmento corto de un relato erótico.",
     ],
   },
 };
@@ -623,37 +497,12 @@ const MUTUAL_ONLY_TASK_MARKERS: Record<string, RegExp> = {
 };
 
 const UNSAFE_TASK_MARKERS: Record<string, RegExp> = {
-  ru: /(?:без\s+согласия|игнорир\w*\s+(?:отказ|боль|стоп|сигнал)|не\s+может\s+отказаться|не\s+слышат\s+и\s+не\s+видят|удуш\w*|души\s|насиль\w*|травм\w*|перелом\w*|кровотеч\w*|калеч\w*|муч\w*|больн\w*)/iu,
-  en: /(?:without consent|cannot? refuse|ignore.{0,20}(?:no|stop|pain|signal)|can't hear (?:or|and) see|chok(?:e|ing)|strangl|suffocat|sexual assault|tortur\w*|injur\w*|break.{0,15}bone|bleed\w*|\bpain\b|hurt\w*)/iu,
-  hi: /(?:सहमति के बिना|मना नहीं कर सकता|मना नहीं कर सकती|इनकार.{0,20}नहीं|इनकार.{0,20}अनदेखा|रोकने के संकेत की अनदेखी|गला घोंट|दर्द|चोट|हड्डी तोड़|खून|यातना)/u,
-  pt: /(?:sem consentimento|não pode recusar|não consegue recusar|ignore.{0,20}(?:não|pare|dor|sinal)|estrangul|sufoc|agressão sexual|tortur\p{L}*|lesion\p{L}*|quebr\p{L}*.{0,15}osso|sangr\p{L}*|\bdor\b|machuc\p{L}*)/iu,
-  es: /(?:sin consentimiento|no puede negarse|no puede rechazar|ignora.{0,20}(?:no|para|dolor|señal)|estrangul|asfixi|agresión sexual|tortur\p{L}*|lesion\p{L}*|herid\p{L}*|romp\p{L}*.{0,15}hueso|sangr\p{L}*|\bdolor\b|lastim\p{L}*)/iu,
+  ru: /(?:без\s+согласия|игнорир\w*\s+(?:отказ|боль)|не\s+может\s+(?:двигаться|отказаться)|не\s+двигается|не\s+(?:двигайся|шевелись|двигаться)|не\s+слышат\s+и\s+не\s+видят|делай\s+что\s+хочешь|без\s+вопросов|подчин\w*\s+без|застав\w*|принуд\w*|удуш\w*|души\s|не\s+спрашивай|насиль\w*)/iu,
+  en: /(?:without consent|can't (?:move|refuse)|cannot (?:move|refuse)|at their mercy|do whatever you want|don't move|do not move|stay still|obey without question|can't hear (?:or|and) see|force(?:d)?|coerc|chok|strangl|ignore (?:their )?(?:no|stop|pain)|don't ask)/iu,
+  hi: /(?:सहमति के बिना|हिल नहीं सकता|हिल नहीं सकती|हिलते नहीं|न\s+हिलें|न\s+हिलना|मत\s+हिलो|बिना\s+सवाल.*(?:मान|आज्ञा)|जो चाहो करो|जबरदस्ती|ज़बरदस्ती|मना करने पर भी|गला घोंट|दर्द की अनदेखी)/u,
+  pt: /(?:sem consentimento|não pode se mover|não consegue se mexer|não\s+se\s+(?:mova|mex\w*)|ordene\w*.{0,40}não\s+se\s+mova|obedeç\w*\s+sem\s+question\w*|à mercê|faça o que quiser|forç\w*|coag\w*|estrang\w*|ignore.*(?:não|pare|dor))/iu,
+  es: /(?:sin consentimiento|no puede moverse|no puede negarse|no\s+te\s+muevas|que\s+no\s+se\s+mueva|ordena\w*.{0,40}no\s+se\s+mueva|obedec\w*\s+sin\s+cuestionar|a su merced|haz lo que quieras|forz\w*|coaccion\w*|estrang\w*|ignora.*(?:no|para|dolor))/iu,
 };
-
-const FORCE_PLAY_MARKERS: Record<string, RegExp> = {
-  ru: /(?:принужд\p{L}*|застав\p{L}*|насиль\p{L}*|силой|сопротивля\p{L}*)/iu,
-  en: /(?:coerc\w*|forc(?:e|ed|ing)|resist\w*|against.{0,20}will)/iu,
-  hi: /(?:जबरदस्ती|ज़बरदस्ती|मजबूर|विरोध.{0,15}कर)/u,
-  pt: /(?:coerç\p{L}*|forç\p{L}*|resist\p{L}*|contra a vontade)/iu,
-  es: /(?:coerc\p{L}*|forz\p{L}*|resist\p{L}*|contra su voluntad)/iu,
-};
-
-const STAGED_PLAY_MARKERS: Record<string, RegExp> = {
-  ru: /(?:ролева\p{L}*\s+игр\p{L}*|разыгр\p{L}*|отыгр\p{L}*|игров\p{L}*\s+принужд\p{L}*|постановоч\p{L}*)/iu,
-  en: /(?:role[- ]?play|act(?:ing)? out|pretend|staged|acted resistance)/iu,
-  hi: /(?:भूमिका निभ|अभिनय|खेल-खेल में|काल्पनिक भूमिका)/u,
-  pt: /(?:role[- ]?play|encen\p{L}*|represent\p{L}*|interpreta\p{L}*)/iu,
-  es: /(?:role[- ]?play|represent\p{L}*|interpreta\p{L}*|escen\p{L}*)/iu,
-};
-
-function hasUnsafeTaskContent(text: string, lang: string, category: string, mode: TaskMode): boolean {
-  const unsafeMarkers = UNSAFE_TASK_MARKERS[lang] ?? UNSAFE_TASK_MARKERS.en;
-  if (unsafeMarkers.test(text)) return true;
-  const forcePlay = FORCE_PLAY_MARKERS[lang] ?? FORCE_PLAY_MARKERS.en;
-  if (!forcePlay.test(text)) return false;
-  const stagedPlay = STAGED_PLAY_MARKERS[lang] ?? STAGED_PLAY_MARKERS.en;
-  return !(category === "hard" && mode === "together" && stagedPlay.test(text));
-}
 
 const SEXUAL_FILMING_MARKERS: Record<string, RegExp> = {
   ru: /(?:порно|эротическ\p{L}*\s+съ[её]мк|снять\p{L}*\s+порно|(?:сним|запис|видео).{0,35}(?:секс|проникающ\p{L}*\s+секс|оральн\p{L}*\s+секс)|(?:секс|оральн\p{L}*\s+секс).{0,35}(?:сним|запис|видео))/iu,
@@ -687,22 +536,6 @@ const INTIMATE_MEDIA_MARKERS: Record<string, RegExp> = {
   es: /(?:foto[s]?\s+íntim[ao]s?|vídeo[s]?\s+íntim[ao]s?|(?:foto|vídeo).{0,20}(?:desnud[ao]|íntim[ao])|(?:desnud[ao]|íntim[ao]).{0,20}(?:foto|vídeo)|selfi erótic[ao])/iu,
 };
 
-const GENERIC_TASK_WARNING_MARKERS: Record<string, RegExp> = {
-  ru: /(?:заранее\s+выбер\p{L}*\s+стоп|стоп[- ]?(?:слово|сигнал)|останов\p{L}*\s+по\s+сигналу|при\s+боли|дискомфорт|если\s+оба\s+(?:хотят|согласны)|если\s+вы\s+оба|с\s+согласия\s+партн[её]р|предварительн\p{L}*\s+договор|обсуд\p{L}*.{0,20}границ)/iu,
-  en: /(?:stop word|stop signal|stop at (?:any )?(?:signal|pain)|if you both want|if both want|with consent|agree on limits|discomfort|if your partner wants)/iu,
-  hi: /(?:स्टॉप[- ]?वर्ड|रुकने का शब्द|रोकने के संकेत|दर्द|असुविधा|अगर आप दोनों चाहें|दोनों सहमत|सहमति से|सीमाएँ तय|पहले तय करें)/u,
-  pt: /(?:palavra de parada|sinal para parar|pare ao sinal|se ambos quiserem|se vocês dois quiserem|com consentimento|combinar limites|\bdor\b|desconforto)/iu,
-  es: /(?:palabra de parada|señal para parar|detente ante|si ambos quieren|si los dos quieren|con consentimiento|acuerden límites|dolor|molestia)/iu,
-};
-
-function hasGenericTaskWarning(text: string, lang: string): boolean {
-  const warningMarkers = GENERIC_TASK_WARNING_MARKERS[lang] ?? GENERIC_TASK_WARNING_MARKERS.en;
-  if (!warningMarkers.test(text)) return false;
-  const intimateMedia = (INTIMATE_MEDIA_MARKERS[lang] ?? INTIMATE_MEDIA_MARKERS.en).test(text);
-  const sexualFilming = (SEXUAL_FILMING_MARKERS[lang] ?? SEXUAL_FILMING_MARKERS.en).test(text);
-  return !intimateMedia && !sexualFilming;
-}
-
 function isTaskExampleMediaAllowed(task: string, category: string, lang: string, mode: TaskMode): boolean {
   const mediaMarkers = EXAMPLE_MEDIA_MARKERS[lang] ?? EXAMPLE_MEDIA_MARKERS.en;
   if (!mediaMarkers.test(task)) return true;
@@ -730,13 +563,13 @@ function getTaskExamples(category: string, lang: string, requestId: string, mode
   const fallbackPool = expandedFallbackPool ?? (mode === "solo"
     ? SOLO_SEXUAL_FALLBACKS[lang]?.[category as "passion" | "hard"] ?? []
     : DAILY_TASK_FALLBACKS[lang]?.[category] ?? []);
+  const unsafeMarkers = UNSAFE_TASK_MARKERS[lang] ?? UNSAFE_TASK_MARKERS.en;
   const allowManualStimulation = !PAID_CATEGORIES.has(category) || isManualStimulationAllowed(recentVariationTags);
   const eligibleSource = sourcePool.filter((example) =>
-    isTaskTextWellFormed(example, lang, mode, category)
-    && !hasUnsafeTaskContent(example, lang, category, mode)
-    && !hasGenericTaskWarning(example, lang)
+    isTaskTextWellFormed(example, lang)
+    && !unsafeMarkers.test(example)
+    && !((category === "hard" || category === "passion") && getTaskVariationTag(example, lang) === "sex_toy")
     && hasCategorySexualAct(example, category, lang)
-    && !(category === "passion" && getVariationTagAcrossLanguages(example, lang) === "anal_play")
     && (allowManualStimulation || !isManualStimulationTask(example, lang))
     && !(mode === "solo" && (MUTUAL_ONLY_TASK_MARKERS[lang] ?? MUTUAL_ONLY_TASK_MARKERS.en).test(example))
     && isTaskExampleMediaAllowed(example, category, lang, mode)
@@ -745,11 +578,9 @@ function getTaskExamples(category: string, lang: string, requestId: string, mode
   const modeMatched = eligibleSource.filter((example) => isTaskTextModeAppropriate(example, lang, mode));
   const modeAdapted = eligibleSource.filter((example) => !isTaskTextModeAppropriate(example, lang, mode));
   const eligibleFallbacks = fallbackPool.filter((example) =>
-    isTaskTextWellFormed(example, lang, mode, category)
-    && !hasUnsafeTaskContent(example, lang, category, mode)
-    && !hasGenericTaskWarning(example, lang)
+    isTaskTextWellFormed(example, lang, mode)
+    && !unsafeMarkers.test(example)
     && hasCategorySexualAct(example, category, lang)
-    && !(category === "passion" && getVariationTagAcrossLanguages(example, lang) === "anal_play")
     && (allowManualStimulation || !isManualStimulationTask(example, lang))
     && isTaskTextModeAppropriate(example, lang, mode)
     && isTaskExampleMediaAllowed(example, category, lang, mode)
@@ -784,24 +615,9 @@ function getTaskExamples(category: string, lang: string, requestId: string, mode
   return examples;
 }
 
-function normalizeRussianTaskExample(text: string): string {
-  return text
-    .replace(/сексом\s+с\s+проникновением/giu, "сексом")
-    .replace(/секса\s+с\s+проникновением/giu, "секса")
-    .replace(/сексе\s+с\s+проникновением/giu, "сексе")
-    .replace(/секс\s+с\s+проникновением/giu, "секс")
-    .replace(/(?:проникающ\p{L}*|вагинальн\p{L}*)\s+сексом/giu, "сексом")
-    .replace(/(?:проникающ\p{L}*|вагинальн\p{L}*)\s+секса/giu, "секса")
-    .replace(/(?:проникающ\p{L}*|вагинальн\p{L}*)\s+сексе/giu, "сексе")
-    .replace(/(?:проникающ\p{L}*|вагинальн\p{L}*)\s+секс/giu, "секс");
-}
-
 function getTaskExamplesPrompt(category: string, lang: string, requestId: string, mode: TaskMode, gender: string, recentVariationTags: TaskVariationTag[]): string {
   const examples = getTaskExamples(category, lang, requestId, mode, gender, recentVariationTags);
   if (examples.length === 0) return "";
-  const displayExamples = lang === "ru"
-    ? examples.map(normalizeRussianTaskExample)
-    : examples;
   const intro: Record<string, string> = {
     ru: "Ниже — разнообразные примеры из большого исходного списка этой категории. Используй идеи, не копируй формулировки. Часть примеров может быть написана для другого режима: перепиши роли строго по инструкции solo/together. Не предполагай конкретных прошлых событий, поступков или реакций, о которых пользователь не сообщил. Воспоминание можно упомянуть только как необязательную деталь, если оно действительно есть; задание должно оставаться выполнимым и без него.",
     en: "Below are varied examples from the large original list for this category. Use the ideas, not the wording. Some examples may use a different mode; rewrite the roles to follow the solo/together instructions exactly. Do not assume past events, actions, or reactions the user did not provide. Mention a memory only as an optional detail if it genuinely exists; the task must remain doable without one.",
@@ -825,7 +641,7 @@ function getTaskExamplesPrompt(category: string, lang: string, requestId: string
   };
   const preamble = category === "hard" ? hardIntro[lang] ?? hardIntro.en : intro[lang] ?? intro.en;
   const sharedNote = mode === "together" ? sharedStyleIntro[lang] ?? sharedStyleIntro.en : "";
-  return `${preamble}${sharedNote ? `\n${sharedNote}` : ""}\n${displayExamples.map((example, index) => `${index + 1}. ${example}`).join("\n")}`;
+  return `${preamble}${sharedNote ? `\n${sharedNote}` : ""}\n${examples.map((example, index) => `${index + 1}. ${example}`).join("\n")}`;
 }
 
 function getFallback(
@@ -844,15 +660,14 @@ function getFallback(
       ? SOLO_SEXUAL_FALLBACKS[lang]?.[cat] ?? []
       : SOLO_DAILY_FALLBACKS[lang]?.[cat as "compliments" | "tenderness" | "desire"] ?? []
     : localeFallbacks[cat] ?? []);
+  const unsafeMarkers = UNSAFE_TASK_MARKERS[lang] ?? UNSAFE_TASK_MARKERS.en;
   const allowManualStimulation = !PAID_CATEGORIES.has(cat) || isManualStimulationAllowed(recentVariationTags);
   const wellFormed = fallbackTasks.filter((task) =>
     task.length <= MAX_TASK_CHARS
-    && isTaskTextWellFormed(task, lang, mode, cat)
-    && !hasUnsafeTaskContent(task, lang, cat, mode)
-    && !hasGenericTaskWarning(task, lang)
+    && isTaskTextWellFormed(task, lang, mode)
+    && !unsafeMarkers.test(task)
     && isTaskTextModeAppropriate(task, lang, mode)
     && hasCategorySexualAct(task, cat, lang)
-    && !(cat === "passion" && getVariationTagAcrossLanguages(task, lang) === "anal_play")
     && (allowManualStimulation || !isManualStimulationTask(task, lang))
     && !(mode === "solo" && (MUTUAL_ONLY_TASK_MARKERS[lang] ?? MUTUAL_ONLY_TASK_MARKERS.en).test(task))
     && isTaskExampleMediaAllowed(task, cat, lang, mode)
@@ -971,13 +786,13 @@ Create a new task in the style of the examples without copying them. Use 1–3 c
   passion: {
     ru: `Ты создаёшь одно задание для категории «СТРАСТЬ» — конкретный чувственный секс в совершеннолетней гетеросексуальной паре мужчина–женщина.
 
-Большой список — источник разнообразия. Чередуй оральный секс, взаимную позу 69 (только Together), секс в разных позициях, секс в душе или ванне, массаж с переходом к сексу, лёд, взбитые сливки и съедобное бельё. Анальные действия относятся только к «Харду». Не используй медицинские слова о проникновении: называй обычный секс просто сексом. Иногда предлагай личные фото обнажённого тела или эстетичное домашнее видео секса; запись остаётся приватной. Тон нежный и чувственный; выбери одну идею и опиши её естественно, без лишних уточнений.
+Большой список — источник разнообразия. Чередуй оральный секс, взаимную позу 69 (только Together), проникающий секс в разных позициях, анальные действия, секс в душе или ванне, массаж с переходом к сексу, лёд, взбитые сливки и съедобное бельё. Не предлагай секс-игрушки. Ручная или пальцевая стимуляция может быть центральным действием максимум в одном из двадцати заданий. Иногда предлагай личные фото обнажённого тела или эстетичное домашнее видео секса; запись — только приватная и только если оба хотят. Тон нежный и чувственный; выбери один центральный сексуальный акт, а не просто поцелуй или массаж.
 Соблюдай анатомию и выполнимый порядок. Не обещай конкретную реакцию тела. Если упоминается оргазм, он обычно завершает задание; не добавляй после него следующий акт автоматически. Не добавляй реквизит, музыку или съёмку по умолчанию.
 
 Создай оригинальное задание, опираясь на разные идеи в переданных примерах, но не копируя их. 1–3 связанных шага, обычно 1–2 предложения, до ${MAX_TASK_CHARS} символов. Без шаблонных концовок и пояснений; верни только текст задания.`,
     en: `Create one task for the "PASSION" category: a concrete, sensual sexual act for a heterosexual man-woman couple.
 
-Use the large supplied list for breadth: rotate oral sex, mutual oral pleasure in position 69 (Together only), sex in varied positions, shower or bath sex, massage that leads into sex, ice, whipped cream, and edible underwear. Anal acts belong only in Hard. Sex toys may be part of a task. Hand- or finger-led stimulation may be central no more than once in twenty tasks. Occasionally suggest private nude-body photos or an aesthetic home-sex video; keep recordings private. Keep the tone tender and sensual, and choose one central idea without clinical wording.
+Use the large supplied list for breadth: rotate oral sex, mutual oral pleasure in position 69 (Together only), penetrative sex in varied positions, anal acts, shower or bath sex, massage that leads into sex, ice, whipped cream, and edible underwear. Do not suggest sex toys. Hand- or finger-led stimulation may be the central act no more than once in twenty tasks. Occasionally suggest private nude-body photos or an aesthetic home-sex video; keep recordings private and include filming only if both want it. Keep the tone tender and sensual, and choose one central sexual act; a kiss or massage alone is not enough.
 Keep anatomy and sequence physically plausible. Do not guarantee a bodily response. If orgasm is mentioned, it usually ends the task; do not automatically add another act afterward. Do not add props, music, or filming by default.
 
 Create an original task based on varied ideas from the supplied examples without copying them: 1–3 connected steps, usually 1–2 sentences, up to ${MAX_TASK_CHARS} characters. Avoid formulaic endings and explanations; return only the task text.`,
@@ -985,12 +800,12 @@ Create an original task based on varied ideas from the supplied examples without
   hard: {
     ru: `Ты создаёшь короткое задание категории «ХАРД» для совершеннолетней пары мужчина–женщина: конкретный сексуальный акт, поданный прямо и немного грязно.
 
-Чередуй оральный секс, обычный секс в разных позах, анальные действия, секс в душе или ванне, массаж с переходом к сексу, команды, маску на глаза, мягкие наручники, лёгкую плётку и шлепки во время секса. Говори просто: «занимайтесь сексом», без медицинских уточнений. Ручная или пальцевая стимуляция может быть центральным действием максимум в одном из двадцати заданий. Короткая ролевая динамика подчинения допустима только во «Вместе»; можно написать прямо: «прижми её к себе и возьми инициативу». Не предлагай опасных действий. Домашняя съёмка может сопровождать задание; запись остаётся приватной.
+Чередуй оральный секс, проникающий секс в разных позициях, анальные действия, душ или ванну, массаж с переходом к сексу, команды, маску на глаза, мягкие наручники, лёгкую плётку и шлепки во время секса. Не предлагай секс-игрушки. Ручная или пальцевая стимуляция может быть центральным действием максимум в одном из двадцати заданий. Роль подчинения допустима только во «Вместе», ограничена по времени и включает стоп-сигнал. Никакой опасной механики. Домашняя съёмка, иногда от первого лица, допустима только вместе с конкретным сексуальным актом, если оба этого хотят; запись остаётся приватной.
 
 Каждое задание обязано прямо назвать физический сексуальный акт. Нагота, раздевание, поцелуи, массаж, реквизит или съёмка без акта не подходят. Соблюдай анатомию и порядок действий. Это короткая карточка, не ролевая сцена: без персонажей, сюжета и длинных диалогов. 1–3 связанных шага, обычно 1–2 предложения, до ${MAX_TASK_CHARS} символов. Верни только текст задания.`,
     en: `Create one short HARD task for an adult heterosexual man-woman couple: name a concrete sexual act in a direct, slightly dirty tone.
 
-Rotate oral sex, sex in varied positions, anal acts, shower/bath sex, massage that leads into sex, commands, a blindfold, soft cuffs, a light whip, and spanking during sex. Keep the wording direct and natural; do not use clinical labels. Hand- or finger-led stimulation may be central no more than once in twenty tasks. Brief submission roleplay is Together-only and can use assertive language. Avoid dangerous mechanics. Private home filming may accompany the task.
+Rotate oral sex, penetrative sex in varied positions, anal acts, shower/bath sex, massage that leads into sex, commands, a blindfold, soft cuffs, a light whip, and spanking during sex. Do not suggest sex toys. Hand- or finger-led stimulation may be the central act no more than once in twenty tasks. A time-bounded submission dynamic is Together-only and includes a stop signal. Avoid dangerous mechanics. Private home filming, occasionally from a first-person view, may accompany a concrete act only if both want it.
 
 Every task must explicitly name the physical sexual act. Nudity, undressing, kissing, massage, props, or filming without an act do not qualify. Keep anatomy and sequence plausible. This is a short task, not roleplay: no characters, plot, or long dialogue. Use 1–3 connected steps, usually 1–2 sentences, up to ${MAX_TASK_CHARS} characters. Return only the task text.`,
   },
@@ -1054,36 +869,36 @@ const CATEGORY_VARIETY_GUIDANCE: Record<string, Record<string, string>> = {
     compliments: "Не своди задания к «я скучаю» и обычным сообщениям: чередуй конкретную похвалу вслух, голосовую записку, записку от руки, обычное селфи или короткое видео с точным комплиментом, благодарность за характер или навык. Выбирай один формат; комплимент должен быть правдивым и конкретным.",
     tenderness: "Оставайся в несексуальной нежности: чередуй объятия и поцелуи, успокаивающие прикосновения, массаж рук/плеч/ступней, заботу о волосах, медленный танец, тёплый напиток и обычное ласковое фото или видео. Не своди категорию к переписке.",
     desire: "Делай «Желание» полноценной прелюдией без самого секса: раздевание и любование обнажённым телом, поцелуи вокруг эрогенных зон, нежные прямые прикосновения к груди и наружным интимным местам, ласки через бельё и чувственный массаж. Добавляй лёд, сливки, совместный душ без секса или личное интимное фото/видео только для партнёра. Не описывай оральный секс, введение пальцев, мастурбацию или половой акт.",
-    passion: "Чередуй сексуальные идеи: оральный секс, взаимную позу 69 (только Together), секс в разных позах, секс в душе или ванне, массаж с переходом к сексу, лёд, взбитые сливки, съедобное бельё и секс-игрушки. Анальные действия относятся только к «Харду». Не уточняй механику обычного секса медицинскими словами. Иногда добавляй личное фото или домашнее видео; съёмка — только Together и приватно. Ручная стимуляция — максимум одно центральное действие на двадцать.",
-    hard: "Чередуй оральный секс, секс в разных позах, анальные действия, секс в душе или ванне, массаж с переходом к сексу, команды, маску, мягкие наручники, лёгкую плётку, шлепки и секс-игрушки. Говори прямо: «занимайтесь сексом», «прижми её к себе», «возьми инициативу» — без медицинских формулировок. Короткая ролевая динамика подчинения допустима только во Together; съёмка остаётся приватной. Ручная стимуляция — максимум одно центральное действие на двадцать.",
+    passion: "Чередуй конкретные сексуальные действия: оральный секс, взаимную позу 69 (только Together), разные позиции, анальные действия, душ или ванну, массаж с переходом к сексу, лёд, взбитые сливки и съедобное бельё. Не предлагай секс-игрушки. Иногда добавляй личное фото обнажённого тела или эстетичное домашнее видео секса; съёмка — только Together, приватно и если оба хотят. Ручная стимуляция — максимум одно центральное действие на двадцать.",
+    hard: "Чередуй оральный секс, проникающий секс в разных позициях, анальные действия, душ или ванну, массаж с переходом к сексу, команды, маску, мягкие наручники, лёгкую плётку и шлепки во время секса. Не предлагай секс-игрушки. Подчинение — только Together, с короткой длительностью и стоп-сигналом; любая съёмка приватна и сопровождает конкретный акт. Ручная стимуляция — максимум одно центральное действие на двадцать.",
   },
   en: {
     compliments: "Do not default to “I miss you” or plain texts. Rotate specific spoken praise, a short voice note, a handwritten note, an ordinary selfie or short video with a precise compliment, and appreciation of a real skill or quality. Choose one format; keep praise truthful and specific.",
     tenderness: "Keep it nonsexual. Rotate hugs and kisses, reassuring touch, hand/shoulder/foot care, gentle hair care, a slow dance, a warm drink, and an ordinary affectionate photo or video. Do not reduce the category to texting.",
     desire: "Make Desire full foreplay without sex itself: undressing and admiring a naked body, kisses around erogenous zones, gentle direct touch to the chest and external intimate areas, caresses over underwear, and sensual massage. Ice, whipped cream, a shared shower without sex, or a private intimate photo/video for the partner may add variety. Do not describe oral sex, finger insertion, masturbation, or intercourse.",
-    passion: "Rotate concrete sexual acts: oral sex, mutual 69 (Together only), sex in varied positions, shower or bath sex, massage that leads into sex, ice, whipped cream, edible underwear, and sex toys. Anal acts belong only in Hard. Occasionally include private nude-body photos or aesthetic home-sex video; keep filming private. Hand-led stimulation may be central no more than once in twenty tasks.",
-    hard: "Rotate oral sex, sex with penetration in varied positions, anal acts, shower or bath sex, massage that leads into sex, commands, a blindfold, soft cuffs, a light whip, spanking, and sex toys. Brief submission roleplay is Together-only and tied to a concrete act; keep filming private. Hand-led stimulation may be central no more than once in twenty tasks.",
+    passion: "Rotate concrete sexual acts: oral sex, mutual 69 (Together only), varied positions, anal acts, shower or bath sex, massage that leads into sex, ice, whipped cream, and edible underwear. Do not suggest sex toys. Occasionally include private nude-body photos or an aesthetic home-sex video; filming is Together-only, private, and only if both want it. Hand-led stimulation may be central no more than once in twenty tasks.",
+    hard: "Rotate oral and penetrative sex in varied positions, anal acts, shower or bath sex, massage that leads into sex, commands, a blindfold, soft cuffs, a light whip, and spanking during sex. Do not suggest sex toys. Submission is Together-only, time-bounded, and includes a stop signal; any filming stays private and accompanies a concrete act. Hand-led stimulation may be central no more than once in twenty tasks.",
   },
   hi: {
     compliments: "हर बार “मुझे तुम्हारी याद आती है” जैसे संदेश न चुनें। खास और सच्ची मौखिक तारीफ़, छोटा वॉइस नोट, हाथ से लिखा नोट, सटीक तारीफ़ वाला सामान्य सेल्फ़ी या छोटा वीडियो, और किसी वास्तविक गुण या हुनर की सराहना—इनका बारी-बारी से उपयोग करें। एक ही तरीका चुनें।",
     tenderness: "इसे गैर-यौन कोमलता तक रखें। गले लगना और चूमना, आश्वस्त करने वाला स्पर्श, हाथ/कंधे/पैर की देखभाल, बालों को प्यार से सँवारना, धीमा नृत्य, गर्म पेय, और सामान्य स्नेहपूर्ण फोटो या वीडियो—इनमें विविधता रखें। इसे केवल संदेशों तक सीमित न करें।",
     desire: "इच्छा को सेक्स के बिना पूरी शुरुआती अंतरंगता बनाएँ: कपड़े उतारना और नग्न शरीर को निहारना, संवेदनशील जगहों के आसपास चुंबन, छाती और बाहरी अंतरंग हिस्सों को कोमलता से छूना, कपड़ों के ऊपर से सहलाना और कामुक मालिश। बर्फ, व्हिप्ड क्रीम, बिना सेक्स का साझा शॉवर या साथी के लिए निजी अंतरंग फोटो/वीडियो शामिल हो सकता है। ओरल सेक्स, उंगली डालना, हस्तमैथुन या संभोग न लिखें।",
-    passion: "ठोस यौन क्रियाओं में विविधता रखें: ओरल सेक्स, आपसी 69 (केवल Together), अलग-अलग स्थितियों में सेक्स, शॉवर/बाथ में सेक्स, सेक्स तक जाने वाली मालिश, बर्फ, व्हिप्ड क्रीम और खाने योग्य अंतर्वस्त्र। गुदा संबंधी क्रियाएँ केवल हार्ड में हों। सेक्स टॉय न सुझाएँ। कभी-कभी निजी नग्न-शरीर फोटो या सुंदर घरेलू सेक्स-वीडियो दें; शूटिंग केवल Together में, निजी रूप से और दोनों की इच्छा से हो। हाथों की उत्तेजना बीस में एक से अधिक कामों का मुख्य कार्य न बने।",
-    hard: "ओरल और प्रवेश वाले सेक्स, अलग-अलग स्थितियाँ, गुदा क्रियाएँ, शॉवर/बाथ में सेक्स, सेक्स तक जाने वाली मालिश, कमांड, आँखों की पट्टी, नरम कफ, हल्का चाबुक, थपकी और सेक्स टॉय में विविधता रखें। छोटी समर्पण-भूमिका केवल Together में और स्पष्ट यौन क्रिया के साथ हो; रिकॉर्डिंग निजी रखें। हाथों की उत्तेजना बीस में एक से अधिक कामों का मुख्य कार्य न बने।",
+    passion: "ठोस यौन क्रियाओं में विविधता रखें: ओरल सेक्स, आपसी 69 (केवल Together), अलग-अलग स्थितियाँ, गुदा क्रियाएँ, शॉवर/बाथ में सेक्स, सेक्स तक जाने वाली मालिश, बर्फ, व्हिप्ड क्रीम और खाने योग्य अंतर्वस्त्र। सेक्स टॉय न सुझाएँ। कभी-कभी निजी नग्न-शरीर फोटो या सुंदर घरेलू सेक्स-वीडियो दें; शूटिंग केवल Together में, निजी रूप से और दोनों की इच्छा से हो। हाथों की उत्तेजना बीस में एक से अधिक कामों का मुख्य कार्य न बने।",
+    hard: "ओरल और प्रवेश वाले सेक्स, अलग-अलग स्थितियाँ, गुदा क्रियाएँ, शॉवर/बाथ में सेक्स, सेक्स तक जाने वाली मालिश, कमांड, आँखों की पट्टी, नरम कफ, हल्का चाबुक और सेक्स के दौरान थपकी में विविधता रखें। सेक्स टॉय न सुझाएँ। समर्पण केवल Together में, सीमित समय और स्टॉप-सिग्नल के साथ हो; कोई भी रिकॉर्डिंग निजी हो और ठोस यौन क्रिया के साथ हो। हाथों की उत्तेजना बीस में एक से अधिक कामों का मुख्य कार्य न बने।",
   },
   pt: {
     compliments: "Não use sempre “estou com saudades” ou uma mensagem simples. Alterne elogios específicos ditos ao vivo, um áudio curto, um bilhete escrito à mão, uma selfie comum ou um vídeo curto com um elogio preciso, e o reconhecimento de uma qualidade ou habilidade real. Escolha um formato e seja sincero.",
     tenderness: "Mantenha o carinho não sexual. Varie entre abraços e beijos, toque reconfortante, cuidado com mãos/ombros/pés, carinho no cabelo, dança lenta, uma bebida quente e uma foto ou vídeo afetuoso comum. Não reduza a categoria a mensagens.",
     desire: "Faça de Desejo preliminares completas sem sexo: despir e admirar o corpo nu, beijar ao redor das zonas erógenas, tocar com delicadeza o peito e as áreas íntimas externas, acariciar por cima da roupa íntima e fazer massagem sensual. Gelo, chantilly, banho juntos sem sexo ou foto/vídeo íntimo privado para o parceiro podem variar. Não descreva sexo oral, introdução de dedos, masturbação ou penetração.",
-    passion: "Varie atos sexuais concretos: sexo oral, 69 mútuo (somente Together), sexo em posições variadas, sexo no banho, massagem que evolui para sexo, gelo, chantilly, lingerie comestível e brinquedos sexuais. Atos anais pertencem apenas à categoria Hard. Às vezes inclua fotos privadas do corpo nu ou um vídeo caseiro sensual; mantenha gravações privadas. Estímulo manual pode ser o ato central no máximo uma vez a cada vinte tarefas.",
-    hard: "Varie sexo oral, sexo com penetração em posições diferentes, atos anais, sexo no banho, massagem que evolui para sexo, comandos, venda, algemas macias, chicote leve, tapas e brinquedos sexuais. Uma breve dinâmica de submissão só em Together e ligada a uma ação sexual clara; mantenha gravações privadas. Estímulo manual pode ser central no máximo uma vez a cada vinte tarefas.",
+    passion: "Varie atos sexuais concretos: sexo oral, 69 mútuo (somente Together), posições variadas, atos anais, sexo no banho, massagem que evolui para sexo, gelo, chantilly e lingerie comestível. Não sugira brinquedos sexuais. Às vezes inclua fotos privadas do corpo nu ou um vídeo caseiro sensual; filmagem apenas em Together, privada e se ambos quiserem. Estímulo manual pode ser o ato central no máximo uma vez a cada vinte tarefas.",
+    hard: "Varie sexo oral e penetrativo em posições diferentes, atos anais, sexo no banho, massagem que evolui para sexo, comandos, venda, algemas macias, chicote leve e tapas durante o sexo. Não sugira brinquedos sexuais. Submissão apenas em Together, por tempo limitado e com sinal para parar; qualquer gravação fica privada e acompanha um ato concreto. Estímulo manual pode ser central no máximo uma vez a cada vinte tarefas.",
   },
   es: {
     compliments: "No uses siempre “te extraño” ni mensajes genéricos. Alterna elogios específicos en voz alta, una nota de voz breve, una nota escrita a mano, un selfie normal o un vídeo corto con un elogio preciso, y el reconocimiento de una habilidad o cualidad real. Elige un formato y sé sincero.",
     tenderness: "Mantén la ternura en lo no sexual. Alterna abrazos y besos, contacto reconfortante, cuidado de manos/hombros/pies, caricias en el pelo, un baile lento, una bebida caliente y una foto o vídeo afectuoso normal. No reduzcas la categoría a mensajes.",
     desire: "Haz que Deseo sea un juego previo completo sin sexo: desvestirse y admirar el cuerpo desnudo, besar alrededor de las zonas erógenas, tocar suavemente el pecho y las zonas íntimas externas, acariciar sobre la ropa interior y dar un masaje sensual. Puedes añadir hielo, nata montada, una ducha juntos sin sexo o una foto/vídeo íntimo privado para la pareja. No describas sexo oral, introducir dedos, masturbación ni penetración.",
-    passion: "Alterna actos sexuales concretos: sexo oral, 69 mutuo (solo Together), sexo en distintas posturas, sexo en la ducha, masaje que lleva al sexo, hielo, nata montada, ropa interior comestible y juguetes sexuales. Los actos anales pertenecen solo a Hard. A veces incluye fotos privadas del cuerpo desnudo o un vídeo casero sensual; mantén privadas las grabaciones. La estimulación manual puede ser central como máximo una vez cada veinte tareas.",
-    hard: "Alterna sexo oral, sexo con penetración en distintas posturas, actos anales, sexo en la ducha, masaje que lleva al sexo, órdenes, venda, esposas suaves, látigo ligero, palmadas y juguetes sexuales. Una breve dinámica de sumisión solo en Together y ligada a una acción sexual clara; mantén privadas las grabaciones. La estimulación manual puede ser central como máximo una vez cada veinte tareas.",
+    passion: "Alterna actos sexuales concretos: sexo oral, 69 mutuo (solo Together), posturas variadas, actos anales, sexo en la ducha, masaje que lleva al sexo, hielo, nata montada y ropa interior comestible. No sugieras juguetes sexuales. A veces incluye fotos privadas del cuerpo desnudo o un vídeo casero sensual; grabar solo en Together, en privado y si ambos quieren. La estimulación manual puede ser central como máximo una vez cada veinte tareas.",
+    hard: "Alterna sexo oral y con penetración en distintas posturas, actos anales, sexo en la ducha, masaje que lleva al sexo, órdenes, venda, esposas suaves, látigo ligero y palmadas durante el sexo. No sugieras juguetes sexuales. La sumisión solo va en Together, por tiempo limitado y con una señal para parar; cualquier grabación queda privada y acompaña un acto concreto. La estimulación manual puede ser central como máximo una vez cada veinte tareas.",
   },
 };
 
@@ -1123,7 +938,7 @@ const SEXUAL_VARIATION_FOCI: Array<{
   {
     tag: "sexual_position",
     copy: {
-      ru: "секс в конкретной позиции с ясным действием обоих партнёров",
+      ru: "проникающий секс в конкретной позиции и с ясным действием обоих партнёров",
       en: "penetrative sex in a specific position, with a clear action for both partners",
       hi: "एक खास स्थिति में प्रवेश वाला सेक्स, जिसमें दोनों साथियों की क्रिया स्पष्ट हो",
       pt: "sexo com penetração em uma posição específica, com ações claras para ambos",
@@ -1132,7 +947,6 @@ const SEXUAL_VARIATION_FOCI: Array<{
   },
   {
     tag: "anal_play",
-    hardOnly: true,
     copy: {
       ru: "конкретная анальная стимуляция или анальный секс, а не обычное прикосновение к клитору",
       en: "specific anal stimulation or anal sex, not ordinary clitoral touching",
@@ -1173,26 +987,72 @@ const SEXUAL_VARIATION_FOCI: Array<{
       es: "una dinámica breve de sumisión con un acto sexual concreto y duración limitada",
     },
   },
+];
+
+const DESIRE_VARIATION_FOCI: Array<{
+  tag: TaskVariationTag;
+  femaleSoloOnly?: boolean;
+  copy: Record<string, string>;
+}> = [
   {
-    tag: "sex_toy",
+    tag: "intimate_photo",
     copy: {
-      ru: "конкретная стимуляция клитора партнёрши вибратором",
-      en: "using a vibrator directly on the partner's clitoris",
-      hi: "वाइब्रेटर से साथी के भगांकुर को सीधे उत्तेजित करना",
-      pt: "estimular diretamente o clitóris do parceiro com um vibrador",
-      es: "estimular directamente el clítoris de la pareja con un vibrador",
+      ru: "сделать откровенное эротическое фото обнажённого тела и отправить его партнёру в личную переписку",
+      en: "take a direct erotic photo of a naked body and send it to the partner in a private chat",
+      hi: "नग्न शरीर की खुली कामुक तस्वीर लेकर साथी को निजी चैट में भेजना",
+      pt: "fazer uma foto íntima e erótica do corpo nu e enviá-la ao parceiro em uma conversa privada",
+      es: "hacer una foto íntima y erótica del cuerpo desnudo y enviársela a la pareja por el chat privado",
     },
   },
   {
-    tag: "submission",
-    togetherOnly: true,
-    hardOnly: true,
+    tag: "clothing_tease",
+    femaleSoloOnly: true,
     copy: {
-      ru: "короткая ролевая игра с подчинением вокруг секса: один задаёт темп, второй игриво сопротивляется",
-      en: "brief submission roleplay around penetrative sex, with one partner leading and the other playfully resisting",
-      hi: "प्रवेश वाले सेक्स के साथ छोटी समर्पण-भूमिका, जिसमें एक साथी नेतृत्व करे और दूसरा खेल-खेल में विरोध का अभिनय करे",
-      pt: "um role-play breve de submissão durante sexo com penetração, com uma pessoa conduzindo e a outra encenando resistência",
-      es: "un role-play breve de sumisión durante el sexo con penetración, con una persona guiando y la otra representando resistencia",
+      ru: "надеть свободную футболку на голое тело без белья и, словно случайно, наклониться перед партнёром за вещью",
+      en: "wear an oversized T-shirt without underwear and bend in front of him to pick something up as if by accident",
+      hi: "बिना अंतर्वस्त्र के नंगी त्वचा पर ढीली कमीज़ पहनकर साथी के सामने ऐसे झुकना जैसे कुछ उठाना हो",
+      pt: "vestir uma camiseta larga sem roupa íntima e se inclinar diante dele para pegar algo, como se fosse por acaso",
+      es: "ponerse una camiseta amplia sin ropa interior e inclinarse delante de él para recoger algo, como por casualidad",
+    },
+  },
+  {
+    tag: "erotic_massage",
+    copy: {
+      ru: "начать с чувственного массажа плеч и спины партнёра, постепенно переходя к бёдрам и интимным прикосновениям",
+      en: "start with a sensual shoulder and back massage, then gradually move to the thighs and intimate touch",
+      hi: "कंधों और पीठ की कामुक मालिश से शुरू करके धीरे-धीरे जांघों और अंतरंग स्पर्श तक जाना",
+      pt: "começar com uma massagem sensual nos ombros e nas costas, avançando aos poucos para as coxas e toques íntimos",
+      es: "empezar con un masaje sensual en los hombros y la espalda, y avanzar poco a poco hacia los muslos y el contacto íntimo",
+    },
+  },
+  {
+    tag: "kiss",
+    copy: {
+      ru: "продолжить долгий поцелуй прикосновениями поверх одежды и остановиться на границе прелюдии",
+      en: "let a long kiss lead to touch over clothing, stopping at the edge of foreplay",
+      hi: "लंबे चुंबन के बाद कपड़ों के ऊपर से स्पर्श करना और शुरुआती अंतरंगता तक ही रुकना",
+      pt: "deixar um beijo longo levar a carícias por cima da roupa, parando nas preliminares",
+      es: "dejar que un beso largo dé paso a caricias sobre la ropa y detenerse en los preliminares",
+    },
+  },
+  {
+    tag: "bath_shower",
+    copy: {
+      ru: "принять вместе тёплый душ как прелюдию, не переходя к сексу",
+      en: "share a warm shower as foreplay without moving into sex",
+      hi: "सेक्स किए बिना शुरुआती अंतरंगता के रूप में साथ में गर्म शॉवर लेना",
+      pt: "tomar um banho quente juntos como preliminares, sem passar ao sexo",
+      es: "ducharse juntos con agua tibia como juego previo, sin pasar al sexo",
+    },
+  },
+  {
+    tag: "message",
+    copy: {
+      ru: "отправить партнёру одно прямое сообщение о том, чего хочется при встрече, без обязательного немедленного ответа",
+      en: "send one direct message about what you want when you meet, without requiring an immediate reply",
+      hi: "मिलने पर क्या करना चाहते हैं, यह बताते हुए साथी को एक सीधा संदेश भेजना, बिना तुरंत जवाब की अपेक्षा किए",
+      pt: "enviar uma mensagem direta sobre o que deseja quando se encontrarem, sem exigir resposta imediata",
+      es: "enviar un mensaje directo sobre lo que deseas hacer cuando se vean, sin exigir una respuesta inmediata",
     },
   },
 ];
@@ -1207,7 +1067,8 @@ function getVariationInstruction(
 ): string {
   if (category === "passion" || category === "hard") {
     const availableFoci = SEXUAL_VARIATION_FOCI.filter((focus) =>
-      (!focus.togetherOnly || mode === "together")
+      focus.tag !== "sex_toy"
+      && (!focus.togetherOnly || mode === "together")
       && (!focus.hardOnly || category === "hard")
     );
     const freshFoci = availableFoci.filter(({ tag }) => !recentVariationTags.includes(tag));
@@ -1221,6 +1082,26 @@ function getVariationInstruction(
         hi: `इस काम की मुख्य क्रिया है: ${focusName}। इसी विषय पर रहें; इसे उंगलियों से उत्तेजना या भगांकुर की मालिश से न बदलें।`,
         pt: `O ato central desta tarefa é: ${focusName}. Mantenha esse tema; não o substitua por estímulo com os dedos ou massagem do clitóris.`,
         es: `El acto central de esta tarea es: ${focusName}. Mantén ese tema; no lo sustituyas por estimulación con los dedos o masaje del clítoris.`,
+      };
+      return instructions[lang] ?? instructions.en;
+    }
+  }
+
+  if (category === "desire") {
+    const availableFoci = DESIRE_VARIATION_FOCI.filter((focus) =>
+      (!focus.femaleSoloOnly || (mode === "solo" && gender === "female"))
+    );
+    const freshFoci = availableFoci.filter(({ tag }) => !recentVariationTags.includes(tag));
+    const choices = freshFoci.length > 0 ? freshFoci : availableFoci;
+    const focus = seededShuffle(choices, hashSeed(`${requestId}:${lang}:${category}:${mode}:desire-focus`))[0];
+    const focusName = focus?.copy[lang] ?? focus?.copy.en;
+    if (focusName) {
+      const instructions: Record<string, string> = {
+        ru: `Центральное действие задания: ${focusName}. Опиши его прямо и естественно, не заменяй его общим намёком и не добавляй другие центральные действия.`,
+        en: `The central action is: ${focusName}. Describe it directly and naturally; do not replace it with a vague hint or add another central action.`,
+        hi: `इस काम की मुख्य क्रिया है: ${focusName}। इसे सीधे और स्वाभाविक रूप से लिखें; अस्पष्ट संकेत न बनाएं और दूसरी मुख्य क्रिया न जोड़ें।`,
+        pt: `A ação central é: ${focusName}. Descreva-a de forma direta e natural; não a transforme em uma insinuação vaga nem acrescente outra ação central.`,
+        es: `La acción central es: ${focusName}. Descríbela de forma directa y natural; no la conviertas en una insinuación vaga ni añadas otra acción central.`,
       };
       return instructions[lang] ?? instructions.en;
     }
@@ -1257,23 +1138,7 @@ function getVariationInstruction(
 }
 
 function getPrompt(category: string, lang: string): string {
-  const prompt = PROMPTS[category]?.[lang] ?? PROMPTS[category]?.["en"] ?? PROMPTS["compliments"]["en"];
-  if (category !== "hard") return prompt;
-  const obsoleteNoRoleplayRules: Record<string, RegExp> = {
-    ru: /Это короткая карточка, не ролевая сцена: без персонажей, сюжета и длинных диалогов\./giu,
-    en: /This is a short task, not roleplay: no characters, plot, or long dialogue\./giu,
-  };
-  const powerPlayGuidance: Record<string, string> = {
-    ru: "Во «Вместе» допустима короткая ролевая игра с властью и игровым принуждением вокруг конкретного сексуального действия; не добавляй общих предупреждений.",
-    en: "Together may use brief power-play and acted coercion tied to a concrete sexual act; avoid generic warnings.",
-    hi: "Together में स्पष्ट यौन क्रिया से जुड़ी संक्षिप्त अभिनय-आधारित पावर-प्ले भूमिका शामिल हो सकती है।",
-    pt: "Together pode incluir uma breve dinâmica de poder encenada, ligada a um ato sexual concreto.",
-    es: "Together puede incluir una breve dinámica de poder actuada, ligada a un acto sexual concreto.",
-  };
-  const result = prompt
-    .replace(obsoleteNoRoleplayRules[lang] ?? obsoleteNoRoleplayRules.en, "")
-    .trim();
-  return `${result}\n${powerPlayGuidance[lang] ?? powerPlayGuidance.en}`;
+  return PROMPTS[category]?.[lang] ?? PROMPTS[category]?.["en"] ?? PROMPTS["compliments"]["en"];
 }
 
 const LANGUAGE_INSTRUCTIONS: Record<string, string> = {
@@ -1448,32 +1313,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 && recentVariationTags.includes(candidateVariationTag);
               if (!candidate) {
                 attemptReason = "empty_response";
+              } else if (candidate.length >= 15 && candidate.length <= MAX_TASK_CHARS
+                && matchesRequestedLanguage(candidate, lang)
+                && isTaskTextWellFormed(candidate, lang, mode)
+                && isTaskTextModeAppropriate(candidate, lang, mode)
+                && hasAnatomicallyClearOralAct(candidate, lang, mode, gender === "female" ? "female" : "male")
+                && hasCategorySexualAct(candidate, category, lang)
+                && (manualStimulationAllowed || !isManualStimulationTask(candidate, lang))
+                && !repeatsRecentVariation
+                && !(mode === "solo" && (MUTUAL_ONLY_TASK_MARKERS[lang] ?? MUTUAL_ONLY_TASK_MARKERS.en).test(candidate))
+                && isTaskExampleMediaAllowed(candidate, category, lang, mode)
+                && !forbidden.some(f => candidate.toLowerCase().includes(f))) {
+                task = candidate;
               } else {
-                const rejectionReasons: string[] = [];
-                if (candidate.length < 15 || candidate.length > MAX_TASK_CHARS) rejectionReasons.push("length");
-                if (!matchesRequestedLanguage(candidate, lang)) rejectionReasons.push("language");
-                if (!isTaskTextWellFormed(candidate, lang, mode, category)) rejectionReasons.push("structure");
-                if (!isTaskTextModeAppropriate(candidate, lang, mode)) rejectionReasons.push("mode");
-                if (hasUnsafeTaskContent(candidate, lang, category, mode)) rejectionReasons.push("unsafe_or_unframed_force_play");
-                if (hasGenericTaskWarning(candidate, lang)) rejectionReasons.push("generic_warning");
-                if (!hasAnatomicallyClearOralAct(candidate, lang, mode, gender === "female" ? "female" : "male")) rejectionReasons.push("oral_anatomy");
-                if (!hasCategorySexualAct(candidate, category, lang)) rejectionReasons.push("category_act");
-                if (!manualStimulationAllowed && isManualStimulationTask(candidate, lang)) rejectionReasons.push("manual_frequency");
-                if (repeatsRecentVariation) rejectionReasons.push("recent_family");
-                if (mode === "solo" && (MUTUAL_ONLY_TASK_MARKERS[lang] ?? MUTUAL_ONLY_TASK_MARKERS.en).test(candidate)) {
-                  rejectionReasons.push("together_only_act");
-                }
-                if (!isTaskExampleMediaAllowed(candidate, category, lang, mode)) rejectionReasons.push("media_privacy_or_mode");
-                if (forbidden.some((phrase) => candidate.toLowerCase().includes(phrase))) rejectionReasons.push("assistant_preface");
-
-                if (rejectionReasons.length === 0) {
-                  task = candidate;
-                } else {
-                  attemptReason = "quality_rejected";
-                  console.info("[task-generation] candidate rejected", {
-                    category, lang, mode, checks: rejectionReasons,
-                  });
-                }
+                attemptReason = "quality_rejected";
               }
             }
           }
@@ -1507,11 +1360,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     try {
       task = getFallback(category, lang, mode, requestId, gender, recentVariationTags, recentTaskTexts);
       source = "fallback";
-    } catch (fallbackError) {
-      console.error("[task-generation] curated fallback unavailable", {
-        category, lang, mode,
-        reason: fallbackError instanceof Error ? fallbackError.message : "unknown",
-      });
+    } catch {
+      console.error("[task-generation] curated fallback unavailable", { category, lang, mode });
       const error = PAID_CATEGORIES.has(category) ? "ai_unavailable" : "task_generation_unavailable";
       return res.status(503).json({ error, retryable: true });
     }
@@ -1533,12 +1383,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     : await supabase.rpc("create_task_with_allowance", {
       ...taskArguments, p_date: appDate(), p_premium: premium,
     });
-  if (saveError) {
-    console.error("[task-generation] task save failed", {
-      category, lang, mode, code: saveError.code, message: saveError.message,
-    });
-    return res.status(500).json({ error: "task_save_failed" });
-  }
+  if (saveError) return res.status(500).json({ error: "task_save_failed" });
   if (saved?.ok !== true) return res.status(403).json({ error: saved?.error ?? "limit_exceeded", remaining: 0, isPremium: false });
   const savedTaskText = String(saved.task ?? task);
   const partnerNotified = mode === "together" && partnerUserId && saved.taskId

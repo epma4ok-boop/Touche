@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { Lang } from "@/data/i18n";
 import FeatureLimitNotice from "@/components/FeatureLimitNotice";
 import { useFeatureTrial } from "@/hooks/useFeatureTrial";
+import { createAnalyticsAttemptId, trackFlowStep } from "@/analytics";
 import { TAROT_POSITIONS, drawTarotSpread, getTarotCard, getTarotCardTitle, getTarotText, isTarotSpread, tarotImageUrl } from "@/data/tarot";
 import type { TarotDraw } from "@/data/tarot";
 import tarotCardBack from "@/assets/tarot-card-back.svg";
@@ -10,7 +11,7 @@ import useTelegramTopInset from "./useTelegramTopInset";
 import "./TarotScreen.css";
 
 type Phase = "cards" | "reflection" | "done";
-type Session = { v: 1; spread: TarotDraw[]; step: 0 | 1 | 2; revealed: boolean; phase: Phase };
+type Session = { v: 1; spread: TarotDraw[]; step: 0 | 1 | 2; revealed: boolean; phase: Phase; analyticsAttemptId: string };
 type Props = { lang: Lang; onBack: () => void; onUpgrade: () => void | Promise<boolean> };
 
 const KEY = "touche.tarot.session.v1";
@@ -23,7 +24,10 @@ function loadSession(): Session | null {
     if (s.step !== 0 && s.step !== 1 && s.step !== 2) return null;
     if (typeof s.revealed !== "boolean") return null;
     if (s.phase !== "cards" && s.phase !== "reflection" && s.phase !== "done") return null;
-    return { v: 1, spread: s.spread, step: s.step, revealed: s.revealed, phase: s.phase };
+    const analyticsAttemptId = typeof s.analyticsAttemptId === "string" && /^[0-9a-f]{24}$/i.test(s.analyticsAttemptId)
+      ? s.analyticsAttemptId
+      : createAnalyticsAttemptId();
+    return { v: 1, spread: s.spread, step: s.step, revealed: s.revealed, phase: s.phase, analyticsAttemptId };
   } catch { return null; }
 }
 function saveSession(s: Session | null) {
@@ -183,22 +187,70 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
   const [view, setView] = useState<"intro" | "play">("intro");
   const [confirming, setConfirming] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [initialAttemptId] = useState(() => session?.analyticsAttemptId ?? createAnalyticsAttemptId());
+  const attemptIdRef = useRef(initialAttemptId);
+  const unfinished = session && session.phase !== "done";
 
   useEffect(() => { saveSession(session); }, [session]);
   useEffect(() => { headingRef.current?.focus(); }, [view, session?.step, session?.phase, session?.revealed]);
 
   const start = async () => {
-    if (!(await trial.consume())) return;
-    setSession({ v: 1, spread: drawTarotSpread(), step: 0, revealed: false, phase: "cards" });
+    if (!(await trial.consume())) {
+      trackFlowStep("spread_start_blocked", {
+        flowKey: "tarot",
+        attemptId: attemptIdRef.current,
+        gameKey: "tarot",
+        outcomeKey: "blocked",
+        errorCode: "game_limit_reached",
+      });
+      return;
+    }
+    if (session && session.phase !== "done") {
+      trackFlowStep("spread_restarted", {
+        flowKey: "tarot", attemptId: attemptIdRef.current, gameKey: "tarot", outcomeKey: "abandoned",
+      });
+    }
+    attemptIdRef.current = createAnalyticsAttemptId();
+    trackFlowStep("spread_started", {
+      flowKey: "tarot", attemptId: attemptIdRef.current, gameKey: "tarot",
+    });
+    setSession({
+      v: 1,
+      spread: drawTarotSpread(),
+      step: 0,
+      revealed: false,
+      phase: "cards",
+      analyticsAttemptId: attemptIdRef.current,
+    });
     setConfirming(false);
     setView("play");
   };
   const update = (patch: Partial<Session>) => setSession(s => (s ? { ...s, ...patch } : s));
-  const unfinished = session && session.phase !== "done";
+  const revealCard = () => {
+    trackFlowStep("card_revealed", {
+      flowKey: "tarot",
+      attemptId: attemptIdRef.current,
+      gameKey: "tarot",
+      stepNumber: (session?.step ?? 0) + 1,
+    });
+    update({ revealed: true });
+  };
+  const exitSpread = () => {
+    if (unfinished) {
+      trackFlowStep("spread_exited", {
+        flowKey: "tarot",
+        attemptId: attemptIdRef.current,
+        gameKey: "tarot",
+        outcomeKey: "abandoned",
+        stepNumber: session.step + 1,
+      });
+    }
+    onBack();
+  };
 
   const header = (
     <header className="tarot__header">
-      <button type="button" className="tarot__back" onClick={onBack} aria-label={copy.back} data-testid="button-tarot-back">
+      <button type="button" className="tarot__back" onClick={exitSpread} aria-label={copy.back} data-testid="button-tarot-back">
         <BackIcon />
       </button>
       <span className="tarot__brand">Touch<em>é</em></span>
@@ -231,7 +283,13 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
           {unfinished ? (
             <>
               <p className="tarot__resume-note">{copy.resumeNote}</p>
-              <button type="button" className="tarot-btn" onClick={() => setView("play")} data-testid="button-tarot-resume">{copy.resume}</button>
+              <button type="button" className="tarot-btn" onClick={() => {
+                attemptIdRef.current = session.analyticsAttemptId;
+                trackFlowStep("spread_resumed", {
+                  flowKey: "tarot", attemptId: attemptIdRef.current, gameKey: "tarot", stepNumber: session.step + 1,
+                });
+                setView("play");
+              }} data-testid="button-tarot-resume">{copy.resume}</button>
               {confirming ? (
                 <div className="tarot__confirm" role="alertdialog" aria-label={copy.confirmReset}>
                   <p>{copy.confirmReset}</p>
@@ -265,11 +323,11 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
         <p lang={lang} className="tarot__pos-sub">{copy.positionSubtitles[session.step]}</p>
         {!session.revealed ? (
           <div className="tarot-enter">
-            <button type="button" className="tarot-cardback" onClick={() => update({ revealed: true })} aria-label={`${copy.reveal}. ${copy.cardBack}`} data-testid="button-tarot-cardback">
+            <button type="button" className="tarot-cardback" onClick={revealCard} aria-label={`${copy.reveal}. ${copy.cardBack}`} data-testid="button-tarot-cardback">
               <img className="tarot-cardback__image" src={tarotCardBack} alt="" aria-hidden="true" draggable={false} />
             </button>
             <p className="tarot__hint">{copy.cardBack}</p>
-            <button type="button" className="tarot-btn" onClick={() => update({ revealed: true })} data-testid="button-tarot-reveal">{copy.reveal}</button>
+            <button type="button" className="tarot-btn" onClick={revealCard} data-testid="button-tarot-reveal">{copy.reveal}</button>
           </div>
         ) : (
           <div className="tarot-reveal">
@@ -278,7 +336,16 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
             <p lang={lang} className="tarot__card-text" data-testid="text-tarot-card-text">{getTarotText(card, pos.layer, lang)}</p>
             <p className="tarot__pause" role="note">{copy.pause}</p>
             <button type="button" className="tarot-btn" data-testid="button-tarot-next"
-              onClick={() => (last ? update({ phase: "reflection" }) : update({ step: (session.step + 1) as 1 | 2, revealed: false }))}>
+              onClick={() => {
+                if (last) {
+                  trackFlowStep("reflection_opened", {
+                    flowKey: "tarot", attemptId: attemptIdRef.current, gameKey: "tarot", stepNumber: 3,
+                  });
+                  update({ phase: "reflection" });
+                } else {
+                  update({ step: (session.step + 1) as 1 | 2, revealed: false });
+                }
+              }}>
               {last ? copy.toReflection : copy.discussed}
             </button>
           </div>
@@ -291,7 +358,12 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
         <p className="tarot__pos-index">{copy.reflectionHead}</p>
         <h1 ref={headingRef} tabIndex={-1} lang={lang} className="tarot__question" data-testid="text-tarot-final-question">{copy.finalQuestion}</h1>
         <p className="tarot__hint">{copy.reflectionNote}</p>
-        <button type="button" className="tarot-btn" onClick={() => update({ phase: "done" })} data-testid="button-tarot-finish">{copy.finish}</button>
+        <button type="button" className="tarot-btn" onClick={() => {
+          trackFlowStep("spread_completed", {
+            flowKey: "tarot", attemptId: attemptIdRef.current, gameKey: "tarot", outcomeKey: "completed",
+          });
+          update({ phase: "done" });
+        }} data-testid="button-tarot-finish">{copy.finish}</button>
       </section>
     );
   } else {
@@ -311,7 +383,7 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
         </ol>
         <p className="tarot__hint">{copy.doneNote}</p>
         <button type="button" className="tarot-btn" onClick={start} disabled={trial.busy} data-testid="button-tarot-restart">{copy.newSpread}</button>
-        <button type="button" className="tarot-btn tarot-btn--ghost" onClick={onBack} data-testid="button-tarot-to-home">{copy.toGames}</button>
+        <button type="button" className="tarot-btn tarot-btn--ghost" onClick={exitSpread} data-testid="button-tarot-to-home">{copy.toGames}</button>
       </section>
     );
   }

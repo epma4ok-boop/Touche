@@ -3,10 +3,11 @@ import type { CSSProperties } from "react";
 import type { Lang } from "@/data/i18n";
 import FeatureLimitNotice from "@/components/FeatureLimitNotice";
 import { useFeatureTrial } from "@/hooks/useFeatureTrial";
+import { trackFlowStep } from "@/analytics";
 import useTelegramTopInset from "./useTelegramTopInset";
 import "./DiceScreen.css";
 
-type Props = { lang: Lang; onBack: () => void; onUpgrade: () => void | Promise<boolean> };
+type Props = { lang: Lang; attemptId: string; onBack: () => void; onUpgrade: () => void | Promise<boolean> };
 type DieKey = "male" | "female";
 type Face = { file: string; label: Record<Lang, string> };
 const ROLL_MS = 1450;
@@ -290,7 +291,7 @@ function Die({ kind, faces, selected, lang, rotation }: {
   );
 }
 
-export default function DiceScreen({ lang, onBack, onUpgrade }: Props) {
+export default function DiceScreen({ lang, attemptId, onBack, onUpgrade }: Props) {
   const copy = COPY[lang];
   const top = useTelegramTopInset();
   const trial = useFeatureTrial("dice");
@@ -311,7 +312,16 @@ export default function DiceScreen({ lang, onBack, onUpgrade }: Props) {
   }, []);
 
   async function roll() {
-    if (busyRef.current || !(await trial.consume())) return;
+    if (busyRef.current) return;
+    if (!(await trial.consume())) {
+      trackFlowStep("game_start_blocked", {
+        flowKey: "game", attemptId, gameKey: "dice", outcomeKey: "blocked", errorCode: "game_limit_reached",
+      });
+      return;
+    }
+    trackFlowStep(rollNumber === 0 ? "game_started" : "game_action_started", {
+      flowKey: "game", attemptId, gameKey: "dice",
+    });
     busyRef.current = true;
     setRolling(true);
     const male = Math.floor(Math.random() * 6);
@@ -335,14 +345,27 @@ export default function DiceScreen({ lang, onBack, onUpgrade }: Props) {
       busyRef.current = false;
       setRolling(false);
       setRollNumber(value => value + 1);
+      trackFlowStep("game_result_revealed", {
+        flowKey: "game", attemptId, gameKey: "dice", outcomeKey: "success",
+      });
       window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.("success");
     }, reduced ? 80 : ROLL_MS);
   }
 
+  const exitGame = () => {
+    trackFlowStep("game_exited", {
+      flowKey: "game",
+      attemptId,
+      gameKey: "dice",
+      outcomeKey: rollNumber === 0 ? "exited" : "abandoned",
+    });
+    onBack();
+  };
+
   return (
     <main className="touche-dice" style={bodyStyle} data-rolling={rolling}>
       <header className="touche-dice__header">
-        <button type="button" className="touche-dice__back" onClick={onBack} aria-label={copy.back} data-testid="button-dice-back">
+        <button type="button" className="touche-dice__back" onClick={exitGame} aria-label={copy.back} data-testid="button-dice-back">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6" /></svg>
         </button>
         <span className="touche-dice__brand">Touch<em>é</em></span>

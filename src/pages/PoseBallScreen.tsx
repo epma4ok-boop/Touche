@@ -3,10 +3,11 @@ import type { CSSProperties } from "react";
 import type { Lang } from "@/data/i18n";
 import FeatureLimitNotice from "@/components/FeatureLimitNotice";
 import { useFeatureTrial } from "@/hooks/useFeatureTrial";
+import { trackFlowStep } from "@/analytics";
 import useTelegramTopInset from "./useTelegramTopInset";
 import "./PoseBallScreen.css";
 
-type Props = { lang: Lang; onBack: () => void; onUpgrade: () => void | Promise<boolean> };
+type Props = { lang: Lang; attemptId: string; onBack: () => void; onUpgrade: () => void | Promise<boolean> };
 type Phase = "idle" | "shaking" | "revealed";
 
 const SHAKE_DURATION_MS = 1450;
@@ -89,7 +90,7 @@ const COPY: Record<Lang, {
   },
 };
 
-export default function PoseBallScreen({ lang, onBack, onUpgrade }: Props) {
+export default function PoseBallScreen({ lang, attemptId, onBack, onUpgrade }: Props) {
   const copy = COPY[lang];
   const top = useTelegramTopInset();
   const trial = useFeatureTrial("pose_ball");
@@ -104,7 +105,16 @@ export default function PoseBallScreen({ lang, onBack, onUpgrade }: Props) {
   }, []);
 
   async function shakeBall() {
-    if (phase === "shaking" || !(await trial.consume())) return;
+    if (phase === "shaking") return;
+    if (!(await trial.consume())) {
+      trackFlowStep("game_start_blocked", {
+        flowKey: "game", attemptId, gameKey: "pose_ball", outcomeKey: "blocked", errorCode: "game_limit_reached",
+      });
+      return;
+    }
+    trackFlowStep(phase === "revealed" ? "game_action_started" : "game_started", {
+      flowKey: "game", attemptId, gameKey: "pose_ball",
+    });
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
 
     setPoseIndex(null);
@@ -115,14 +125,27 @@ export default function PoseBallScreen({ lang, onBack, onUpgrade }: Props) {
     timerRef.current = window.setTimeout(() => {
       setPoseIndex(Math.floor(Math.random() * POSES.length));
       setPhase("revealed");
+      trackFlowStep("game_result_revealed", {
+        flowKey: "game", attemptId, gameKey: "pose_ball", outcomeKey: "success",
+      });
       window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.("success");
     }, reducedMotion ? 80 : SHAKE_DURATION_MS);
   }
 
+  const exitGame = () => {
+    trackFlowStep("game_exited", {
+      flowKey: "game",
+      attemptId,
+      gameKey: "pose_ball",
+      outcomeKey: phase === "idle" ? "exited" : "abandoned",
+    });
+    onBack();
+  };
+
   return (
     <main className="pose-ball-screen" data-phase={phase} style={bodyStyle}>
       <header className="pose-ball__header">
-        <button type="button" className="pose-ball__back" onClick={onBack} aria-label={copy.back} data-testid="button-pose-wheel-back">
+        <button type="button" className="pose-ball__back" onClick={exitGame} aria-label={copy.back} data-testid="button-pose-wheel-back">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6" /></svg>
         </button>
         <span className="pose-ball__brand">Touch<em>é</em></span>

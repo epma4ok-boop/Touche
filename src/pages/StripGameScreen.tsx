@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import FeatureLimitNotice from "@/components/FeatureLimitNotice";
 import { useFeatureTrial } from "@/hooks/useFeatureTrial";
+import { createAnalyticsAttemptId, trackFlowStep } from "@/analytics";
 import type { Lang } from "../data/i18n";
 import stripGameTranslations from "./stripGameTranslations.json";
 import useTelegramTopInset from "./useTelegramTopInset";
@@ -17,6 +18,7 @@ type Player = { layersRemoved: number; finalCompleted?: number };
 type Session = {
   v: 1;
   phase: Phase;
+  analyticsAttemptId: string;
   players: [Player, Player];
   turn: PlayerIndex;
   card: Card | null;
@@ -24,7 +26,7 @@ type Session = {
   winner: PlayerIndex | null;
   mini?: MiniRound | null;
 };
-type Props = { lang: Lang; onBack: () => void; onUpgrade: () => void | Promise<boolean> };
+type Props = { lang: Lang; attemptId: string; onBack: () => void; onUpgrade: () => void | Promise<boolean> };
 
 const STORAGE_KEY = "touche.strip.session.v1";
 const LAYER_SETS = STRIP_CLOTHES;
@@ -219,8 +221,8 @@ const COPY: Record<Lang, Copy> = {
   },
 };
 
-function createSession(first: PlayerIndex): Session {
-  return { v: 1, phase: "playing", players: [{ layersRemoved: 0 }, { layersRemoved: 0 }], turn: first, card: null, used: {}, winner: null };
+function createSession(first: PlayerIndex, analyticsAttemptId: string): Session {
+  return { v: 1, phase: "playing", analyticsAttemptId, players: [{ layersRemoved: 0 }, { layersRemoved: 0 }], turn: first, card: null, used: {}, winner: null };
 }
 
 function isCard(value: unknown): value is Card {
@@ -251,8 +253,11 @@ function loadSession(): Session | null {
     if (ready) card = FINAL_CARD;
     else if (card?.id === "l5-rps") card = null;
     const mini = card ? validMiniRound(value.mini, card.id) ? value.mini : createMiniRound(card.id) : null;
+    const analyticsAttemptId = typeof value.analyticsAttemptId === "string" && /^[0-9a-f]{24}$/i.test(value.analyticsAttemptId)
+      ? value.analyticsAttemptId
+      : createAnalyticsAttemptId();
     return {
-      v: 1, phase: value.phase, players, turn: value.turn, mini,
+      v: 1, phase: value.phase, analyticsAttemptId, players, turn: value.turn, mini,
       card, used: value.used as Record<string, string[]>, winner: value.winner ?? null,
     };
   } catch {
@@ -407,7 +412,7 @@ function PlayerFigure({ player, removed, active, copy, lang, fromStage }: { play
   );
 }
 
-export default function StripGameScreen({ lang, onBack, onUpgrade }: Props) {
+export default function StripGameScreen({ lang, attemptId, onBack, onUpgrade }: Props) {
   const top = useTelegramTopInset();
   const copy = COPY[lang];
   const trial = useFeatureTrial("strip");
@@ -417,12 +422,21 @@ export default function StripGameScreen({ lang, onBack, onUpgrade }: Props) {
   const [lastResult, setLastResult] = useState("");
   const [lastResultState, setLastResultState] = useState<"completed" | "failed" | null>(null);
   const [removal, setRemoval] = useState<{ player: PlayerIndex; from: number } | null>(null);
+  const [initialGameAttemptId] = useState(() => session?.analyticsAttemptId ?? attemptId);
+  const gameAttemptIdRef = useRef(initialGameAttemptId);
   const challengeHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const currentLevel = session ? Math.min(session.players[session.turn].layersRemoved, 4) : 0;
   const levelCards = useMemo(() => session ? CARDS[currentLevel].filter(card => card.id !== "l5-rps") : [], [session, currentLevel]);
   const currentCard = session?.card ? localizedCard(session.card, lang) : null;
 
   useEffect(() => { saveSession(session); }, [session]);
+  useEffect(() => {
+    if (session?.phase === "playing") {
+      trackFlowStep("game_resumed", {
+        flowKey: "game", attemptId: gameAttemptIdRef.current, gameKey: "strip",
+      });
+    }
+  }, []);
   useEffect(() => {
     if (!session?.card) return;
     const frame = window.requestAnimationFrame(() => challengeHeadingRef.current?.focus());
@@ -431,15 +445,33 @@ export default function StripGameScreen({ lang, onBack, onUpgrade }: Props) {
 
   const playerNames = [copy.woman, copy.man] as const;
   const startGame = async () => {
-    if (!(await trial.consume())) return;
+    if (!(await trial.consume())) {
+      trackFlowStep("game_start_blocked", {
+        flowKey: "game",
+        attemptId: gameAttemptIdRef.current,
+        gameKey: "strip",
+        outcomeKey: "blocked",
+        errorCode: "game_limit_reached",
+      });
+      return;
+    }
+    trackFlowStep("game_started", {
+      flowKey: "game", attemptId: gameAttemptIdRef.current, gameKey: "strip",
+    });
     setRemoval(null);
-    setSession(createSession(first));
+    setSession(createSession(first, gameAttemptIdRef.current));
     setConfirming(false);
     setLastResult("");
     setLastResultState(null);
   };
   const drawCard = () => {
     if (!session || session.card || session.phase !== "playing") return;
+    trackFlowStep("game_action_started", {
+      flowKey: "game",
+      attemptId: gameAttemptIdRef.current,
+      gameKey: "strip",
+      stepNumber: Math.min(session.players[session.turn].layersRemoved + 1, 5),
+    });
     setRemoval(null);
     if (currentLevel === 4 && (session.players[session.turn].finalCompleted ?? 0) >= 5) {
       setSession({ ...session, card: FINAL_CARD, mini: createMiniRound(FINAL_CARD.id) });
@@ -468,6 +500,13 @@ export default function StripGameScreen({ lang, onBack, onUpgrade }: Props) {
     if (!completed) setRemoval({ player: current, from: session.players[current].layersRemoved });
     const removedLayer = layerLabel(lang, current, session.players[current].layersRemoved);
     const next = applyStripOutcome(session.players, current, completed, final);
+    trackFlowStep(next.finished ? "game_completed" : "challenge_resolved", {
+      flowKey: "game",
+      attemptId: gameAttemptIdRef.current,
+      gameKey: "strip",
+      outcomeKey: next.finished ? "completed" : completed ? "completed" : "failed",
+      stepNumber: Math.min(session.players[current].layersRemoved + 1, 5),
+    });
     setSession({
       ...session, players: next.players, turn: next.turn,
       card: next.needsFinal ? FINAL_CARD : null,
@@ -478,6 +517,13 @@ export default function StripGameScreen({ lang, onBack, onUpgrade }: Props) {
     setLastResultState(next.finished ? null : completed ? "completed" : "failed");
   };
   const restart = () => {
+    trackFlowStep("game_restarted", {
+      flowKey: "game",
+      attemptId: gameAttemptIdRef.current,
+      gameKey: "strip",
+      outcomeKey: session?.phase === "playing" ? "abandoned" : "exited",
+    });
+    gameAttemptIdRef.current = createAnalyticsAttemptId();
     setRemoval(null);
     saveSession(null);
     setSession(null);
@@ -486,9 +532,19 @@ export default function StripGameScreen({ lang, onBack, onUpgrade }: Props) {
     setLastResultState(null);
   };
 
+  const exitGame = () => {
+    trackFlowStep("game_exited", {
+      flowKey: "game",
+      attemptId: gameAttemptIdRef.current,
+      gameKey: "strip",
+      outcomeKey: session?.phase === "playing" ? "abandoned" : "exited",
+    });
+    onBack();
+  };
+
   const header = (
     <header className="strip__header">
-      <button type="button" className="strip__back" onClick={onBack} aria-label={copy.back} data-testid="button-strip-back">
+      <button type="button" className="strip__back" onClick={exitGame} aria-label={copy.back} data-testid="button-strip-back">
         <BackIcon />
       </button>
       <span className="strip__brand">Touch<em>é</em></span>
@@ -557,7 +613,7 @@ export default function StripGameScreen({ lang, onBack, onUpgrade }: Props) {
         ) : (
           <button type="button" className="strip-btn" onClick={() => setConfirming(true)} data-testid="button-strip-new-game">{copy.newGame}</button>
         )}
-        <button type="button" className="strip-btn strip-btn--text" onClick={onBack} data-testid="button-strip-to-games">{copy.toGames}</button>
+        <button type="button" className="strip-btn strip-btn--text" onClick={exitGame} data-testid="button-strip-to-games">{copy.toGames}</button>
       </section>
     );
   } else {

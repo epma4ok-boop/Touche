@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/data/i18n";
 import { LOVE_PATH_LABELS, LOVE_PATH_TRANSLATED_DAYS, LOVE_PATH_TRANSLATED_FINALE } from "@/data/lovePathLocales";
+import { createAnalyticsAttemptId, trackFlowStep } from "@/analytics";
 import "./LovePathScreen.css";
 
 type Task = { title: string; action: string; receive: string };
@@ -153,6 +154,9 @@ export default function LovePathScreen({ lang, onBack }: { lang: Lang; onBack: (
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [initialFlowAttemptId] = useState(createAnalyticsAttemptId);
+  const flowAttemptIdRef = useRef(initialFlowAttemptId);
+  const resumedEventSentRef = useRef(false);
   const completedDays = game?.moveCount ?? 0;
   const dayNumber = game?.todayMove?.day ?? Math.min(completedDays + 1, 7);
   const activeDay = days[Math.min(dayNumber - 1, 6)];
@@ -176,6 +180,13 @@ export default function LovePathScreen({ lang, onBack }: { lang: Lang; onBack: (
         const next = await gameRequest("GET");
         if (!alive) return;
         setGame(next);
+        if (next.started && !resumedEventSentRef.current) {
+          resumedEventSentRef.current = true;
+          trackFlowStep("path_resumed", {
+            flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path",
+            stepNumber: Math.min((next.moveCount ?? 0) + 1, 8),
+          });
+        }
         setError("");
         if ((next.moveCount ?? 0) >= 7) setStep(next.finale?.matched ? "scenario" : "final");
         else if (next.todayMove?.cardId && next.todayMove.actorUserId === next.selfUserId) {
@@ -202,6 +213,12 @@ export default function LovePathScreen({ lang, onBack }: { lang: Lang; onBack: (
       setGame(next);
       return next;
     } catch (cause) {
+      trackFlowStep("path_request_failed", {
+        flowKey: "love_path",
+        attemptId: flowAttemptIdRef.current,
+        gameKey: "love_path",
+        errorCode: "love_path_request_failed",
+      });
       setError(cause instanceof Error ? cause.message : "love_path_unavailable");
       try {
         const fresh = await gameRequest("GET");
@@ -218,23 +235,85 @@ export default function LovePathScreen({ lang, onBack }: { lang: Lang; onBack: (
     }
   }
 
-  async function startGame() { await submit({ action: "start" }); }
+  async function startGame() {
+    const next = await submit({ action: "start" });
+    if (next) {
+      resumedEventSentRef.current = true;
+      trackFlowStep("path_started", {
+        flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path", outcomeKey: "success",
+      });
+    }
+  }
 
   async function chooseTask(index: number) {
+    trackFlowStep("move_selected", {
+      flowKey: "love_path",
+      attemptId: flowAttemptIdRef.current,
+      gameKey: "love_path",
+      stepNumber: dayNumber,
+    });
     const next = await submit({ action: "move", cardId: `d${dayNumber}-c${index + 1}` });
-    if (next) { setSelectedTask(index); setStep("instructions"); }
+    if (next) {
+      trackFlowStep("move_saved", {
+        flowKey: "love_path",
+        attemptId: flowAttemptIdRef.current,
+        gameKey: "love_path",
+        outcomeKey: "success",
+        stepNumber: dayNumber,
+      });
+      trackFlowStep("path_step_opened", {
+        flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path", stepNumber: dayNumber,
+      });
+      setSelectedTask(index); setStep("instructions");
+    }
   }
 
   async function chooseFinal(choice: number) {
     const next = await submit({ action: "final", choiceId: `f${choice + 1}` });
-    if (next?.finale?.matched) setStep("scenario");
+    if (next) {
+      trackFlowStep("finale_choice_saved", {
+        flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path", stepNumber: 8,
+      });
+    }
+    if (next?.finale?.matched) {
+      trackFlowStep("finale_matched", {
+        flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path", outcomeKey: "success", stepNumber: 8,
+      });
+      setStep("scenario");
+    }
   }
 
-  function finishDay() { setStep("board"); }
+  function finishDay() {
+    trackFlowStep("day_completed", {
+      flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path", outcomeKey: "completed", stepNumber: dayNumber,
+    });
+    setStep("board");
+  }
+
+  function exitPath() {
+    trackFlowStep("path_exited", {
+      flowKey: "love_path",
+      attemptId: flowAttemptIdRef.current,
+      gameKey: "love_path",
+      outcomeKey: completedDays >= 7 && matchedFinal ? "completed" : game?.started ? "exited" : "abandoned",
+      stepNumber: Math.min((game?.moveCount ?? 0) + 1, 8),
+    });
+    onBack();
+  }
+
+  function returnToBoard() {
+    trackFlowStep("path_step_opened", {
+      flowKey: "love_path",
+      attemptId: flowAttemptIdRef.current,
+      gameKey: "love_path",
+      stepNumber: Math.min((game?.moveCount ?? 0) + 1, 8),
+    });
+    setStep("board");
+  }
   return (
     <main className="love-path-screen" data-testid="screen-love-path" style={{ paddingTop: topInset }}>
       <header className="lp-header">
-        <button className="lp-back" type="button" onClick={step === "board" ? onBack : () => setStep("board")} data-testid="button-love-path-back">
+        <button className="lp-back" type="button" onClick={step === "board" ? exitPath : returnToBoard} data-testid="button-love-path-back">
           <span aria-hidden="true">←</span> {labels.back}
         </button>
         <span className="lp-kicker">{labels.kicker}</span>
@@ -287,9 +366,24 @@ export default function LovePathScreen({ lang, onBack }: { lang: Lang; onBack: (
             <div><span className="lp-day-number">{completedDays >= 7 ? "07" : String(dayNumber).padStart(2, "0")}</span><div><strong>{completedDays >= 7 ? labels.finalTitle : activeDay.category}</strong><small>{completedDays >= 7 ? labels.finalText : currentTurn}</small></div></div>
             <button type="button" className="lp-primary" disabled={loading || busy || (!!game?.started && completedDays < 7 && !game.todayMove?.cardId && !game.canChoose)} onClick={() => {
               if (!game?.started) void startGame();
-              else if (completedDays >= 7) setStep("final");
-              else if (game.todayMove?.cardId) setStep("instructions");
-              else if (game.canChoose) setStep("choices");
+              else if (completedDays >= 7) {
+                trackFlowStep("finale_opened", {
+                  flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path", stepNumber: 8,
+                });
+                setStep("final");
+              }
+              else if (game.todayMove?.cardId) {
+                trackFlowStep("path_step_opened", {
+                  flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path", stepNumber: dayNumber,
+                });
+                setStep("instructions");
+              }
+              else if (game.canChoose) {
+                trackFlowStep("path_step_opened", {
+                  flowKey: "love_path", attemptId: flowAttemptIdRef.current, gameKey: "love_path", stepNumber: dayNumber,
+                });
+                setStep("choices");
+              }
             }} data-testid="button-love-path-open-day">{loading || busy ? "…" : playLabel}</button>
           </div>
           {game?.todayMove && !game.todayMove.cardId && <p className="lp-muted">{labels.wait}</p>}
@@ -353,7 +447,7 @@ export default function LovePathScreen({ lang, onBack }: { lang: Lang; onBack: (
           <h2>{finale[finalChoiceNumber].title}</h2>
           <p className="lp-scenario-copy">{finale[finalChoiceNumber].scenario}</p>
           <p className="lp-consent-note">{labels.consent}</p>
-          <button type="button" className="lp-primary lp-full" onClick={onBack} data-testid="button-love-path-finish">{labels.backHome}</button>
+        <button type="button" className="lp-primary lp-full" onClick={exitPath} data-testid="button-love-path-finish">{labels.backHome}</button>
         </section>
       )}
       </div>

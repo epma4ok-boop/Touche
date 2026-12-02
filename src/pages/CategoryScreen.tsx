@@ -5,7 +5,7 @@ import HeartbeatCanvas from "@/components/HeartbeatCanvas";
 import { UI, CATEGORY_CONFIG, CATEGORIES_ORDER, type Lang, type Category } from "@/data/i18n";
 import { getTaskVariationTag, type TaskVariationTag } from "@/data/task-quality";
 import { playReveal } from "@/hooks/useSensualSound";
-import { trackAnalyticsEvent } from "@/analytics";
+import { createAnalyticsAttemptId, trackAnalyticsEvent, trackFlowStep } from "@/analytics";
 import HistoryPanel, { type HistoryEntry } from "@/components/HistoryPanel";
 import type { SharedTaskSnapshot } from "@/data/sharedPair";
 import "./CategoryPop.css";
@@ -198,10 +198,10 @@ function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number)
   return lines;
 }
 
-function TaskReveal({ text, color, visible, onDismiss, onGenerateAgain, lang, catLabel, source, isShared }: {
+function TaskReveal({ text, color, visible, onDismiss, onGenerateAgain, lang, catLabel, source, isShared, onShared }: {
   text: string; color: { r: number; g: number; b: number }; visible: boolean;
   onDismiss: () => void; onGenerateAgain: () => void; lang: Lang; catLabel: string; source?: "ai" | "fallback";
-  isShared?: boolean;
+  isShared?: boolean; onShared?: () => void;
 }) {
   const t = UI[lang];
   const pairCopy = SHARED_TASK_COPY[lang];
@@ -231,18 +231,22 @@ function TaskReveal({ text, color, visible, onDismiss, onGenerateAgain, lang, ca
         if (!blob) { resolve(); return; }
         const file = new File([blob], "touche-task.png", { type: "image/png" });
         try {
-          if (navigator.share && (navigator as any).canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Touché" });
+          if (navigator.share && (navigator as any).canShare?.({ files: [file] })) {
+            await navigator.share({ files: [file], title: "Touché" });
+            onShared?.();
+          }
           else {
             const url = URL.createObjectURL(blob); const link = document.createElement("a");
             link.href = url; link.download = "touche-task.png"; document.body.appendChild(link); link.click(); link.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
+            onShared?.();
           }
         } catch { /* sharing was cancelled */ }
         resolve();
       }, "image/png"));
     } catch { /* keep the task usable when image sharing is unavailable */ }
     finally { setSharing(false); }
-  }, [catLabel, color, sharing, text]);
+  }, [catLabel, color, onShared, sharing, text]);
   return (
     <div className={`task-reveal ${visible ? "is-visible" : ""}`} aria-hidden={!visible}>
       <div className="task-reveal__rule" style={{ background: `rgb(${color.r},${color.g},${color.b})` }} />
@@ -347,6 +351,10 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
   const touchStart = useRef({ x: 0, y: 0 });
   const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestIdRef = useRef<string | null>(null);
+  const flowAttemptIdRef = useRef<string | null>(null);
+  const [initialTaskAttemptId] = useState(createAnalyticsAttemptId);
+  const taskAttemptIdRef = useRef(initialTaskAttemptId);
+  if (!flowAttemptIdRef.current) flowAttemptIdRef.current = createAnalyticsAttemptId();
   const index = CATEGORIES_ORDER.indexOf(category);
   const label = categoryLabel(category, t);
   const sub = categorySub(category, t);
@@ -383,6 +391,25 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
     return () => { tg?.offEvent?.("viewportChanged", update); clearTimeout(timer); };
   }, [category]);
 
+  useEffect(() => {
+    trackFlowStep("category_viewed", {
+      flowKey: "tasks",
+      attemptId: flowAttemptIdRef.current!,
+      modeKey: mode,
+      categoryKey: category,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!showReveal) return;
+    trackFlowStep("task_revealed", {
+      flowKey: "tasks",
+      attemptId: taskAttemptIdRef.current,
+      modeKey: mode,
+      categoryKey: category,
+    });
+  }, [category, mode, showReveal]);
+
   const refreshLimits = useCallback(async () => {
     const initData = getInitData();
     if (!initData) return null;
@@ -405,6 +432,14 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
       if (/^invite_[1-9][0-9]*$/.test(startParam)) return;
       const count = Number(limits.remaining);
       if (limits.unlimited !== true && Number.isFinite(count) && count <= 0) {
+        trackFlowStep("access_blocked", {
+          flowKey: "tasks",
+          attemptId: flowAttemptIdRef.current!,
+          categoryKey: category,
+          modeKey: mode,
+          outcomeKey: "blocked",
+          errorCode: limits.isPremium === true ? "task_limit_exceeded" : "task_subscription_required",
+        });
         setPaywallNotice(null);
         setErrorKind(limits.isPremium === true ? "limit_exceeded" : "subscription_required");
       }
@@ -420,8 +455,14 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
 
   const goToCategory = useCallback((next: Category) => {
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
+    trackFlowStep("category_changed", {
+      flowKey: "tasks",
+      attemptId: flowAttemptIdRef.current!,
+      modeKey: mode,
+      categoryKey: next,
+    });
     onCategoryChange(next);
-  }, [onCategoryChange]);
+  }, [mode, onCategoryChange]);
   const onTouchStart = useCallback((event: TouchEvent) => {
     touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
   }, []);
@@ -436,6 +477,10 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
   const generate = useCallback(async () => {
     if (isCasting) return;
     const tg = window.Telegram?.WebApp;
+    const attemptId = createAnalyticsAttemptId();
+    taskAttemptIdRef.current = attemptId;
+    const flowDetails = { flowKey: "tasks" as const, attemptId, categoryKey: category, modeKey: mode };
+    trackFlowStep("generation_started", flowDetails);
     tg?.HapticFeedback?.impactOccurred("medium");
     setIsCasting(true); setErrorKind(null); setGeneratedErrorCode(null);
     const requestKey = `touche_pending_task_${tg?.initDataUnsafe?.user?.id ?? "unknown"}_${mode}_${category}`;
@@ -452,13 +497,23 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
       .map((entry) => getTaskVariationTag(entry.text, lang) ?? "other");
     const generated = await generateAITask(category, lang, gender, mode, coupleId ?? null, requestIdRef.current, recentVariationTags);
     if (!generated.result) {
+      const errorCode = ({
+        timeout: "task_generation_timeout",
+        ai_unavailable: "task_generation_unavailable",
+        rate_limited: "task_rate_limited",
+        limit_exceeded: "task_limit_exceeded",
+        subscription_required: "task_subscription_required",
+        unauthorized: "task_unauthorized",
+        unknown: "task_unknown",
+      } as const)[generated.error?.kind ?? "unknown"];
+      trackFlowStep("generation_failed", { ...flowDetails, errorCode });
       setErrorKind(generated.error?.kind ?? "unknown"); setGeneratedErrorCode(generated.error?.message ?? null);
       setIsCasting(false); tg?.HapticFeedback?.notificationOccurred?.("error"); return;
     }
     requestIdRef.current = null;
     try { sessionStorage.removeItem(requestKey); } catch { /* storage unavailable */ }
     const picked = generated.result.task;
-    trackAnalyticsEvent("task_generated");
+    trackAnalyticsEvent("task_generated", undefined, { ...flowDetails, stepKey: "generation_succeeded" });
     if (typeof generated.result.remaining === "number") setRemaining(generated.result.remaining);
     const entry: HistoryEntry = { id: `${Date.now()}-${Math.random()}`, text: picked, category, date: new Date().toISOString() };
     const nextHistory = [...history, entry]; saveHistory(nextHistory); setHistory(nextHistory);
@@ -488,9 +543,17 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
   }, [category, coupleId, gender, history, isCasting, lang, mode]);
 
   const openPremiumGate = useCallback(() => {
+    trackFlowStep("access_blocked", {
+      flowKey: "tasks",
+      attemptId: flowAttemptIdRef.current!,
+      categoryKey: category,
+      modeKey: mode,
+      outcomeKey: "blocked",
+      errorCode: "task_subscription_required",
+    });
     setPaywallNotice(null);
     setErrorKind("subscription_required");
-  }, []);
+  }, [category, mode]);
 
   const choosePremiumAccess = useCallback(async (choice: "premium" | "single") => {
     if (paywallBusy) return;
@@ -529,9 +592,24 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
   }, [category, generate, onBuyPremiumTask, onUpgrade, paywallBusy, paywallCopy, refreshLimits]);
 
   const dismiss = useCallback(() => {
+    trackFlowStep("task_dismissed", {
+      flowKey: "tasks",
+      attemptId: taskAttemptIdRef.current,
+      categoryKey: category,
+      modeKey: mode,
+    });
     setShowReveal(false);
     setTimeout(() => setTaskText(""), 400);
-  }, []);
+  }, [category, mode]);
+
+  const onTaskShared = useCallback(() => {
+    trackFlowStep("task_shared", {
+      flowKey: "tasks",
+      attemptId: taskAttemptIdRef.current,
+      categoryKey: category,
+      modeKey: mode,
+    });
+  }, [category, mode]);
 
   const height = viewportHeight ? `${viewportHeight}px` : "100dvh";
   const enterX = swipeDir === "left" ? 60 : -60;
@@ -542,7 +620,15 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6" /></svg>
         </button>
         <div className="category-pop__logo">Touch<em>é</em></div>
-        <button data-testid="button-open-history" className="category-pop__history" onClick={() => setHistoryOpen(true)}>{t.history}</button>
+        <button data-testid="button-open-history" className="category-pop__history" onClick={() => {
+          trackFlowStep("history_opened", {
+            flowKey: "tasks",
+            attemptId: flowAttemptIdRef.current!,
+            categoryKey: category,
+            modeKey: mode,
+          });
+          setHistoryOpen(true);
+        }}>{t.history}</button>
       </header>
        <div className="category-pop__content">
         <div className="category-pop__layout">
@@ -614,6 +700,7 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
         visible={showReveal}
         onDismiss={dismiss}
         onGenerateAgain={() => { setShowReveal(false); setTimeout(generate, 120); }}
+        onShared={onTaskShared}
         lang={lang}
         catLabel={label}
         source={taskSource}

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { createAnalyticsAttemptId, trackFlowStep } from "@/analytics";
 import type { CSSProperties } from "react";
 import type { Lang } from "@/data/i18n";
 import PoseBallScreen from "./PoseBallScreen";
@@ -62,16 +63,36 @@ const COPY: Record<Lang, {
 
 export default function GamesScreen({ lang, onBack, onUpgrade }: Props) {
   const [game, setGame] = useState<Game | null>(null);
+  const gameAttemptIdRef = useRef<string | null>(null);
   const top = useTelegramTopInset();
   const copy = COPY[lang];
-  if (game === "wheel") return <PoseBallScreen lang={lang} onBack={() => setGame(null)} onUpgrade={onUpgrade} />;
-  if (game === "dice") return <DiceScreen lang={lang} onBack={() => setGame(null)} onUpgrade={onUpgrade} />;
-  if (game === "strip") return <StripGameScreen lang={lang} onBack={() => setGame(null)} onUpgrade={onUpgrade} />;
+  const selectGame = (next: Game) => {
+    const attemptId = createAnalyticsAttemptId();
+    gameAttemptIdRef.current = attemptId;
+    const gameKey = next === "wheel" ? "pose_ball" : next;
+    trackFlowStep("game_selected", { flowKey: "game", attemptId, gameKey });
+    setGame(next);
+  };
+  const backToList = () => {
+    gameAttemptIdRef.current = null;
+    setGame(null);
+  };
+  const exitGames = () => {
+    trackFlowStep("game_exited", {
+      flowKey: "game",
+      attemptId: createAnalyticsAttemptId(),
+      outcomeKey: "exited",
+    });
+    onBack();
+  };
+  if (game === "wheel") return <PoseBallScreen lang={lang} attemptId={gameAttemptIdRef.current!} onBack={backToList} onUpgrade={onUpgrade} />;
+  if (game === "dice") return <DiceScreen lang={lang} attemptId={gameAttemptIdRef.current!} onBack={backToList} onUpgrade={onUpgrade} />;
+  if (game === "strip") return <StripGameScreen lang={lang} attemptId={gameAttemptIdRef.current!} onBack={backToList} onUpgrade={onUpgrade} />;
 
   return (
     <main className="touche-games" style={{ "--games-top": `${top}px` } as CSSProperties}>
       <header className="touche-games__header">
-        <button type="button" className="touche-games__back" onClick={onBack} aria-label={copy.back} data-testid="button-games-back">
+        <button type="button" className="touche-games__back" onClick={exitGames} aria-label={copy.back} data-testid="button-games-back">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6" /></svg>
         </button>
         <span className="touche-games__brand">Touch<em>é</em></span>
@@ -82,15 +103,15 @@ export default function GamesScreen({ lang, onBack, onUpgrade }: Props) {
           <h1>{copy.title}</h1>
         </div>
         <section className="touche-games__choices" aria-label={copy.title}>
-          <button type="button" className="touche-games__choice touche-games__choice--pose-ball" onClick={() => setGame("wheel")} data-testid="button-game-wheel">
+          <button type="button" className="touche-games__choice touche-games__choice--pose-ball" onClick={() => selectGame("wheel")} data-testid="button-game-wheel">
             <span className="touche-games__art-wrap"><img className="touche-games__art-image touche-games__art-image--pose-ball" src="/images/game-cards/pose-ball-button.jpg" alt="" aria-hidden="true" /></span>
             <span className="touche-games__choice-copy"><strong>{copy.wheel}</strong><small>{copy.wheelNote}</small></span>
           </button>
-          <button type="button" className="touche-games__choice touche-games__choice--dice" onClick={() => setGame("dice")} data-testid="button-game-dice">
+          <button type="button" className="touche-games__choice touche-games__choice--dice" onClick={() => selectGame("dice")} data-testid="button-game-dice">
             <span className="touche-games__art-wrap"><img className="touche-games__art-image touche-games__art-image--dice" src="/images/game-cards/action-dice.jpg" alt="" aria-hidden="true" /></span>
             <span className="touche-games__choice-copy"><strong>{copy.dice}</strong><small>{copy.diceNote}</small></span>
           </button>
-          <button type="button" className="touche-games__choice touche-games__choice--strip" onClick={() => setGame("strip")} data-testid="button-game-strip">
+          <button type="button" className="touche-games__choice touche-games__choice--strip" onClick={() => selectGame("strip")} data-testid="button-game-strip">
             <span className="touche-games__art-wrap"><img className="touche-games__art-image touche-games__art-image--strip" src="/images/game-cards/strip-or-action.jpg" alt="" aria-hidden="true" /></span>
             <span className="touche-games__choice-copy"><strong>{copy.strip}</strong><small>{copy.stripNote}</small></span>
           </button>

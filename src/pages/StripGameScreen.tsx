@@ -445,14 +445,18 @@ export default function StripGameScreen({ lang, attemptId, onBack, onUpgrade }: 
 
   const playerNames = [copy.woman, copy.man] as const;
   const startGame = async () => {
-    if (!(await trial.consume())) {
-      trackFlowStep("game_start_blocked", {
-        flowKey: "game",
-        attemptId: gameAttemptIdRef.current,
-        gameKey: "strip",
-        outcomeKey: "blocked",
-        errorCode: "game_limit_reached",
-      });
+    const access = await trial.consume();
+    if (!access.allowed) {
+      if (access.reason !== "busy") {
+        const isLimit = access.reason === "limit";
+        trackFlowStep("game_start_blocked", {
+          flowKey: "game",
+          attemptId: gameAttemptIdRef.current,
+          gameKey: "strip",
+          outcomeKey: isLimit ? "blocked" : "failed",
+          ...(isLimit ? { errorCode: "game_limit_reached" } : {}),
+        });
+      }
       return;
     }
     trackFlowStep("game_started", {

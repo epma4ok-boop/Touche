@@ -313,10 +313,18 @@ export default function DiceScreen({ lang, attemptId, onBack, onUpgrade }: Props
 
   async function roll() {
     if (busyRef.current) return;
-    if (!(await trial.consume())) {
-      trackFlowStep("game_start_blocked", {
-        flowKey: "game", attemptId, gameKey: "dice", outcomeKey: "blocked", errorCode: "game_limit_reached",
-      });
+    const access = await trial.consume();
+    if (!access.allowed) {
+      if (access.reason !== "busy") {
+        const isLimit = access.reason === "limit";
+        trackFlowStep("game_start_blocked", {
+          flowKey: "game",
+          attemptId,
+          gameKey: "dice",
+          outcomeKey: isLimit ? "blocked" : "failed",
+          ...(isLimit ? { errorCode: "game_limit_reached" } : {}),
+        });
+      }
       return;
     }
     trackFlowStep(rollNumber === 0 ? "game_started" : "game_action_started", {

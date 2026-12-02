@@ -195,14 +195,18 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
   useEffect(() => { headingRef.current?.focus(); }, [view, session?.step, session?.phase, session?.revealed]);
 
   const start = async () => {
-    if (!(await trial.consume())) {
-      trackFlowStep("spread_start_blocked", {
-        flowKey: "tarot",
-        attemptId: attemptIdRef.current,
-        gameKey: "tarot",
-        outcomeKey: "blocked",
-        errorCode: "game_limit_reached",
-      });
+    const access = await trial.consume();
+    if (!access.allowed) {
+      if (access.reason !== "busy") {
+        const isLimit = access.reason === "limit";
+        trackFlowStep("spread_start_blocked", {
+          flowKey: "tarot",
+          attemptId: attemptIdRef.current,
+          gameKey: "tarot",
+          outcomeKey: isLimit ? "blocked" : "failed",
+          ...(isLimit ? { errorCode: "game_limit_reached" } : {}),
+        });
+      }
       return;
     }
     if (session && session.phase !== "done") {

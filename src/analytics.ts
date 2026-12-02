@@ -1,7 +1,9 @@
 export type AnalyticsEventName =
   | "app_open"
+  | "app_backgrounded"
   | "screen_view"
   | "task_generated"
+  | "flow_step"
   | "language_selected"
   | "onboarding_completed"
   | "gender_selected"
@@ -41,13 +43,47 @@ export type AnalyticsErrorCode =
   | "invoice_request_failed"
   | "telegram_payment_failed"
   | "payment_processing_failed"
-  | "payment_validation_failed";
+  | "payment_validation_failed"
+  | "task_generation_timeout"
+  | "task_generation_unavailable"
+  | "task_rate_limited"
+  | "task_limit_exceeded"
+  | "task_subscription_required"
+  | "task_unauthorized"
+  | "task_unknown"
+  | "game_limit_reached"
+  | "love_path_request_failed";
+
+export type AnalyticsFlowKey = "tasks" | "game" | "tarot" | "love_path";
+export type AnalyticsStepKey =
+  | "tasks_opened" | "mode_selected" | "category_viewed" | "category_changed"
+  | "generation_started" | "generation_succeeded" | "generation_failed"
+  | "task_revealed" | "task_shared" | "task_dismissed" | "history_opened" | "access_blocked"
+  | "game_selected" | "game_started" | "game_start_blocked" | "game_action_started"
+  | "game_result_revealed" | "challenge_resolved" | "game_completed" | "game_restarted"
+  | "game_resumed" | "game_exited"
+  | "spread_started" | "spread_start_blocked" | "spread_resumed" | "card_revealed"
+  | "reflection_opened" | "spread_completed" | "spread_restarted" | "spread_exited"
+  | "path_started" | "path_resumed" | "path_step_opened" | "move_selected" | "move_saved"
+  | "day_completed" | "finale_opened" | "finale_choice_saved" | "finale_matched"
+  | "path_request_failed" | "path_exited";
+export type AnalyticsModeKey = "solo" | "together";
+export type AnalyticsCategoryKey = "compliments" | "tenderness" | "desire" | "passion" | "hard";
+export type AnalyticsGameKey = "pose_ball" | "dice" | "strip" | "tarot" | "love_path";
+export type AnalyticsOutcomeKey = "success" | "blocked" | "completed" | "failed" | "exited" | "abandoned";
 
 export interface AnalyticsDetails {
   actionKey?: AnalyticsAction;
   productKey?: AnalyticsProduct;
   attemptId?: string;
   errorCode?: AnalyticsErrorCode;
+  flowKey?: AnalyticsFlowKey;
+  stepKey?: AnalyticsStepKey;
+  modeKey?: AnalyticsModeKey;
+  categoryKey?: AnalyticsCategoryKey;
+  gameKey?: AnalyticsGameKey;
+  outcomeKey?: AnalyticsOutcomeKey;
+  stepNumber?: number;
 }
 
 let sessionId: string | null = null;
@@ -131,10 +167,24 @@ export function trackAnalyticsEvent(
       product_key: details.productKey,
       attempt_id: details.attemptId,
       error_code: details.errorCode,
+      flow_key: details.flowKey,
+      step_key: details.stepKey,
+      mode_key: details.modeKey,
+      category_key: details.categoryKey,
+      game_key: details.gameKey,
+      outcome_key: details.outcomeKey,
+      step_number: details.stepNumber,
       ...utm,
     }),
     keepalive: true,
   }).catch(() => {});
+}
+
+export function trackFlowStep(
+  stepKey: AnalyticsStepKey,
+  details: Omit<AnalyticsDetails, "stepKey"> & { flowKey: AnalyticsFlowKey; attemptId: string },
+): void {
+  trackAnalyticsEvent("flow_step", undefined, { ...details, stepKey });
 }
 
 export function saveLanguagePreference(lang: Lang): void {

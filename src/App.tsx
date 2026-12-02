@@ -14,7 +14,9 @@ import {
   getAnalyticsSessionId,
   installAnalyticsClickTracking,
   saveLanguagePreference,
+  type AnalyticsScreen,
   trackAnalyticsEvent,
+  trackFlowStep,
 } from "@/analytics";
 import LovePathScreen from "@/pages/LovePathScreen";
 import GamesScreen from "@/pages/GamesScreen";
@@ -388,6 +390,17 @@ export default function App() {
     }, [phase]);
 
     useEffect(() => {
+      const onPageHide = () => {
+        const lastPhase = analyticsScreenRef.current;
+        if (!lastPhase || lastPhase === "splash") return;
+        const screen: AnalyticsScreen = lastPhase === "lang" ? "language" : lastPhase as AnalyticsScreen;
+        trackAnalyticsEvent("app_backgrounded", screen);
+      };
+      window.addEventListener("pagehide", onPageHide);
+      return () => window.removeEventListener("pagehide", onPageHide);
+    }, []);
+
+    useEffect(() => {
       const telegramUserId = window.Telegram?.WebApp?.initDataUnsafe?.user?.id;
       if (!telegramUserId) return;
       try {
@@ -573,13 +586,19 @@ export default function App() {
     const handleLanguageCancel = useCallback(() => setPhase("home"), []);
 
     const handleCategorySelect = useCallback((cat: Category) => {
+      trackFlowStep("tasks_opened", {
+        flowKey: "tasks",
+        attemptId: createAnalyticsAttemptId(),
+        categoryKey: cat,
+        modeKey: mode,
+      });
       const curIdx = CATEGORIES_ORDER.indexOf(activeCategory);
       const newIdx = CATEGORIES_ORDER.indexOf(cat);
       setSwipeDir(newIdx >= curIdx ? "left" : "right");
       setActiveCategory(cat);
       setSharedTask(null);
       setPhase("category");
-    }, [activeCategory]);
+    }, [activeCategory, mode]);
 
     const handleCategorySelectWithAgeCheck = useCallback((cat: Category) => {
       handleCategorySelect(cat);
@@ -599,6 +618,12 @@ export default function App() {
         setPhase("shared_task_error");
         return;
       }
+      trackFlowStep("tasks_opened", {
+        flowKey: "tasks",
+        attemptId: createAnalyticsAttemptId(),
+        categoryKey: loadedTask.category,
+        modeKey: "together",
+      });
       setSharedTask(loadedTask);
       setActiveCategory(loadedTask.category);
       saveCoupleId(loadedTask.coupleId);
@@ -644,6 +669,11 @@ export default function App() {
     }, []);
 
     const handleModeChange = useCallback((nextMode: AppMode) => {
+      trackFlowStep("mode_selected", {
+        flowKey: "tasks",
+        attemptId: createAnalyticsAttemptId(),
+        modeKey: nextMode,
+      });
       saveMode(nextMode);
       setMode(nextMode);
     }, []);

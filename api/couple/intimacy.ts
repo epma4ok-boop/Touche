@@ -14,8 +14,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PAYMENT_ATTEMPT = /^(?:[0-9a-f]{24}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 const ANALYTICS_EVENTS = new Set([
   "app_open",
+  "app_backgrounded",
   "screen_view",
   "task_generated",
+  "flow_step",
   "language_selected",
   "onboarding_completed",
   "gender_selected",
@@ -57,7 +59,64 @@ const ANALYTICS_ERROR_CODES = new Set([
   "telegram_payment_failed",
   "payment_processing_failed",
   "payment_validation_failed",
+  "task_generation_timeout",
+  "task_generation_unavailable",
+  "task_rate_limited",
+  "task_limit_exceeded",
+  "task_subscription_required",
+  "task_unauthorized",
+  "task_unknown",
+  "game_limit_reached",
+  "love_path_request_failed",
 ]);
+const ANALYTICS_FLOWS = new Set(["tasks", "game", "tarot", "love_path"]);
+const ANALYTICS_FLOW_STEPS = new Set([
+  "tasks_opened",
+  "mode_selected",
+  "category_viewed",
+  "category_changed",
+  "generation_started",
+  "generation_succeeded",
+  "generation_failed",
+  "task_revealed",
+  "task_shared",
+  "task_dismissed",
+  "history_opened",
+  "access_blocked",
+  "game_selected",
+  "game_started",
+  "game_start_blocked",
+  "game_action_started",
+  "game_result_revealed",
+  "challenge_resolved",
+  "game_completed",
+  "game_restarted",
+  "game_resumed",
+  "game_exited",
+  "spread_started",
+  "spread_start_blocked",
+  "spread_resumed",
+  "card_revealed",
+  "reflection_opened",
+  "spread_completed",
+  "spread_restarted",
+  "spread_exited",
+  "path_started",
+  "path_resumed",
+  "path_step_opened",
+  "move_selected",
+  "move_saved",
+  "day_completed",
+  "finale_opened",
+  "finale_choice_saved",
+  "finale_matched",
+  "path_request_failed",
+  "path_exited",
+]);
+const ANALYTICS_MODES = new Set(["solo", "together"]);
+const ANALYTICS_CATEGORIES = new Set(["compliments", "tenderness", "desire", "passion", "hard"]);
+const ANALYTICS_GAMES = new Set(["pose_ball", "dice", "strip", "tarot", "love_path"]);
+const ANALYTICS_OUTCOMES = new Set(["success", "blocked", "completed", "failed", "exited", "abandoned"]);
 
 function safeAnalyticsUtm(value: unknown): string | null {
   if (typeof value !== "string") return null;
@@ -815,6 +874,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const errorCode = typeof body.error_code === "string" && ANALYTICS_ERROR_CODES.has(body.error_code)
       ? body.error_code
       : null;
+    const flowKey = typeof body.flow_key === "string" && ANALYTICS_FLOWS.has(body.flow_key)
+      ? body.flow_key
+      : null;
+    const stepKey = typeof body.step_key === "string" && ANALYTICS_FLOW_STEPS.has(body.step_key)
+      ? body.step_key
+      : null;
+    const modeKey = typeof body.mode_key === "string" && ANALYTICS_MODES.has(body.mode_key)
+      ? body.mode_key
+      : null;
+    const categoryKey = typeof body.category_key === "string" && ANALYTICS_CATEGORIES.has(body.category_key)
+      ? body.category_key
+      : null;
+    const gameKey = typeof body.game_key === "string" && ANALYTICS_GAMES.has(body.game_key)
+      ? body.game_key
+      : null;
+    const outcomeKey = typeof body.outcome_key === "string" && ANALYTICS_OUTCOMES.has(body.outcome_key)
+      ? body.outcome_key
+      : null;
+    const stepNumber = Number.isInteger(body.step_number) && Number(body.step_number) >= 1 && Number(body.step_number) <= 99
+      ? Number(body.step_number)
+      : null;
     if (eventName === "button_tap" && !actionKey) {
       return res.status(400).json({ error: "invalid_action" });
     }
@@ -824,6 +904,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
     if (eventName === "payment_failed" && !errorCode) {
       return res.status(400).json({ error: "invalid_error_code" });
+    }
+    if (eventName === "flow_step" && (!flowKey || !stepKey || !attemptId)) {
+      return res.status(400).json({ error: "invalid_flow_step" });
+    }
+    if (body.mode_key != null && !modeKey) return res.status(400).json({ error: "invalid_mode" });
+    if (body.category_key != null && !categoryKey) return res.status(400).json({ error: "invalid_category" });
+    if (body.game_key != null && !gameKey) return res.status(400).json({ error: "invalid_game" });
+    if (eventName === "flow_step" && body.error_code !== undefined && !errorCode) {
+      return res.status(400).json({ error: "invalid_error_code" });
+    }
+    if (body.outcome_key != null && !outcomeKey) {
+      return res.status(400).json({ error: "invalid_outcome" });
+    }
+    if (eventName === "flow_step" && body.step_number !== undefined && stepNumber === null) {
+      return res.status(400).json({ error: "invalid_step_number" });
     }
 
     try {
@@ -840,6 +935,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         product_key: productKey,
         attempt_id: attemptId,
         error_code: errorCode,
+        flow_key: flowKey,
+        step_key: stepKey,
+        mode_key: modeKey,
+        category_key: categoryKey,
+        game_key: gameKey,
+        outcome_key: outcomeKey,
+        step_number: stepNumber,
         source: classifyAnalyticsSource(signedStartParam),
         utm_source: safeAnalyticsUtm(body.utm_source),
         utm_medium: safeAnalyticsUtm(body.utm_medium),

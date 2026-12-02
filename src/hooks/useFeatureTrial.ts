@@ -2,6 +2,9 @@ import { useCallback, useRef, useState } from "react";
 
 export type FeatureKey = "tarot" | "pose_ball" | "dice" | "strip";
 export type FeatureNotice = "limit" | "error" | null;
+export type FeatureTrialResult =
+  | { allowed: true }
+  | { allowed: false; reason: "limit" | "error" | "busy" };
 
 export function useFeatureTrial(feature: FeatureKey) {
   const [busy, setBusy] = useState(false);
@@ -9,8 +12,8 @@ export function useFeatureTrial(feature: FeatureKey) {
   const busyRef = useRef(false);
   const requestIdRef = useRef<string | null>(null);
 
-  const consume = useCallback(async (): Promise<boolean> => {
-    if (busyRef.current) return false;
+  const consume = useCallback(async (): Promise<FeatureTrialResult> => {
+    if (busyRef.current) return { allowed: false, reason: "busy" };
     busyRef.current = true;
     setBusy(true);
     setNotice(null);
@@ -27,17 +30,17 @@ export function useFeatureTrial(feature: FeatureKey) {
       const data = await response.json().catch(() => ({}));
       if (!response.ok || typeof data.allowed !== "boolean") {
         setNotice("error");
-        return false;
+        return { allowed: false, reason: "error" };
       }
       requestIdRef.current = null;
       if (!data.allowed) {
         setNotice("limit");
-        return false;
+        return { allowed: false, reason: "limit" };
       }
-      return true;
+      return { allowed: true };
     } catch {
       setNotice("error");
-      return false;
+      return { allowed: false, reason: "error" };
     } finally {
       busyRef.current = false;
       setBusy(false);

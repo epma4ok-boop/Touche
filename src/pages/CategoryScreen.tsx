@@ -634,7 +634,6 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
         <div className="category-pop__layout">
          <div className="category-pop__context">
         <section className="category-pop__hero">
-          <span className="category-pop__stamp">{mode === "together" ? t.sharedTask : `18+ · ${t.lockSub}`}</span>
            <div className="category-pop__orb" style={{ backgroundImage: `url(${CATEGORY_ART[category]})` }} aria-hidden="true" />
           <p className="category-pop__eyebrow">{categorySub(category, t)}</p>
           <h1 data-testid="text-category-title">{label}</h1>
@@ -657,7 +656,6 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
         {remaining !== null && <div className="category-pop__remaining" data-testid="status-remaining">{t.remaining(remaining)}</div>}
          </div>
         <section className="category-pop__generator">
-           <div className="category-pop__generator-head"><span>{t.hint}</span><b>{String(index + 1).padStart(2, "0")} / {String(CATEGORIES_ORDER.length).padStart(2, "0")}</b></div>
           <div className="category-pop__heartbeat">
               <HeartbeatCanvas onHoldComplete={generate} isCasting={isCasting} color={popColor} hintText={isCasting ? t.tapping : t.hint} holdDuration={2600} baseRScale={0.45} bgColor={GENERATOR_SURFACES[category]} />
           </div>
@@ -676,9 +674,8 @@ export default function CategoryScreen({ lang, gender, category, onBack, onCateg
       {(errorKind === "subscription_required" || errorKind === "limit_exceeded") && (
         <div className="category-paywall-backdrop" role="presentation" onClick={() => { if (!paywallBusy) setErrorKind(null); }}>
           <section className="category-paywall" role="dialog" aria-modal="true" aria-labelledby="category-paywall-title" onClick={(event) => event.stopPropagation()}>
-            <header className="category-paywall__topline"><span>18+ · Touché</span><button type="button" aria-label={paywallCopy.close} onClick={() => { setErrorKind(null); setPaywallNotice(null); }} disabled={!!paywallBusy}>×</button></header>
+            <header className="category-paywall__topline"><button type="button" aria-label={paywallCopy.close} onClick={() => { setErrorKind(null); setPaywallNotice(null); }} disabled={!!paywallBusy}>×</button></header>
             <div className="category-paywall__letter">
-              <span className="category-paywall__index">{String(index + 1).padStart(2, "0")} / 05</span>
               <h2 id="category-paywall-title">{paywallCopy.title}</h2>
               <p>{paywallCopy.description}</p>
             </div>

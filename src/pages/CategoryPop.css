@@ -85,3 +85,4 @@
   .category-pop__orb { width:104px !important; height:128px !important; right:7px !important; }
   .category-pop__description { max-width:21ch !important; }
 }
+.category-paywall__topline { justify-content:flex-end !important; }

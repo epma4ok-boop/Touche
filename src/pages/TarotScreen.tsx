@@ -6,7 +6,8 @@ import { useFeatureTrial } from "@/hooks/useFeatureTrial";
 import { createAnalyticsAttemptId, trackFlowStep } from "@/analytics";
 import { TAROT_POSITIONS, drawTarotSpread, getTarotCard, getTarotCardTitle, getTarotText, isTarotSpread, tarotImageUrl } from "@/data/tarot";
 import type { TarotDraw } from "@/data/tarot";
-import tarotCardBack from "@/assets/tarot-card-back.svg";
+import tarotIntroArt from "@/assets/touche-tarot-intro.jpg";
+import tarotCardBack from "@/assets/touche-tarot-card-back.jpg";
 import useTelegramTopInset from "./useTelegramTopInset";
 import "./TarotScreen.css";
 
@@ -40,7 +41,7 @@ function saveSession(s: Session | null) {
 type Copy = {
   title: string; back: string; lead: string; freeUse: string; positions: [string, string, string];
   positionTitles: [string, string, string]; positionSubtitles: [string, string, string];
-  talkRule: string; notice: string; start: string; resume: string; resumeNote: string; reset: string;
+  talkRule: string; start: string; resume: string; resumeNote: string; reset: string;
   confirmReset: string; confirmYes: string; confirmNo: string; cardOf: string; cardBack: string; reveal: string;
   pause: string; discussed: string; toReflection: string; reflectionHead: string; reflectionNote: string; finish: string;
   doneHead: string; doneNote: string; newSpread: string; toGames: string; loading: string; imgError: string; retry: string;
@@ -56,7 +57,6 @@ const COPY: Record<Lang, Copy> = {
     positionTitles: ["Что видите", "Что чувствуете", "Что хотите"],
     positionSubtitles: ["Но не говорите", "Но не показываете", "Но не просите"],
     talkRule: "Говорите по очереди и от себя. Не перебивайте и не советуйте.",
-    notice: "Не диагноз и не предсказание — повод поговорить.",
     start: "Вытянуть карты", resume: "Продолжить", resumeNote: "Расклад не завершён.", reset: "Начать заново",
     confirmReset: "Сбросить незавершённый расклад? Карты будут вытянуты заново.", confirmYes: "Да, сбросить", confirmNo: "Оставить",
     cardOf: "Карта", cardBack: "Закрытая карта. Откройте, когда оба готовы.", reveal: "Открыть карту",
@@ -75,7 +75,6 @@ const COPY: Record<Lang, Copy> = {
     positionTitles: ["What you see", "What you feel", "What you want"],
     positionSubtitles: ["But don't say", "But don't show", "But don't ask for"],
     talkRule: "Take turns. Speak for yourself; don't interrupt or give advice.",
-    notice: "Not a diagnosis or prediction—just a conversation starter.",
     start: "Draw cards", resume: "Continue", resumeNote: "Unfinished spread.", reset: "Start over",
     confirmReset: "Reset the unfinished spread? New cards will be drawn.", confirmYes: "Yes, reset", confirmNo: "Keep it",
     cardOf: "Card", cardBack: "Face-down card. Open it when you are both ready.", reveal: "Reveal card",
@@ -94,7 +93,6 @@ const COPY: Record<Lang, Copy> = {
     positionTitles: ["जो आप देखते हैं", "जो आप महसूस करते हैं", "जो आप चाहते हैं"],
     positionSubtitles: ["पर कहते नहीं", "पर दिखाते नहीं", "पर माँगते नहीं"],
     talkRule: "बारी-बारी से बोलें। अपनी बात कहें; बीच में न टोकें, न सलाह दें।",
-    notice: "यह निदान या भविष्यवाणी नहीं, बातचीत शुरू करने का तरीका है।",
     start: "कार्ड निकालें", resume: "जारी रखें", resumeNote: "रीडिंग अधूरी है।", reset: "फिर से शुरू करें",
     confirmReset: "अधूरा स्प्रेड रीसेट करें? नए कार्ड निकाले जाएँगे।", confirmYes: "हाँ, रीसेट", confirmNo: "रहने दें",
     cardOf: "कार्ड", cardBack: "उल्टा कार्ड। जब दोनों तैयार हों, खोलें।", reveal: "कार्ड खोलें",
@@ -113,7 +111,6 @@ const COPY: Record<Lang, Copy> = {
     positionTitles: ["O que veem", "O que sentem", "O que querem"],
     positionSubtitles: ["Mas não dizem", "Mas não mostram", "Mas não pedem"],
     talkRule: "Falem por turnos e sobre si. Sem interromper nem dar conselhos.",
-    notice: "Não é diagnóstico nem previsão: é um convite para conversar.",
     start: "Tirar cartas", resume: "Continuar", resumeNote: "Tiragem incompleta.", reset: "Recomeçar",
     confirmReset: "Descartar a tiragem não concluída? Novas cartas serão tiradas.", confirmYes: "Sim, recomeçar", confirmNo: "Manter",
     cardOf: "Carta", cardBack: "Carta virada. Abram quando os dois estiverem prontos.", reveal: "Revelar carta",
@@ -132,7 +129,6 @@ const COPY: Record<Lang, Copy> = {
     positionTitles: ["Lo que ven", "Lo que sienten", "Lo que quieren"],
     positionSubtitles: ["Pero no dicen", "Pero no muestran", "Pero no piden"],
     talkRule: "Hablen por turnos y desde su experiencia. Sin interrumpir ni aconsejar.",
-    notice: "No es diagnóstico ni predicción: es una invitación a conversar.",
     start: "Sacar cartas", resume: "Continuar", resumeNote: "Tirada incompleta.", reset: "Empezar de nuevo",
     confirmReset: "¿Descartar la tirada sin terminar? Se sacarán cartas nuevas.", confirmYes: "Sí, descartar", confirmNo: "Conservar",
     cardOf: "Carta", cardBack: "Carta boca abajo. Ábranla cuando ambos estén listos.", reveal: "Revelar carta",
@@ -256,17 +252,21 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
   if (view === "intro" || !session) {
     body = (
       <section className="tarot__intro tarot-enter">
-        <h1 ref={headingRef} tabIndex={-1}>{copy.title}</h1>
-        <p className="tarot__lead">{copy.lead}</p>
+        <div className="tarot__intro-art">
+          <img src={tarotIntroArt} alt="" aria-hidden="true" draggable={false} />
+          <div className="tarot__intro-copy">
+            <h1 ref={headingRef} tabIndex={-1}>{copy.title}</h1>
+            <p className="tarot__lead">{copy.lead}</p>
+          </div>
+        </div>
         <div className="tarot__panel">
           <ol className="tarot__positions">
             {TAROT_POSITIONS.map((p, i) => (
-              <li key={p.layer}><span>0{i + 1}</span><div><strong lang={lang}>{copy.positions[i]}</strong></div></li>
+              <li key={p.layer}><span className="tarot__position-mark" aria-hidden="true" /><div><strong lang={lang}>{copy.positions[i]}</strong></div></li>
             ))}
           </ol>
         </div>
         <p className="tarot__hint">{copy.talkRule}</p>
-        <p className="tarot__notice">{copy.notice}</p>
         <p className="tarot__trial-note">{copy.freeUse}</p>
         <div className="tarot__actions">
           {unfinished ? (
@@ -364,7 +364,7 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
             const c = getTarotCard(d);
             return (
               <li key={d.cardId} data-testid={`row-tarot-summary-${i}`}>
-                <span>0{i + 1}</span>
+                <span className="tarot__position-mark" aria-hidden="true" />
                 <div><small lang={lang}>{copy.positionTitles[i]}</small><strong lang={lang}>{getTarotCardTitle(c, lang)}</strong></div>
               </li>
             );
@@ -382,7 +382,6 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
       {header}
       <div className="tarot__body">
         <div className={`tarot__composition tarot__composition--${view}`}>
-          <div className="tarot__folio" aria-hidden="true"><span>TOUCHÉ</span><span>01 — 03</span></div>
           {body}
         </div>
       </div>

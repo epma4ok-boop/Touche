@@ -26,20 +26,15 @@
 .tarot h1:focus-visible { outline: 3px solid rgba(120,24,61,.35); outline-offset: 4px; border-radius: 6px; }
 .tarot h1[tabindex="-1"]:focus-visible { outline: none; }
 .tarot__intro { text-align: center; }
-.tarot__eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--t-wine); font-size: 9px; font-weight: 800; letter-spacing: .2em; }
 .tarot__intro h1, .tarot__done-title { margin: 10px 0 8px; font: 700 clamp(30px, 8.5vw, 40px)/1.02 "Space Grotesk", sans-serif; letter-spacing: -.05em; }
 .tarot__lead { max-width: 340px; margin: 0 auto 18px; color: var(--t-muted); font-size: 13.5px; line-height: 1.5; }
 .tarot__panel { text-align: left; margin-bottom: 12px; padding: 16px 18px; border: 1px solid rgba(91,43,63,.14); border-radius: 22px; background: rgba(255,248,238,.8); }
-.tarot__panel h2 { margin: 0 0 10px; font: 700 10px "DM Sans", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--t-wine); }
 .tarot__positions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .tarot__positions li { display: flex; gap: 12px; align-items: flex-start; }
 .tarot__positions li > span, .tarot__summary li > span { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
   font: 600 11px "Space Grotesk", sans-serif; color: #fff8ee; background: linear-gradient(135deg, #54152f, #8b294c); }
 .tarot__positions div, .tarot__summary div { display: flex; flex-direction: column; gap: 2px; }
 .tarot__positions strong { font: 700 16px "Space Grotesk", sans-serif; letter-spacing: -.02em; }
-.tarot__positions small { color: var(--t-muted); font-size: 12px; }
-.tarot__rules { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; line-height: 1.45; }
-.tarot__rules li::marker { color: var(--t-wine); }
 .tarot__notice { margin: 4px 0 10px; padding: 12px 16px; border-left: 3px solid #a64d64; text-align: left; font-size: 12.5px; line-height: 1.5; color: #5a4650; background: rgba(230,165,151,.14); border-radius: 0 14px 14px 0; }
 .tarot__ru-note { margin: 8px 0; font-size: 11.5px; line-height: 1.45; color: var(--t-muted); font-style: italic; }
 .tarot__actions { display: grid; gap: 10px; margin-top: 18px; }
@@ -106,18 +101,14 @@
 .tarot { background:linear-gradient(145deg,#eee4d8 0%,#f4eee4 54%,#e9dfd5 100%) !important; }
 .tarot__body { width:min(100%,660px) !important; padding:19px 23px max(20px,env(safe-area-inset-bottom)) !important; }
 .tarot__intro { display:grid; grid-template-columns:1fr 1fr; gap:11px 14px; text-align:left !important; }
-.tarot__intro > .tarot__eyebrow,.tarot__intro > h1,.tarot__intro > .tarot__lead { grid-column:1/-1; }
-.tarot__eyebrow { font:700 9px var(--font-mono) !important; }
+.tarot__intro > h1,.tarot__intro > .tarot__lead { grid-column:1/-1; }
 .tarot__intro h1,.tarot__done-title { max-width:11ch; margin:7px 0 0 !important; font-size:clamp(43px,12vw,60px) !important; }
 .tarot__lead { max-width:40ch !important; margin:0 0 7px !important; font-size:13px !important; }
 .tarot__panel { margin:0 !important; padding:15px !important; border-radius:18px !important; background:rgba(255,250,242,.72) !important; }
-.tarot__panel:first-of-type { grid-row:span 2; }
 .tarot__positions { gap:13px !important; }
 .tarot__positions li { gap:9px !important; }
 .tarot__positions li>span { width:25px !important; height:25px !important; font-size:9px !important; }
 .tarot__positions strong { font:600 15px/1.2 var(--font-display) !important; }
-.tarot__positions small { font-size:10px !important; line-height:1.35; }
-.tarot__rules { gap:8px !important; padding-left:15px !important; font-size:11px !important; }
 .tarot__notice { grid-column:1/-1; margin:0 !important; padding:12px 15px !important; }
 .tarot__actions { grid-column:1/-1; margin-top:2px !important; }
 .tarot__stage { max-width:480px; margin:0 auto; }
@@ -134,6 +125,6 @@
 .tarot__summary li { padding:14px 16px !important; border-radius:17px !important; }
 .tarot__question { text-align:left; font-size:clamp(32px,8vw,44px) !important; }
 .tarot-btn { min-height:54px !important; }
-@media(max-width:480px) { .tarot__intro { grid-template-columns:1fr; } .tarot__intro > * { grid-column:1 !important; } .tarot__panel:first-of-type { grid-row:auto; } }
+@media(max-width:480px) { .tarot__intro { grid-template-columns:1fr; } .tarot__intro > * { grid-column:1 !important; } }
 @media(max-width:380px) { .tarot__body { padding-inline:15px !important; } }
 .tarot__trial-note { margin: 0; padding: 10px 13px; border: 1px solid #d9cfe6; border-radius: 13px; background: #f1ecf7; color: #514365; font-size: 12px; font-weight: 600; line-height: 1.4; text-align: center; }

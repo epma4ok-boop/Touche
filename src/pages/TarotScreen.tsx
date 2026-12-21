@@ -38,9 +38,9 @@ function saveSession(s: Session | null) {
 }
 
 type Copy = {
-  title: string; back: string; lead: string; freeUse: string; positionsHead: string; positions: [string, string, string];
+  title: string; back: string; lead: string; freeUse: string; positions: [string, string, string];
   positionTitles: [string, string, string]; positionSubtitles: [string, string, string];
-  rulesHead: string; rules: string[]; notice: string; start: string; resume: string; resumeNote: string; reset: string;
+  talkRule: string; notice: string; start: string; resume: string; resumeNote: string; reset: string;
   confirmReset: string; confirmYes: string; confirmNo: string; cardOf: string; cardBack: string; reveal: string;
   pause: string; discussed: string; toReflection: string; reflectionHead: string; reflectionNote: string; finish: string;
   doneHead: string; doneNote: string; newSpread: string; toGames: string; loading: string; imgError: string; retry: string;
@@ -50,16 +50,14 @@ type Copy = {
 const COPY: Record<Lang, Copy> = {
   ru: {
     title: "Таро для двоих", back: "На главную",
-    lead: "Три карты — три слоя одной встречи. Вы открываете их по очереди и говорите о каждой, прежде чем идти дальше.",
-    freeUse: "Бесплатно — один расклад в день · Premium — без ограничений",
-    positionsHead: "Три позиции",
-    positions: ["Что видите — но не говорите", "Что чувствуете — но не показываете", "Что хотите — но не просите"],
+    lead: "Игра на одном телефоне: откройте 3 карты и обсудите их по очереди.",
+    freeUse: "1 расклад в день · Premium без ограничений",
+    positions: ["Что видите", "Что чувствуете", "Что хотите"],
     positionTitles: ["Что видите", "Что чувствуете", "Что хотите"],
     positionSubtitles: ["Но не говорите", "Но не показываете", "Но не просите"],
-    rulesHead: "Правила разговора",
-    rules: ["Говорят оба — по очереди, не перебивая.", "Каждый говорит только о себе: «я замечаю», «мне», «я хочу».", "Не спорим, не защищаемся, не даём советов."],
-    notice: "Карта — образ для разговора, а не диагноз и не предсказание. Можно не соглашаться с толкованием: важно то, что откликается именно вам.",
-    start: "Разложить три карты", resume: "Продолжить расклад", resumeNote: "У вас есть незавершённый расклад.", reset: "Начать заново",
+    talkRule: "Говорите по очереди и от себя. Не перебивайте и не советуйте.",
+    notice: "Не диагноз и не предсказание — повод поговорить.",
+    start: "Вытянуть карты", resume: "Продолжить", resumeNote: "Расклад не завершён.", reset: "Начать заново",
     confirmReset: "Сбросить незавершённый расклад? Карты будут вытянуты заново.", confirmYes: "Да, сбросить", confirmNo: "Оставить",
     cardOf: "Карта", cardBack: "Закрытая карта. Откройте, когда оба готовы.", reveal: "Открыть карту",
     pause: "Сделайте паузу. Пусть выскажутся оба. Говорите от себя: «я чувствую», «мне важно».",
@@ -71,16 +69,14 @@ const COPY: Record<Lang, Copy> = {
   },
   en: {
     title: "Tarot for two", back: "Home",
-    lead: "Three cards, three layers of one conversation. Open them one at a time and talk about each before moving on.",
-    freeUse: "Free: one reading a day · unlimited with Premium",
-    positionsHead: "Three positions",
-    positions: ["What you see but don't say", "What you feel but don't show", "What you want but don't ask for"],
+    lead: "One phone, three cards. Reveal them one at a time and talk about each.",
+    freeUse: "1 reading a day · unlimited with Premium",
+    positions: ["What you see", "What you feel", "What you want"],
     positionTitles: ["What you see", "What you feel", "What you want"],
     positionSubtitles: ["But don't say", "But don't show", "But don't ask for"],
-    rulesHead: "Conversation rules",
-    rules: ["You both speak, in turn, without interrupting.", "Each speaks only about themselves: \"I notice\", \"I feel\", \"I want\".", "No arguing, no defending, no advice."],
-    notice: "A card is an image for conversation, not a diagnosis or a prediction. You don't have to agree with the interpretation.",
-    start: "Lay out three cards", resume: "Continue spread", resumeNote: "You have an unfinished spread.", reset: "Start over",
+    talkRule: "Take turns. Speak for yourself; don't interrupt or give advice.",
+    notice: "Not a diagnosis or prediction—just a conversation starter.",
+    start: "Draw cards", resume: "Continue", resumeNote: "Unfinished spread.", reset: "Start over",
     confirmReset: "Reset the unfinished spread? New cards will be drawn.", confirmYes: "Yes, reset", confirmNo: "Keep it",
     cardOf: "Card", cardBack: "Face-down card. Open it when you are both ready.", reveal: "Reveal card",
     pause: "Pause. Let both of you speak. Use I statements: \"I feel\", \"it matters to me\".",
@@ -92,16 +88,14 @@ const COPY: Record<Lang, Copy> = {
   },
   hi: {
     title: "दो के लिए टैरो", back: "होम",
-    lead: "तीन कार्ड, एक बातचीत की तीन परतें। उन्हें एक-एक करके खोलें और आगे बढ़ने से पहले हर एक पर बात करें।",
-    freeUse: "मुफ़्त: रोज़ एक स्प्रेड · Premium में असीमित",
-    positionsHead: "तीन स्थितियाँ",
-    positions: ["जो आप देखते हैं पर कहते नहीं", "जो आप महसूस करते हैं पर दिखाते नहीं", "जो आप चाहते हैं पर माँगते नहीं"],
+    lead: "एक फ़ोन, तीन कार्ड। एक-एक करके खोलें और हर कार्ड पर बात करें।",
+    freeUse: "रोज़ 1 रीडिंग · Premium में असीमित",
+    positions: ["आप क्या देखते हैं", "आप क्या महसूस करते हैं", "आप क्या चाहते हैं"],
     positionTitles: ["जो आप देखते हैं", "जो आप महसूस करते हैं", "जो आप चाहते हैं"],
     positionSubtitles: ["पर कहते नहीं", "पर दिखाते नहीं", "पर माँगते नहीं"],
-    rulesHead: "बातचीत के नियम",
-    rules: ["दोनों बोलें, बारी-बारी से, बिना टोके।", "हर कोई सिर्फ़ अपने बारे में बोले: \"मैं महसूस करता/करती हूँ\"।", "बहस नहीं, बचाव नहीं, सलाह नहीं।"],
-    notice: "कार्ड बातचीत के लिए एक छवि है, निदान या भविष्यवाणी नहीं। व्याख्या से सहमत होना ज़रूरी नहीं।",
-    start: "तीन कार्ड बिछाएँ", resume: "जारी रखें", resumeNote: "आपका एक अधूरा स्प्रेड है।", reset: "फिर से शुरू करें",
+    talkRule: "बारी-बारी से बोलें। अपनी बात कहें; बीच में न टोकें, न सलाह दें।",
+    notice: "यह निदान या भविष्यवाणी नहीं, बातचीत शुरू करने का तरीका है।",
+    start: "कार्ड निकालें", resume: "जारी रखें", resumeNote: "रीडिंग अधूरी है।", reset: "फिर से शुरू करें",
     confirmReset: "अधूरा स्प्रेड रीसेट करें? नए कार्ड निकाले जाएँगे।", confirmYes: "हाँ, रीसेट", confirmNo: "रहने दें",
     cardOf: "कार्ड", cardBack: "उल्टा कार्ड। जब दोनों तैयार हों, खोलें।", reveal: "कार्ड खोलें",
     pause: "रुकें। दोनों को बोलने दें। \"मैं\" से वाक्य शुरू करें।",
@@ -113,16 +107,14 @@ const COPY: Record<Lang, Copy> = {
   },
   pt: {
     title: "Tarô para dois", back: "Início",
-    lead: "Três cartas, três camadas de uma conversa. Abram uma de cada vez e conversem sobre cada uma antes de seguir.",
-    freeUse: "Grátis: uma tiragem por dia · ilimitadas no Premium",
-    positionsHead: "Três posições",
-    positions: ["O que veem, mas não dizem", "O que sentem, mas não mostram", "O que querem, mas não pedem"],
+    lead: "Um celular, três cartas. Abram uma por vez e conversem sobre cada uma.",
+    freeUse: "1 tiragem por dia · ilimitada no Premium",
+    positions: ["O que veem", "O que sentem", "O que querem"],
     positionTitles: ["O que veem", "O que sentem", "O que querem"],
     positionSubtitles: ["Mas não dizem", "Mas não mostram", "Mas não pedem"],
-    rulesHead: "Regras da conversa",
-    rules: ["Os dois falam, em turnos, sem interromper.", "Cada um fala só de si: \"eu percebo\", \"eu sinto\", \"eu quero\".", "Sem discutir, sem se defender, sem dar conselhos."],
-    notice: "A carta é uma imagem para conversar, não um diagnóstico nem uma previsão. Não precisam concordar com a interpretação.",
-    start: "Abrir três cartas", resume: "Continuar tiragem", resumeNote: "Vocês têm uma tiragem não concluída.", reset: "Recomeçar",
+    talkRule: "Falem por turnos e sobre si. Sem interromper nem dar conselhos.",
+    notice: "Não é diagnóstico nem previsão: é um convite para conversar.",
+    start: "Tirar cartas", resume: "Continuar", resumeNote: "Tiragem incompleta.", reset: "Recomeçar",
     confirmReset: "Descartar a tiragem não concluída? Novas cartas serão tiradas.", confirmYes: "Sim, recomeçar", confirmNo: "Manter",
     cardOf: "Carta", cardBack: "Carta virada. Abram quando os dois estiverem prontos.", reveal: "Revelar carta",
     pause: "Pausa. Deixem os dois falarem. Usem frases com \"eu\".",
@@ -134,16 +126,14 @@ const COPY: Record<Lang, Copy> = {
   },
   es: {
     title: "Tarot para dos", back: "Inicio",
-    lead: "Tres cartas, tres capas de una conversación. Ábranlas una a una y hablen de cada una antes de seguir.",
-    freeUse: "Gratis: una tirada al día · ilimitadas con Premium",
-    positionsHead: "Tres posiciones",
-    positions: ["Lo que ven pero no dicen", "Lo que sienten pero no muestran", "Lo que quieren pero no piden"],
+    lead: "Un teléfono, tres cartas. Ábranlas de una en una y hablen sobre cada una.",
+    freeUse: "1 tirada al día · ilimitada con Premium",
+    positions: ["Lo que ven", "Lo que sienten", "Lo que quieren"],
     positionTitles: ["Lo que ven", "Lo que sienten", "Lo que quieren"],
     positionSubtitles: ["Pero no dicen", "Pero no muestran", "Pero no piden"],
-    rulesHead: "Reglas de la conversación",
-    rules: ["Hablan los dos, por turnos, sin interrumpir.", "Cada uno habla solo de sí: \"yo noto\", \"yo siento\", \"yo quiero\".", "Sin discutir, sin defenderse, sin dar consejos."],
-    notice: "La carta es una imagen para conversar, no un diagnóstico ni una predicción. No hace falta estar de acuerdo con la interpretación.",
-    start: "Sacar tres cartas", resume: "Continuar tirada", resumeNote: "Tienen una tirada sin terminar.", reset: "Empezar de nuevo",
+    talkRule: "Hablen por turnos y desde su experiencia. Sin interrumpir ni aconsejar.",
+    notice: "No es diagnóstico ni predicción: es una invitación a conversar.",
+    start: "Sacar cartas", resume: "Continuar", resumeNote: "Tirada incompleta.", reset: "Empezar de nuevo",
     confirmReset: "¿Descartar la tirada sin terminar? Se sacarán cartas nuevas.", confirmYes: "Sí, descartar", confirmNo: "Conservar",
     cardOf: "Carta", cardBack: "Carta boca abajo. Ábranla cuando ambos estén listos.", reveal: "Revelar carta",
     pause: "Pausa. Que hablen los dos. Usen frases en primera persona.",
@@ -266,21 +256,16 @@ export default function TarotScreen({ lang, onBack, onUpgrade }: Props) {
   if (view === "intro" || !session) {
     body = (
       <section className="tarot__intro tarot-enter">
-        <span className="tarot__eyebrow">TOUCHÉ</span>
         <h1 ref={headingRef} tabIndex={-1}>{copy.title}</h1>
         <p className="tarot__lead">{copy.lead}</p>
         <div className="tarot__panel">
-          <h2>{copy.positionsHead}</h2>
           <ol className="tarot__positions">
             {TAROT_POSITIONS.map((p, i) => (
               <li key={p.layer}><span>0{i + 1}</span><div><strong lang={lang}>{copy.positions[i]}</strong></div></li>
             ))}
           </ol>
         </div>
-        <div className="tarot__panel">
-          <h2>{copy.rulesHead}</h2>
-          <ul className="tarot__rules">{copy.rules.map(r => <li key={r}>{r}</li>)}</ul>
-        </div>
+        <p className="tarot__hint">{copy.talkRule}</p>
         <p className="tarot__notice">{copy.notice}</p>
         <p className="tarot__trial-note">{copy.freeUse}</p>
         <div className="tarot__actions">

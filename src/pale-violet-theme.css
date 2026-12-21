@@ -577,7 +577,7 @@ button:focus-visible,
 .tarot__positions li > span, .tarot__summary li > span { background: linear-gradient(135deg,#8064a2,#a48abf) !important; }
 .tarot__positions strong, .tarot__summary strong, .tarot__pos-title, .tarot__done-title { color: #40334f !important; }
 .tarot__positions small, .tarot__summary small, .tarot__lead, .tarot__rules, .tarot__hint { color: #62566f !important; }
-.tarot__notice, .tarot__pause { border-left-color: #9b82bd !important; background: #ebe4f3 !important; color: #51465e !important; }
+.tarot__pause { border-left-color: #9b82bd !important; background: #ebe4f3 !important; color: #51465e !important; }
 .tarot__resume-note { color: #765b99 !important; }
 .tarot__confirm { border-color: #d3c7e1 !important; background: #f4eff9 !important; color: #40334f !important; }
 .tarot-btn--ghost { border-color: #c9bdd9 !important; color: #6d568a !important; background: transparent !important; box-shadow: none !important; }

@@ -345,44 +345,40 @@ button:focus-visible, [role="button"]:focus-visible {
 .strip-premium .strip-btn--secondary,.strip-premium .strip-btn--text { color:#a2391d !important; }
 .strip-premium__doll .strip-premium__garment { stroke:#fff5e9; }
 
-/* Tarot — intimate card table on a warm, glowing stage. */
+/* Tarot — keep the reading within Touché's pale-violet palette. */
 .tarot {
-  --t-ink:#3b2018 !important; --t-muted:#805344 !important; --t-wine:#a9361d !important; --t-paper:#fff5ec !important;
-  background:radial-gradient(ellipse at 85% 0%,#ffc06e 0,transparent 32%),linear-gradient(155deg,#ef4d22,#d7411f) !important;
-  color:#fff7ed !important; font-family:"Manrope",sans-serif !important;
+  --t-ink:#342a42 !important; --t-muted:#62566f !important; --t-wine:#765b99 !important; --t-paper:#f8f5fc !important;
+  background:radial-gradient(ellipse 360px 300px at 100% 10%,rgba(213,200,232,.72),transparent 74%),#f1edf8 !important;
+  color:#342a42 !important; font-family:"Manrope",sans-serif !important;
 }
-.tarot::before { opacity:.08 !important; background-image:radial-gradient(#fff1dc .75px,transparent .75px) !important; }
+.tarot::before { opacity:.11 !important; background-image:radial-gradient(rgba(80,63,101,.18) .55px,transparent .6px) !important; }
 .tarot__header { padding-inline:17px !important; }
-.tarot__back { color:white !important; }
+.tarot__back { border:1px solid #d1c6e0 !important; border-radius:14px !important; color:#514365 !important; background:#fbf9fe !important; }
 .tarot__body { padding-top:12px !important; }
-.tarot__eyebrow { color:#ffe1aa !important; }
+.tarot__eyebrow,.tarot__pos-index { color:#765b99 !important; }
 .tarot__panel,.tarot__summary li {
-  border:1px solid rgba(99,42,20,.12) !important; border-radius:22px !important; background:#fff4e8 !important; color:#3b2018 !important;
-  box-shadow:0 8px 22px rgba(93,32,14,.12) !important;
+  border:1px solid #d9cfe6 !important; border-radius:22px !important; background:#fbf9fe !important; color:#40334f !important;
+  box-shadow:0 8px 22px rgba(65,49,83,.08) !important;
 }
-.tarot__panel h2 { color:#aa381d !important; }
-.tarot__positions li>span,.tarot__summary li>span { background:linear-gradient(135deg,#ff9c61,#e64a25) !important; }
-.tarot__positions strong,.tarot__summary strong { color:#43251a !important; }
-.tarot__positions small,.tarot__summary small { color:#805344 !important; }
-.tarot__rules { color:#5a3c2e !important; }
-.tarot__notice,.tarot__pause { border-left-color:#e9542e !important; border-radius:0 16px 16px 0 !important; background:#ffe3cf !important; color:#603e2e !important; }
-.tarot__ru-note,.tarot__hint { color:rgba(255,247,237,.83) !important; }
-.tarot__resume-note { color:#ffd393 !important; }
-.tarot__confirm { border:1px solid #f1b28d !important; border-radius:19px !important; background:#fff1e4 !important; color:#3b2018 !important; }
-.tarot-btn { border:0 !important; border-radius:999px !important; background:linear-gradient(110deg,#9e321a,#ed512c 68%,#ff8059) !important; box-shadow:0 7px 0 rgba(101,32,13,.22) !important; }
-.tarot-btn--ghost { border:1px solid rgba(255,246,235,.54) !important; color:#fff6eb !important; background:rgba(255,246,235,.12) !important; box-shadow:none !important; }
-.tarot-btn--danger { background:#9e321a !important; }
-.tarot__pos-index { color:#ffe0a4 !important; }
-.tarot__pos-title { color:#fff7ed !important; font-family:"Playfair Display",serif !important; }
-.tarot__pos-sub { color:rgba(255,247,237,.82) !important; }
-.tarot-cardback { border-radius:17px !important; box-shadow:0 18px 36px rgba(85,29,13,.27) !important; }
-.tarot-art { border-radius:18px !important; background:#fff0e2 !important; box-shadow:0 18px 34px rgba(81,29,13,.2) !important; }
-.tarot-art__skeleton { background:linear-gradient(100deg,#f3c6a6 30%,#fff0df 50%,#f3c6a6 70%) !important; }
-.tarot__card-title { color:#ffd28e !important; }
-.tarot__card-text { color:#fff4e8 !important; }
-.tarot__question { color:#fff7ed !important; font-family:"Playfair Display",serif !important; }
-.tarot__progress span { background:rgba(255,247,236,.28) !important; }
-.tarot__progress span[data-on="true"] { background:#ffd28e !important; }
+.tarot__positions li>span,.tarot__summary li>span { background:linear-gradient(135deg,#8064a2,#a48abf) !important; }
+.tarot__positions strong,.tarot__summary strong,.tarot__pos-title,.tarot__done-title { color:#40334f !important; }
+.tarot__positions small,.tarot__summary small,.tarot__lead,.tarot__rules,.tarot__hint { color:#62566f !important; }
+.tarot__pause { border-left-color:#9b82bd !important; border-radius:0 16px 16px 0 !important; background:#ebe4f3 !important; color:#51465e !important; }
+.tarot__ru-note { color:#62566f !important; }
+.tarot__resume-note { color:#765b99 !important; }
+.tarot__confirm { border:1px solid #d3c7e1 !important; border-radius:19px !important; background:#f4eff9 !important; color:#40334f !important; }
+.tarot-btn { border:0 !important; border-radius:18px !important; background:linear-gradient(110deg,#655078,#8064a2 70%,#a18abe) !important; box-shadow:0 7px 0 rgba(65,49,83,.2) !important; }
+.tarot-btn--ghost { border:1px solid #c9bdd9 !important; color:#6d568a !important; background:transparent !important; box-shadow:none !important; }
+.tarot-btn--danger { background:#655078 !important; }
+.tarot__pos-sub { color:#62566f !important; }
+.tarot-cardback { border-radius:17px !important; box-shadow:0 18px 36px rgba(65,49,83,.2) !important; }
+.tarot-art { border-radius:18px !important; background:#eee8f5 !important; box-shadow:0 18px 34px rgba(65,49,83,.16) !important; }
+.tarot-art__skeleton { background:linear-gradient(100deg,#ddd2e9 30%,#f7f3fb 50%,#ddd2e9 70%) !important; }
+.tarot__card-title { color:#765b99 !important; }
+.tarot__card-text { color:#40334f !important; }
+.tarot__question { color:#40334f !important; }
+.tarot__progress span { background:rgba(118,91,153,.2) !important; }
+.tarot__progress span[data-on="true"] { background:#8064a2 !important; }
 
 /* Love Path: warm day-by-day board and cream working panels. */
 .love-path-screen {

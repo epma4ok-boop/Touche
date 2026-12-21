@@ -17,10 +17,10 @@ export default function GenderSelect({lang,onSelect,onBack}:GenderSelectProps){
  useEffect(()=>{requestAnimationFrame(()=>setMounted(true));},[]);
  const pick=(g:Gender)=>{setChosen(g);setTimeout(()=>onSelect(g),380);};
   return <div className="pop-screen gender-screen" data-testid="screen-gender"><div className="pop-screen__inner gender-layout pop-fade" data-mounted={mounted}>
-   <header className="gender-masthead"><button type="button" className="setup-back" onClick={onBack} aria-label={backLabel} data-testid="button-gender-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6" /></svg></button><div className="pop-brand">Touché<em>.</em></div><span>02 / 02</span></header>
+   <header className="gender-masthead"><button type="button" className="setup-back" onClick={onBack} aria-label={backLabel} data-testid="button-gender-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6" /></svg></button><div className="pop-brand">Touché<em>.</em></div></header>
    <main className="gender-content">
-    <div className="gender-heading"><span className="gender-kicker">02 — 02</span><h1 className="pop-title">{l.title}</h1></div>
-    <div className="gender-options">{(["male","female"] as Gender[]).map((g,index)=><button className="pop-choice gender-choice" data-testid={`button-gender-${g}`} data-chosen={chosen===g} key={g} onClick={()=>pick(g)}><span className="gender-choice__number">0{index+1}</span><span className="pop-choice__mark">{g==="male"?"M":"W"}</span><span className="gender-choice__copy"><strong>{g==="male"?l.male:l.female}</strong><small>{g==="male"?l.maleSub:l.femaleSub}</small></span><span className="gender-choice__arrow" aria-hidden="true">↗</span></button>)}</div>
+    <div className="gender-heading"><h1 className="pop-title">{l.title}</h1></div>
+    <div className="gender-options">{(["male","female"] as Gender[]).map((g)=><button className="pop-choice gender-choice" data-testid={`button-gender-${g}`} data-chosen={chosen===g} key={g} onClick={()=>pick(g)}><span className="pop-choice__mark">{g==="male"?"M":"W"}</span><span className="gender-choice__copy"><strong>{g==="male"?l.male:l.female}</strong><small>{g==="male"?l.maleSub:l.femaleSub}</small></span><span className="gender-choice__arrow" aria-hidden="true">↗</span></button>)}</div>
    </main>
  </div></div>;
 }
